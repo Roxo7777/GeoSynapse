@@ -1,5 +1,5 @@
 /* ---------- GitHub account + cloud sync ---------- */
-const ACCT_WORKER = "https://geosynapse-auth.<your-subdomain>.workers.dev"; // TODO: set after deploy
+const ACCT_WORKER = "https://geosynapse-auth.avelarjoelma4.workers.dev";
 const ACCT_TOKEN_KEY = "geosynapse.gh.token";
 const ACCT_GIST_KEY = "geosynapse.gh.gist";
 const ACCT_STATE_FILE = "geosynapse-state.json";
