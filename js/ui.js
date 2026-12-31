@@ -451,8 +451,17 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
   </div>`;
 }
 
+function resolveFlagEntity(id) {
+  let c = C.get(id);
+  if (c) return c;
+  for (const a3 of Object.keys(G.sub || {})) {
+    const m = (G.sub[a3].meta || []).find((x) => x.id === id);
+    if (m) return { id: m.id, n: m.n, a2: (G.countries.find((x) => x.id === a3) || {}).a2, st: true };
+  }
+  return { id, n: id };
+}
 function openFlag(id, anon) {
-  const c = C.get(id);
+  const c = resolveFlagEntity(id);
   const svg = flagSVG(c);
   if (!svg) return;
   const d = document.createElement("div");
@@ -460,20 +469,20 @@ function openFlag(id, anon) {
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
   d.setAttribute("aria-label", anon ? "Flag" : "Flag of " + c.n);
-  d.innerHTML = `<figure><div class="lbflag">${svg}</div>${anon ? "" : `<figcaption><b>${esc(c.n)}</b><a href="${esc(WIKI("Flag of " + c.n))}" target="_blank" rel="noopener">About this flag ↗</a></figcaption>`}</figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
-  const close = () => {
-    d.remove();
-    document.removeEventListener("keydown", k, true);
-  };
-  const k = (e) => {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      close();
-    }
-  };
-  d.addEventListener("click", (e) => {
-    if (!e.target.closest("a")) close();
-  });
+  const size = new Blob([svg]).size;
+  d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> · ${size} bytes</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button class="pill" data-copy>Copiar SVG</button>
+    <button class="pill" data-open>Abrir em aba</button>
+    <button class="pill" data-dlsvg>Baixar SVG</button>
+    <button class="pill" data-dlpng>Baixar PNG</button>
+  </div></figcaption></figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
+  const close = () => { d.remove(); document.removeEventListener("keydown", k, true); };
+  const k = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  d.querySelector("[data-copy]").onclick = async (e) => { e.stopPropagation(); try { await navigator.clipboard.writeText(svg); } catch {} };
+  d.querySelector("[data-open]").onclick = (e) => { e.stopPropagation(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); };
+  d.querySelector("[data-dlsvg]").onclick = (e) => { e.stopPropagation(); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = c.id + ".svg"; a.click(); };
+  d.querySelector("[data-dlpng]").onclick = (e) => { e.stopPropagation(); const img = new Image(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); img.onload = () => { const canvas = document.createElement("canvas"); canvas.width = img.naturalWidth || 512; canvas.height = img.naturalHeight || 320; const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, canvas.width, canvas.height); canvas.toBlob((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = c.id + ".png"; a.click(); }); }; img.src = u; };
+  d.addEventListener("click", (e) => { if (!e.target.closest("a,button")) close(); });
   document.addEventListener("keydown", k, true);
   document.body.appendChild(d);
   d.querySelector(".lbx").focus({ preventScroll: true });
