@@ -8,8 +8,8 @@
   GeoSynapse
 </h1>
 
-[![Original demo](https://img.shields.io/badge/Original-demo-000000?logo=googlechrome&logoColor=white)](https://aumgupta.github.io/GeoZest/)
-[![Source repository](https://img.shields.io/badge/source-private-8250df?logo=github)](https://github.com/Roxo7777/GeoSynapse)
+[![Play GeoSynapse](https://img.shields.io/badge/Play-GeoSynapse-000000?logo=googlechrome&logoColor=white)](https://roxo7777.github.io/GeoSynapse/)
+[![Source repository](https://img.shields.io/badge/source-public-2da44e?logo=github)](https://github.com/Roxo7777/GeoSynapse)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Upstream project](https://img.shields.io/badge/upstream-GeoZest-1f6feb)](https://github.com/AumGupta/GeoZest)
 
@@ -18,9 +18,9 @@
   <img src="docs/assets/preview-mobile.gif" width="25.3%" alt="GeoZest on a phone: a Locate quiz">
 </p>
 
-GeoSynapse is a private, independently maintained fork of [GeoZest by AumGupta](https://github.com/AumGupta/GeoZest). Explore countries on a 3D globe, hear native pronunciations, and quiz yourself on maps, flags, capitals, languages, currencies and borders. The inherited in-app interface still carries the GeoZest name.
+GeoSynapse is an independently maintained fork of [GeoZest by AumGupta](https://github.com/AumGupta/GeoZest). Explore countries on a 3D globe, hear native pronunciations, and quiz yourself on maps, flags, capitals, languages, currencies and borders. The inherited in-app interface still carries the GeoZest name.
 
-**Live demo:** [Original GeoZest demo](https://aumgupta.github.io/GeoZest/). GitHub Pages is not enabled for this private fork because the current GitHub plan does not support Pages for it; run GeoSynapse locally using the instructions below.
+**Play GeoSynapse:** [roxo7777.github.io/GeoSynapse](https://roxo7777.github.io/GeoSynapse/) · **Original demo:** [aumgupta.github.io/GeoZest](https://aumgupta.github.io/GeoZest/)
 
 </div>
 
@@ -104,16 +104,15 @@ npm run build:data
 
 ### How to contribute?
 
-1. This repository is private; contributors need access from `Roxo7777`.
-2. Clone it and create a feature branch:
+1. Fork the repository and clone your fork:
 
    ```
-   git clone https://github.com/Roxo7777/GeoSynapse.git
+   git clone https://github.com/<your-username>/GeoSynapse.git
    cd GeoSynapse
    git switch -c my-change
    ```
-3. Run it locally and test on both phone and desktop sizes.
-4. Submit a Pull Request to `Roxo7777/GeoSynapse`. For changes to the original project, contribute separately at [AumGupta/GeoZest](https://github.com/AumGupta/GeoZest).
+2. Run it locally and test on both phone and desktop sizes.
+3. Submit a Pull Request to `Roxo7777/GeoSynapse`. For changes to the original project, contribute separately at [AumGupta/GeoZest](https://github.com/AumGupta/GeoZest).
 
 ## Data & Credits
 
@@ -134,6 +133,6 @@ GeoSynapse retains the upstream project's [GNU General Public License v3.0 (GPL-
 
 ## Support & Feedback
 
-For suggestions, feature requests, or bug reports about this fork, use [GeoSynapse issues](https://github.com/Roxo7777/GeoSynapse/issues) (GitHub access is required while the repository is private). For the upstream project, use [GeoZest issues](https://github.com/AumGupta/GeoZest/issues).
+For suggestions, feature requests, or bug reports about GeoSynapse, use [GeoSynapse issues](https://github.com/Roxo7777/GeoSynapse/issues). For the upstream project, use [GeoZest issues](https://github.com/AumGupta/GeoZest/issues).
 
 To support the original author, visit [AumGupta's GitHub Sponsors page](https://github.com/sponsors/AumGupta).

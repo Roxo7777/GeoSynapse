@@ -134,7 +134,7 @@ const PJ = [
   ["merc", "MRC", "Mercator"],
 ];
 const LINKS = {
-  repo: "https://github.com/AumGupta/GeoZest",
+  repo: "https://github.com/Roxo7777/GeoSynapse",
   support: "https://github.com/sponsors/AumGupta",
 };
 const I = {

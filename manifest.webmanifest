@@ -1,6 +1,6 @@
 {
-  "name": "GeoZest: Geography Quiz",
-  "short_name": "GeoZest",
+  "name": "GeoSynapse: Geography Quiz",
+  "short_name": "GeoSynapse",
   "description": "A free geography quiz on a 3D globe.",
   "id": "./",
   "start_url": "./",

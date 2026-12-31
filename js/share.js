@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- share cards: quiz results, achievements, level ups and profile, drawn on canvas ---------- */
-const SITE = "https://aumgupta.github.io/GeoZest/";
+const SITE = "https://roxo7777.github.io/GeoSynapse/";
 const SHARE_IC =
   '<svg class="i" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>';
 
@@ -651,7 +651,7 @@ async function renderCard(cv, card, fk, tk) {
   ctx.font = FONT(600, L.cp * 0.95, true);
   ctx.textAlign = story ? "center" : "left";
   const fy = H - (story ? 110 : wide ? 44 : 72);
-  ctx.fillText("Play free at aumgupta.github.io/GeoZest", story ? W / 2 : L.pad, fy);
+  ctx.fillText("Play free at roxo7777.github.io/GeoSynapse", story ? W / 2 : L.pad, fy);
   return cv;
 }
 

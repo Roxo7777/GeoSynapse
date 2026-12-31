@@ -1,7 +1,8 @@
 {
   "name": "geozest",
   "version": "1.0.0",
-  "description": "A minimal, map-first geography quiz on a 3D globe.",
+  "description": "GeoSynapse, a community fork of the map-first geography quiz on a 3D globe.",
+  "homepage": "https://roxo7777.github.io/GeoSynapse/",
   "private": true,
   "license": "GPL-3.0-only",
   "author": "Om Gupta (https://github.com/AumGupta)",
