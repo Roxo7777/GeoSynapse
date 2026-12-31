@@ -740,15 +740,15 @@ function openState(c) {
     ]
       .map(([k, v]) => `<div class="kv"><span>${translateAppText(k)}</span><b>${v}</b></div>`)
       .join("")}</div>`;
+  const previousSub = M.sub;
+  const previousSelected = selected;
+  sheetOpen("country", top, body, { snap: "full", onClose: deselect });
   if (!flagSVG(c) && c.st) {
     ensureFlags(c.st).then(() => {
       const el = SH.body && SH.body.querySelector(".sthead .flag");
       if (el && selected === c.id) el.innerHTML = flagSVG(c);
     });
   }
-  const previousSub = M.sub;
-  const previousSelected = selected;
-  sheetOpen("country", top, body, { snap: "full", onClose: deselect });
   if (previousSelected) M.cls(previousSelected, "sel", false);
   if (previousSub && previousSub !== previousSelected) M.cls(previousSub, "sel", false);
   selected = c.id;

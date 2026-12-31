@@ -7,6 +7,10 @@ const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
 const G = window.GEO;
+for (const a3 of Object.keys(G.sub || {})) {
+  const s = G.sub[a3];
+  if (s && Array.isArray(s.meta)) for (const m of s.meta) m.st = a3;
+}
 if (!G.subflags) G.subflags = {};
 const C = new Map(G.countries.map((c) => [c.id, c]));
 const BY2 = new Map(G.countries.map((c) => [c.a2, c]));
@@ -355,7 +359,7 @@ const shuffle = (a, r = Math.random) => {
 };
 const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
 const flagSVG = (c) =>
-  (c && (c.st ? G.subflags?.[c.id] : G.flags[c.a2])) || "";
+  (c && (c.st || c.main ? G.subflags?.[c.id] : G.flags[c.a2])) || "";
 const flag = (c, st = "") =>
   `<span class="flag" style="${st}" aria-hidden="true">${flagSVG(c)}</span>`;
 function fmtLL(ll) {
