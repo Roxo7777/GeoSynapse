@@ -7,13 +7,14 @@
   "author": "Om Gupta (https://github.com/AumGupta)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AumGupta/GeoZest.git"
+    "url": "https://github.com/Roxo7777/GeoSynapse.git"
   },
   "scripts": {
     "start": "npx --yes serve .",
     "build:data": "node scripts/build-data.js",
     "build:states": "node scripts/build-states.js",
-    "build:pov": "node scripts/build-pov.js"
+    "build:pov": "node scripts/build-pov.js",
+    "build:subflags": "python3 scripts/build-subflags.py && node scripts/optimize-subflags.js"
   },
   "devDependencies": {
     "countries-and-timezones": "^3.7.2",

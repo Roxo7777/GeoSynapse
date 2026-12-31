@@ -338,8 +338,10 @@ const shuffle = (a, r = Math.random) => {
   return a;
 };
 const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
+const flagSVG = (c) =>
+  (c && (G.subflags?.[c.id] || G.flags[c.a2 || (c.st && C.get(c.st)?.a2)])) || "";
 const flag = (c, st = "") =>
-  `<span class="flag" style="${st}" aria-hidden="true">${G.flags[c.a2 || (c.st && C.get(c.st)?.a2)] || ""}</span>`;
+  `<span class="flag" style="${st}" aria-hidden="true">${flagSVG(c)}</span>`;
 function fmtLL(ll) {
   const [la, lo] = ll;
   return `${Math.abs(la).toFixed(1)}° ${la >= 0 ? "N" : "S"}  ${Math.abs(lo).toFixed(1)}° ${lo >= 0 ? "E" : "W"}`;
@@ -504,7 +506,7 @@ const MODES = {
   locate: { t: "Locate", ok: (c) => !!c.ll },
   identify: { t: "Identify", ok: (c) => !!c.ll },
   capitals: { t: "Capitals", ok: (c) => c.cap.length > 0 },
-  flags: { t: "Flags", ok: (c) => !!G.flags[c.a2] },
+  flags: { t: "Flags", ok: (c) => !!flagSVG(c) },
   languages: { t: "Languages", ok: (c) => c.l.length > 0 },
   currencies: { t: "Currencies", ok: (c) => c.cur.length > 0 },
   neighbours: { t: "Neighbors", ok: (c) => c.b.some((x) => C.has(x)) },

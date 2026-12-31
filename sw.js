@@ -1,4 +1,4 @@
-const CACHE = "geozest-v43";
+const CACHE = "geozest-v44";
 const SHELL = [
   "./",
   "index.html",
@@ -13,6 +13,7 @@ const SHELL = [
   "js/main.js",
   "js/pwa.js",
   "data/geo.js",
+  "data/subflags.js",
   "data/seas.js",
   "favicon.svg",
   "manifest.webmanifest",

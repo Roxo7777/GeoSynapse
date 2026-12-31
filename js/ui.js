@@ -453,13 +453,14 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
 
 function openFlag(id, anon) {
   const c = C.get(id);
-  if (!c || !G.flags[c.a2]) return;
+  const svg = flagSVG(c);
+  if (!svg) return;
   const d = document.createElement("div");
   d.className = "lb";
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
   d.setAttribute("aria-label", anon ? "Flag" : "Flag of " + c.n);
-  d.innerHTML = `<figure><div class="lbflag">${G.flags[c.a2]}</div>${anon ? "" : `<figcaption><b>${esc(c.n)}</b><a href="${esc(WIKI("Flag of " + c.n))}" target="_blank" rel="noopener">About this flag ↗</a></figcaption>`}</figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
+  d.innerHTML = `<figure><div class="lbflag">${svg}</div>${anon ? "" : `<figcaption><b>${esc(c.n)}</b><a href="${esc(WIKI("Flag of " + c.n))}" target="_blank" rel="noopener">About this flag ↗</a></figcaption>`}</figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
   const close = () => {
     d.remove();
     document.removeEventListener("keydown", k, true);
@@ -1124,8 +1125,13 @@ function openPlay() {
       g.querySelectorAll("[data-sc]").forEach((b) => b.setAttribute("aria-checked", b === scb));
       const R1 = v === "sub" ? "@" + st.sub : st.region;
       if (v === "sub" && poolFor(st.pick === "mixed" ? "locate" : st.pick, R1).length < 4) {
+        const noFlags = st.pick === "flags" && SUBS[st.sub];
         st.pick = "locate";
-        toast("Switched to Locate, that game type has no state version");
+        toast(
+          noFlags
+            ? "Switched to Locate, no state flags available for " + SUBS[st.sub].name
+            : "Switched to Locate, that game type has no state version",
+        );
       }
       playMoved = true;
       setTimeout(() => {
@@ -1439,7 +1445,7 @@ function openSettings() {
     <div class="set"><span>Back up<small>Save your progress to a file</small></span><button class="pill" id="bkUp">Download</button></div>
     <div class="set"><span>Restore<small>Load progress from a backup file</small></span><button class="pill" id="bkIn">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <div class="set"><span>Reset<small>Erase XP, mastery and achievements</small></span><span id="rs" style="display:flex;gap:6px"><button class="pill" id="rsGo">Reset</button></span></div>
-    <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Flags: Wikimedia Commons.</div>`;
+    <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>.</div>`;
   sheetOpen("settings", top, body, { snap: "full", foot: ME_FOOT() });
   SH.top.onclick = (e) => {
     if (e.target.closest("[data-back]")) openMe();

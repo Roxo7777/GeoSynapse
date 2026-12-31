@@ -116,7 +116,7 @@ function makeQ(mode, c, P, rng) {
     q.flag = "big";
     q.opts = opts(
       c,
-      distract(c, P, rng, (x) => !!G.flags[x.a2], nm),
+      distract(c, P, rng, (x) => !!flagSVG(x), nm),
       nm,
     );
     return q;

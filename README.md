@@ -31,7 +31,7 @@ GeoZest is a minimal, map-first geography quiz game. Explore every country on a 
 - Country cards with population, area, languages, currency, borders and a fun fact.
 - Native pronunciations of country names, capitals and languages, with IPA.
 - Seven quiz modes: Locate, Identify, Capitals, Flags, Languages, Currencies and Neighbors, for the whole world, any mix of continents, or every island in the world, with or without small islands and territories.
-- State quizzes for India, the United States, Russia, China, Brazil, Canada, Australia and Mexico: Locate, Identify, Capitals and Neighbors, with capitals and regional zones for every state, province and territory. Each country loads only when you pick it.
+- State quizzes for India, the United States, Russia, China, Brazil, Canada, Australia and Mexico: Locate, Identify, Capitals and Neighbors, with capitals and regional zones for every state, province and territory. State/province Flags quizzes are available where regional flag artwork exists (the United States, Russia, Brazil, Canada, Australia and Mexico). Each country loads only when you pick it.
 - No giveaway questions. If an answer contains the country's name, the wrong options are made just as convincing.
 - A daily challenge, XP levels, mastery by region and 15 achievements with bronze, silver and gold tiers.
 - Light and dark themes, km or miles, a blank-map mode without labels and a reduce-motion option.
@@ -122,7 +122,7 @@ npm run build:data
 - Capitals: [SimpleMaps World Cities](https://simplemaps.com/data/world-cities) (CC BY 4.0).
 - Population: [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL), latest year per country.
 - Geoid: EGM96.
-- Flags: Wikimedia Commons.
+- Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, [hayleox/flags](https://github.com/hayleox/flags) and [russian-flags/regions](https://github.com/russian-flags/regions); source files and license notes are listed in [`data/SUBFLAGS_CREDITS.md`](data/SUBFLAGS_CREDITS.md). Regenerate the bundle with `npm run build:subflags` after installing the dev dependencies.
 - Fonts: [Inter](https://rsms.me/inter/), [Geist Mono](https://vercel.com/font) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), all under the SIL Open Font License, bundled so the app looks the same on every device.
 - Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback. IPA from eSpeak NG.
 
