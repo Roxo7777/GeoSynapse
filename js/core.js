@@ -196,6 +196,7 @@ const defaults = () => ({
     len: 10,
     sound: true,
     language: "auto",
+    countryStateMode: "names",
     scope: "world",
     sub: "IND",
     subx: true,
@@ -217,6 +218,7 @@ function load() {
 }
 let S = load();
 S.settings.language = normalizeLanguagePreference(S.settings.language);
+if (!["none", "names", "flags"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
 function applyLanguageSetting() {
   setAppLanguage(S.settings.language);
   nf = new Intl.NumberFormat(APP_LANG, { numberingSystem: "latn" });

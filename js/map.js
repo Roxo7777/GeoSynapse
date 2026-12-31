@@ -987,6 +987,58 @@ const M = {
         }
       }
     }
+    if (S.settings.countryStateMode === "flags" && this.sub) {
+      for (const id of SUBS[this.sub]?.ids || []) {
+        const c = C.get(id);
+        if (!c || !G.subflags?.[id]) continue;
+        const it = this.dotPos.get(id) || (c.ll ? P([c.ll[1], c.ll[0]]) : null);
+        if (!it) continue;
+        for (const [x, y] of this.at(it)) {
+          const w = 18,
+            h = 12,
+            b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
+          if (hitBox(b)) continue;
+          placed.push(b);
+          c.__subFlagCanvas = c.__subFlagCanvas || new Map();
+          let image = c.__subFlagCanvas.get(id);
+          if (!image) {
+            image = new Image();
+            image.onload = () => this.sched();
+            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[id]);
+            c.__subFlagCanvas.set(id, image);
+          }
+          if (image.complete && image.naturalWidth) {
+            const ctx = this.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
+            ctx.clip();
+            ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
+            ctx.restore();
+          }
+        }
+      }
+    }
+    if (S.settings.countryStateMode === "none") {
+      this.sub = null;
+      this.only(null);
+    }
+    if (S.settings.countryStateMode === "names" && this.sub) {
+      for (const d of this.ld) {
+        if (d.id && SUBS[this.sub]?.ids.includes(d.id)) {
+          const fs = d.pt ? 11 : 12.5;
+          const label = localizedMapLabel(d.n, d.id);
+          for (const [x, y0] of this.at(d)) {
+            const y = y0 + (d.pt ? 12 : 0);
+            const tw = measure(label, fs, 600);
+            const b = [x - tw / 2 - 3, y - fs * 0.65, x + tw / 2 + 3, y + fs * 0.65];
+            if (hitBox(b)) continue;
+            placed.push(b);
+            this.text(label, x, y, fs, 600, "center", p.lbl, p.halo);
+          }
+        }
+      }
+    }
     if (!(this.labels && this.mix >= 0.5)) return;
     for (const d of this.ld) {
       if (this.force && this.force.has(d.id)) continue;
