@@ -616,14 +616,20 @@ async function openSay(id) {
   first && first.focus({ preventScroll: true });
 }
 document.addEventListener("contextmenu", (e) => {
+  let id = null;
   const f = e.target.closest("[data-flag]");
-  if (!f) return;
+  if (f) id = f.dataset.flag;
+  else {
+    const opt = e.target.closest("[data-id]");
+    if (opt) id = opt.dataset.id;
+    else if (e.target.closest(".sthead")) id = window._lastStateId;
+  }
+  if (!id) return;
+  const c = (typeof C !== "undefined" && C.get) ? C.get(id) : null;
+  const svg = (typeof flagSVG === "function") ? flagSVG(c || { id }) : "";
+  if (!svg) return;
   e.preventDefault();
   e.stopPropagation();
-  const id = f.dataset.flag;
-  const c = C.get(id);
-  const svg = flagSVG(c);
-  if (!svg) return;
   const old = document.querySelector(".flagctx");
   if (old) old.remove();
   const m = document.createElement("div");
@@ -641,6 +647,20 @@ document.addEventListener("contextmenu", (e) => {
   m.appendChild(item("Copiar SVG", async () => { try { await navigator.clipboard.writeText(svg); } catch {} }));
   m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
   m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
+  m.appendChild(item("Baixar PNG", () => {
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || 512; canvas.height = img.naturalHeight || 320;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click();
+      });
+    };
+    img.src = url;
+  }));
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener("click", () => m.remove(), { once: true }), 0);
 });
@@ -749,14 +769,14 @@ function openAntarctica() {
     g.classList.add("hop");
   };
 }
-function openState(c) {
+function openState(c) { window._lastStateId = c && c.id;
   const par = C.get(c.st),
     nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const parentName = par ? localizedMapLabel(par.n, par.id) : "";
   const stateName = localizedMapLabel(c.n, c.id);
   const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead">${flag(c)}<div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
+  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ["Capital", c.cap.join(", ")],
       ["Area", areaTxt(c.ar)],
