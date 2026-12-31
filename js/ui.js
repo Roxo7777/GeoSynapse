@@ -805,7 +805,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
-      ...(c.pop ? [["Capital population", fmtPop(c.pop)]] : []),
+
       ["Area", areaTxt(c.ar)],
       [
         "Borders",
