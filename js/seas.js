@@ -70,7 +70,7 @@ function seaQ(mode, s, P, rng) {
     for (const x of pool) if (ds.length < 3 && !ds.includes(x) && !x.lk) ds.push(x);
     q.kind = "mc";
     q.ans = N.id;
-    q.title = `Which country has a coast on the ${esc(s.n.replace(/^the /i, ""))}?`;
+    q.title = tf("Which country has a coast on the {}?", esc(s.n.replace(/^the /i, "")));
     q.hint = "sel";
     q.opts = shuffle([N, ...ds], rng).map((x) => ({ id: x.id, t: x.n, f: true }));
     return q;
@@ -98,7 +98,7 @@ function seaBlock(s, right = "") {
   const nb = s.nb.map((id) => C.get(id)).filter((c) => c && !c.lk);
   const big = Math.max(...s.n.split(" ").map((w) => w.length));
   return `<div class="info">
-    <div class="info-h"><span class="seaic" aria-hidden="true">${SEA_IC}</span><div class="nmw"><div class="nm${big > 12 ? " xl" : big > 9 ? " l" : ""}">${esc(s.n)}</div><div class="capn">${SEA_KIND[s.k]}${nb.length ? `, ${nb.length} coastal ${nb.length === 1 ? "country" : "countries"} nearby` : ""}</div></div>${right}</div>
+    <div class="info-h"><span class="seaic" aria-hidden="true">${SEA_IC}</span><div class="nmw"><div class="nm${big > 12 ? " xl" : big > 9 ? " l" : ""}">${esc(s.n)}</div><div class="capn">${translateAppText(SEA_KIND[s.k])}${nb.length ? `, ${tf(nb.length === 1 ? "{} coastal country nearby" : "{} coastal countries nearby", nb.length)}` : ""}</div></div>${right}</div>
     <div class="facts">
       <div><div class="k">Type</div><div class="v">${SEA_KIND[s.k]}</div></div>
       <div><div class="k">${s.k === "ocean" ? "Touches" : "Region"}</div><div class="v">${s.r.length ? esc(s.r.join(", ")) : "Antarctica"}</div></div>

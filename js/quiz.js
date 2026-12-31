@@ -102,7 +102,7 @@ function makeQ(mode, c, P, rng) {
     return q;
   }
   if (mode === "identify") {
-    q.title = c.st ? SUBS[c.st].q : "Which country is this?";
+    q.title = c.st ? translateAppText(SUBS[c.st].q) : translateAppText("Which country is this?");
     q.hint = "target";
     q.opts = opts(
       c,
@@ -112,7 +112,7 @@ function makeQ(mode, c, P, rng) {
     return q;
   }
   if (mode === "flags") {
-    q.title = "Whose flag?";
+    q.title = translateAppText("Whose flag?");
     q.flag = "big";
     q.opts = opts(
       c,
@@ -123,7 +123,7 @@ function makeQ(mode, c, P, rng) {
   }
   if (mode === "capitals") {
     if (c.cap.some((x) => leak(x, c))) return null;
-    q.title = `Capital of ${esc(c.n)}?`;
+    q.title = tf("Capital of {}?", esc(c.n));
     q.flag = "sm";
     q.hint = "sel";
     q.opts = opts(
@@ -141,7 +141,7 @@ function makeQ(mode, c, P, rng) {
   }
   if (mode === "currencies") {
     const mine = new Set(c.cur.map((x) => x[1]));
-    q.title = `Currency of ${esc(c.n)}?`;
+    q.title = tf("Currency of {}?", esc(c.n));
     q.flag = "sm";
     q.hint = "sel";
     if (leak(c.cur[0][1], c)) {
@@ -193,7 +193,7 @@ function makeQ(mode, c, P, rng) {
     q.id = t.id;
     q.ans = t.id;
     q.lang = L;
-    q.title = `Where is ${esc(L)} official?`;
+    q.title = tf("Where is {} official?", esc(L));
     q.opts = opts(
       t,
       distract(t, P, rng, (x) => x.l.length && !x.l.includes(L) && !leak(L, x), nm),
@@ -207,7 +207,7 @@ function makeQ(mode, c, P, rng) {
       fair = bs.filter((x) => !leak(C.get(x).n, c) && !leak(c.n, C.get(x)));
     if (!fair.length) return null;
     const N = C.get(pick(fair, rng));
-    q.title = `Which borders ${esc(c.n)}?`;
+    q.title = tf("Which borders {}?", esc(c.n));
     q.hint = "sel";
     q.ans = N.id;
     const ds = distract(
@@ -554,24 +554,30 @@ function settle(ok, q, picked) {
 function statusChip(ok, q, p, picked, timedOut) {
   let msg;
   if (ok)
-    msg = `Correct${Q.tries ? ` with ${Q.tries} hint${Q.tries > 1 ? "s" : ""}` : Q.timer ? ` in ${Q.took.toFixed(1)}s` : ""} <span class="pts">+${p} xp</span>`;
-  else if (timedOut) msg = "Time's up";
+    msg = `${translateAppText("Correct")}${
+      Q.tries
+        ? tf(Q.tries > 1 ? " with {} hints" : " with {} hint", Q.tries)
+        : Q.timer
+          ? tf(" in {}s", Q.took.toFixed(1))
+          : ""
+    } <span class="pts">+${p} xp</span>`;
+  else if (timedOut) msg = translateAppText("Time's up");
   else {
     const P = place(picked);
     const o = q.opts && q.opts.find((x) => x.id === picked);
     msg =
       q.kind === "map"
-        ? `You tapped ${esc(P ? P.n : q.sea ? "land" : "the sea")}`
-        : `You chose ${esc(o ? o.t : "")}${o && P && o.t !== P.n ? ` (${esc(P.n)})` : ""}`;
+        ? `${translateAppText("You tapped")} ${esc(P ? P.n : q.sea ? translateAppText("land") : translateAppText("the sea"))}`
+        : `${translateAppText("You chose")} ${esc(o ? o.t : "")}${o && P && o.t !== P.n ? ` (${esc(P.n)})` : ""}`;
   }
   return `<div class="stchip" role="status"><i class="${ok ? "good" : "bad"}"></i><span>${msg}</span></div>`;
 }
 function extraRow(q) {
   const c = C.get(q.ans);
   if (q.mode === "currencies")
-    return `<div class="full"><div class="k">Currency</div><div class="v">${esc(c.cur.map((x) => x[1] + " " + x[0] + (x[2] ? " " + x[2] : "")).join(", "))}</div></div>`;
+    return `<div class="full"><div class="k">${translateAppText("Currency")}</div><div class="v">${esc(c.cur.map((x) => x[1] + " " + x[0] + (x[2] ? " " + x[2] : "")).join(", "))}</div></div>`;
   if (q.mode === "neighbours")
-    return `<div class="full"><div class="k">${q.sea ? "Coast on" : "Neighbour of"}</div><div class="v">${esc(place(q.id).n)}</div></div>`;
+    return `<div class="full"><div class="k">${translateAppText(q.sea ? "Coast on" : "Neighbour of")}</div><div class="v">${esc(place(q.id).n)}</div></div>`;
   return "";
 }
 function showInfo(ok, q, p, picked, frame, timedOut) {
@@ -587,7 +593,7 @@ function showInfo(ok, q, p, picked, frame, timedOut) {
   }
   const c = place(q.ans);
   qp.className = "qp drawer";
-  const nxb = `<button class="btn" id="nx">${Q.i + 1 < Q.qs.length ? "Next" : "Results"}</button>`;
+  const nxb = `<button class="btn" id="nx">${translateAppText(Q.i + 1 < Q.qs.length ? "Next" : "Results")}</button>`;
   qp.innerHTML = c.sea
     ? `<div class="qgrab" aria-hidden="true"><div class="grab"></div></div><div data-peek-end>${seaBlock(c, nxb)}</div>`
     : `<div class="qgrab" aria-hidden="true"><div class="grab"></div></div><div data-peek-end>${countryBlock(c, { right: nxb, extra: extraRow(q) })}</div>${detailRows(c)}`;
@@ -950,11 +956,11 @@ function countryPicker(cur, pick) {
   const o = document.createElement("div");
   o.className = "lvup cpov";
   o.setAttribute("role", "dialog");
-  o.setAttribute("aria-label", "Choose a country");
+  o.setAttribute("aria-label", translateAppText("Choose a country"));
   const row = ([k, x]) =>
     `<button class="cprow" role="radio" aria-checked="${k === cur}" data-k="${k}">${flag(C.get(k) || { a2: "" })}<span><b>${esc(x.name)}</b><small>${esc(subCount(x))}</small></span>${k === cur ? `<i class="cpck">${CK}</i>` : ""}</button>`;
-  o.innerHTML = `<div class="lvcard"><div class="row-x"><b class="cpt">Choose a country</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
-    ${L.length > 10 ? `<label class="searchbox cps">${I.search}<input type="search" placeholder="Search countries" aria-label="Search countries"></label>` : ""}
+  o.innerHTML = `<div class="lvcard"><div class="row-x"><b class="cpt">${translateAppText("Choose a country")}</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
+    ${L.length > 10 ? `<label class="searchbox cps">${I.search}<input type="search" placeholder="${translateAppText("Search countries")}" aria-label="${translateAppText("Search countries")}"></label>` : ""}
     <div class="cplist" role="radiogroup">${L.map(row).join("")}</div></div>`;
   document.body.appendChild(o);
   requestAnimationFrame(() => o.classList.add("on"));
@@ -1007,7 +1013,7 @@ function badgePop(b, t) {
     const o = document.createElement("div");
     o.className = "lvup bdg";
     o.setAttribute("role", "dialog");
-    o.setAttribute("aria-label", `Achievement unlocked: ${b.t}, ${TIERS[t - 1]}`);
+    o.setAttribute("aria-label", tf("Achievement unlocked: {}, {}", translateAppText(b.t), translateAppText(TIERS[t - 1])));
     o.innerHTML = `<div class="lvcard"><span class="cap">Achievement unlocked</span>${medal(b, t, "big")}<b class="bt">${b.t}</b><span class="tchip t${t}">${TIERS[t - 1]}</span><span class="lvs">${b.d(b.at[t - 1])}</span><button class="btn ghost shbtn" data-sh>${SHARE_IC}Share</button></div>`;
     document.body.appendChild(o);
     SND.play("level");
@@ -1048,8 +1054,8 @@ function levelUp(a, b) {
     const o = document.createElement("div");
     o.className = "lvup";
     o.setAttribute("role", "dialog");
-    o.setAttribute("aria-label", `Level ${b} reached`);
-    o.innerHTML = `<div class="lvcard"><span class="cap">Level up</span><div class="lvroll"><span class="lvn">${a}</span><span class="lvn">${b}</span></div><span class="lvs">You reached level ${b}</span><button class="btn ghost shbtn" data-sh>${SHARE_IC}Share</button></div>`;
+    o.setAttribute("aria-label", tf("Level {} reached", b));
+    o.innerHTML = `<div class="lvcard"><span class="cap">Level up</span><div class="lvroll"><span class="lvn">${a}</span><span class="lvn">${b}</span></div><span class="lvs">${tf("You reached level {}", b)}</span><button class="btn ghost shbtn" data-sh>${SHARE_IC}Share</button></div>`;
     document.body.appendChild(o);
     SND.play("level");
     requestAnimationFrame(() => {

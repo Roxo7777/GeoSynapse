@@ -132403,7 +132403,7 @@
   "LTU": {
     "name": "Lithuania",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -140475,7 +140475,7 @@
   "EST": {
     "name": "Estonia",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -151013,7 +151013,7 @@
   "NOR": {
     "name": "Norway",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -160989,7 +160989,7 @@
   "SWE": {
     "name": "Sweden",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -177633,7 +177633,7 @@
   "ALB": {
     "name": "Albania",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -195585,7 +195585,7 @@
   "ROU": {
     "name": "Romania",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -200088,7 +200088,7 @@
   "HUN": {
     "name": "Hungary",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -206720,7 +206720,7 @@
   "IRL": {
     "name": "Ireland",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -259404,7 +259404,7 @@
   "HRV": {
     "name": "Croatia",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -462963,7 +462963,7 @@
   "TWN": {
     "name": "Taiwan",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,
@@ -505448,7 +505448,7 @@
   "LBR": {
     "name": "Liberia",
     "unit": "county",
-    "units": "countys",
+    "units": "counties",
     "q": "Which county is this?",
     "extra": null,
     "view": null,

@@ -257,7 +257,7 @@ const BADGES = [
     id: "games",
     sh: "circle",
     t: "Quiz runner",
-    d: (n) => `Finish ${n} ${n > 1 ? "quizzes" : "quiz"}`,
+    d: (n) => tf(n > 1 ? "Finish {} quizzes" : "Finish {} quiz", n),
     ic: "check",
     v: () => Math.max(S.games || 0, S.sessions.length),
     at: [5, 50, 250],
@@ -266,7 +266,7 @@ const BADGES = [
     id: "streak",
     sh: "shield",
     t: "On fire",
-    d: (n) => `${n} right in a row, across games`,
+    d: (n) => tf("{} right in a row, across games", n),
     ic: "bolt",
     v: () => S.best || 0,
     at: [15, 40, 100],
@@ -275,7 +275,7 @@ const BADGES = [
     id: "perfect",
     sh: "seal",
     t: "Flawless",
-    d: (n) => `${n} perfect ${n > 1 ? "rounds" : "round"} of 10+`,
+    d: (n) => tf(n > 1 ? "{} perfect rounds of 10+" : "{} perfect round of 10+", n),
     ic: "star",
     v: () =>
       Math.max(
@@ -288,7 +288,7 @@ const BADGES = [
     id: "answers",
     sh: "oct",
     t: "Sharpshooter",
-    d: (n) => `${nf.format(n)} correct answers`,
+    d: (n) => tf("{} correct answers", nf.format(n)),
     ic: "target",
     v: () => S.tot.c || 0,
     at: [250, 1500, 5000],
@@ -297,7 +297,7 @@ const BADGES = [
     id: "locate",
     sh: "hex",
     t: "Cartographer",
-    d: (n) => `Locate ${n} countries`,
+    d: (n) => tf("Locate {} countries", n),
     ic: "locate",
     v: sMast("locate"),
     at: [40, 100, 150],
@@ -306,7 +306,7 @@ const BADGES = [
     id: "identify",
     sh: "diamond",
     t: "Shape spotter",
-    d: (n) => `Identify ${n} countries`,
+    d: (n) => tf("Identify {} countries", n),
     ic: "identify",
     v: sMast("identify"),
     at: [40, 100, 150],
@@ -315,7 +315,7 @@ const BADGES = [
     id: "flags",
     sh: "square",
     t: "Flag expert",
-    d: (n) => `Master ${n} flags`,
+    d: (n) => tf("Master {} flags", n),
     ic: "flags",
     v: sMast("flags"),
     at: [40, 100, 150],
@@ -324,7 +324,7 @@ const BADGES = [
     id: "capitals",
     sh: "pent",
     t: "Capital minded",
-    d: (n) => `Master ${n} capitals`,
+    d: (n) => tf("Master {} capitals", n),
     ic: "capitals",
     v: sMast("capitals"),
     at: [40, 90, 140],
@@ -333,7 +333,7 @@ const BADGES = [
     id: "languages",
     sh: "hex",
     t: "Polyglot",
-    d: (n) => `Master ${n} in Languages`,
+    d: (n) => tf("Master {} in Languages", n),
     ic: "languages",
     v: sMast("languages"),
     at: [25, 60, 110],
@@ -342,7 +342,7 @@ const BADGES = [
     id: "currencies",
     sh: "oct",
     t: "Money talks",
-    d: (n) => `Master ${n} currencies`,
+    d: (n) => tf("Master {} currencies", n),
     ic: "currencies",
     v: sMast("currencies"),
     at: [40, 100, 150],
@@ -351,7 +351,7 @@ const BADGES = [
     id: "neighbours",
     sh: "pent",
     t: "Good neighbour",
-    d: (n) => `Master ${n} in Neighbors`,
+    d: (n) => tf("Master {} in Neighbors", n),
     ic: "neighbours",
     v: sMast("neighbours"),
     at: [25, 70, 140],
@@ -360,7 +360,7 @@ const BADGES = [
     id: "explorer",
     sh: "diamond",
     t: "Explorer",
-    d: (n) => `Open ${n} countries`,
+    d: (n) => tf("Open {} countries", n),
     ic: "compass",
     v: () => S.viewed.length,
     at: [50, 120, 200],
@@ -369,7 +369,7 @@ const BADGES = [
     id: "days",
     sh: "shield",
     t: "Daily habit",
-    d: (n) => `${n}-day streak`,
+    d: (n) => tf("{}-day streak", n),
     ic: "flame",
     v: () => Math.max(S.bestDays || 0, dayStreak()),
     at: [7, 30, 100],
@@ -378,7 +378,7 @@ const BADGES = [
     id: "daily",
     sh: "square",
     t: "Challenger",
-    d: (n) => `${n} daily ${n > 1 ? "challenges" : "challenge"}`,
+    d: (n) => tf(n > 1 ? "{} daily challenges" : "{} daily challenge", n),
     ic: "daily",
     v: () => Object.keys(S.daily).length,
     at: [5, 30, 100],
@@ -387,7 +387,7 @@ const BADGES = [
     id: "level",
     sh: "seal",
     t: "Climber",
-    d: (n) => `Reach level ${n}`,
+    d: (n) => tf("Reach level {}", n),
     ic: "trophy",
     v: () => lvlInfo(S.xp).n,
     at: [10, 20, 35],
@@ -428,7 +428,7 @@ function renderChrome() {
   {
     const j = PJ.find((x) => x[0] === S.settings.proj) || PJ[0];
     $("#btnProj").textContent = j[1];
-    $("#btnProj").setAttribute("aria-label", `Map view: ${j[2]}`);
+    $("#btnProj").setAttribute("aria-label", tf("Map view: {}", translateAppText(j[2])));
   }
   $("#dailyDot").hidden = !!S.daily[todayKey()];
 }
@@ -440,7 +440,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     ? `${esc(c.l.slice(0, LMAX).join(", "))}<span class="lmore" hidden>, ${esc(c.l.slice(LMAX).join(", "))}</span> <button class="pill lbtn" data-lmore>+${c.l.length - LMAX}</button>`
     : esc(c.l.join(", "));
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="Enlarge the flag of ${esc(c.n)}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}</div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}</div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -468,14 +468,14 @@ function openFlag(id, anon) {
   d.className = "lb";
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
-  d.setAttribute("aria-label", anon ? "Flag" : "Flag of " + c.n);
+  d.setAttribute("aria-label", anon ? "Flag" : tf("Flag of {}", c.n));
   const size = new Blob([svg]).size;
   const sizeStr = size < 1024 ? size + " B" : (size / 1024).toFixed(1) + " KB";
   d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> ${sizeStr}</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <button class="pill" data-copy>Copiar PNG</button>
-    <button class="pill" data-dlpng>Baixar PNG</button>
-    <button class="pill" data-dlsvg>Baixar SVG</button>
-    <button class="pill" data-open>Abrir em aba</button>
+    <button class="pill" data-copy>${translateAppText("Copy PNG")}</button>
+    <button class="pill" data-dlpng>${translateAppText("Download PNG")}</button>
+    <button class="pill" data-dlsvg>${translateAppText("Download SVG")}</button>
+    <button class="pill" data-open>${translateAppText("Open in new tab")}</button>
   </div></figcaption></figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
   const close = () => { d.remove(); document.removeEventListener("keydown", k, true); };
   const k = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
@@ -509,7 +509,7 @@ const HAS_TTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in win
 const SAY_ICON =
   '<svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function sayBtn(c, what) {
-  return `<button class="say" data-say="${c.id}" data-what="${what}" aria-label="Hear how to say ${esc(c.n)}, its capital and languages">${SAY_ICON}</button>`;
+  return `<button class="say" data-say="${c.id}" data-what="${what}" aria-label="${tf("Hear how to say {}, its capital and languages", esc(c.n))}">${SAY_ICON}</button>`;
 }
 const SAYC = new Map();
 async function sayData(id) {
@@ -686,10 +686,10 @@ document.addEventListener("contextmenu", (e) => {
     };
     img.src = u;
   };
-  m.appendChild(item("Copiar PNG", async () => { svgToPngCtx(async (blob) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }); }));
-  m.appendChild(item("Baixar PNG", () => { svgToPngCtx((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click(); }); }));
-  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
-  m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
+  m.appendChild(item(translateAppText("Copy PNG"), async () => { svgToPngCtx(async (blob) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }); }));
+  m.appendChild(item(translateAppText("Download PNG"), () => { svgToPngCtx((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click(); }); }));
+  m.appendChild(item(translateAppText("Download SVG"), () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
+  m.appendChild(item(translateAppText("Open in new tab"), () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener("click", () => m.remove(), { once: true }), 0);
 });
@@ -1003,13 +1003,13 @@ const CK =
 const PLUS =
   '<svg class="i ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
 const MDESC = {
-  locate: "Find the country on the map",
-  identify: "Name the highlighted country",
-  capitals: "Pick each country's capital",
-  flags: "Name the country from its flag",
+  locate: "Find the {} on the map",
+  identify: "Name the highlighted {}",
+  capitals: "Pick each {}'s capital",
+  flags: "Name the {} from its flag",
   languages: "Find where a language is official",
-  currencies: "Pick each country's currency",
-  neighbours: "Spot the country that shares a border",
+  currencies: "Pick each {}'s currency",
+  neighbours: "Spot the {} that shares a border",
   mixed: "A bit of everything",
 };
 const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -1131,10 +1131,13 @@ function openPlay() {
   const dt = dailyTask();
   const daily = dd
     ? ""
-    : `<button class="dcard" data-daily><span class="dc-ic">${I.daily}</span><span class="dc-tx"><span class="dc-k">Daily challenge</span><b>${dt.text}</b><span class="dc-s">${dt.where}, +${DAILY_XP} bonus XP</span></span><span class="dc-go">Play</span></button>`;
+    : `<button class="dcard" data-daily><span class="dc-ic">${I.daily}</span><span class="dc-tx"><span class="dc-k">${translateAppText("Daily challenge")}</span><b>${translateAppText(dt.text)}</b><span class="dc-s">${dt.region === "World" ? translateAppText("Worldwide") : tf("In {}", translateAppText(dt.region))}, ${tf("+{} bonus XP", DAILY_XP)}</span></span><span class="dc-go">${translateAppText("Play")}</span></button>`;
   const ttl = (k) => (W && k === "neighbours" ? "Coasts" : MODES[k].t);
-  const desc = (k) =>
-    W ? WDESC[k] || MDESC[k] : sc ? MDESC[k].replace("country's", SB.unit + "'s").replace("country", SB.unit) : MDESC[k];
+  const desc = (k) => {
+    if (W) return translateAppText(WDESC[k] || MDESC[k]);
+    const unit = sc ? translateAppText(SB.unit.charAt(0).toUpperCase() + SB.unit.slice(1)) : translateAppText("Country");
+    return tf(MDESC[k], unit);
+  };
   const row = (k, tag, attrs) =>
     `<${tag} ${attrs}><span class="gp-ic">${I[k]}</span><span class="gp-tx"><b>${ttl(k)}</b><span>${desc(k)}</span></span><span class="gp-p">${pct(k)}%</span>`;
   const top = `<div class="row-x"><h2 class="title">Play</h2><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
@@ -1266,8 +1269,8 @@ function openPlay() {
         st.pick = "locate";
         toast(
           noFlags
-            ? "Switched to Locate, no state flags available for " + SUBS[st.sub].name
-            : "Switched to Locate, that game type has no state version",
+            ? tf("Switched to Locate, no state flags available for {}", SUBS[st.sub].name)
+            : translateAppText("Switched to Locate, that game type has no state version"),
         );
       }
       playMoved = true;
@@ -1278,7 +1281,7 @@ function openPlay() {
             if (SH.kind !== "play") return;
             if (st.pick === "flags" && poolFor("flags", R1).length < 4) {
               st.pick = "locate";
-              toast("Switched to Locate, no state flags available for " + SUBS[st.sub].name);
+              toast(tf("Switched to Locate, no state flags available for {}", SUBS[st.sub].name));
             }
             openPlay();
             M.toRegion(R1);
@@ -1298,7 +1301,7 @@ function openPlay() {
           if (SH.kind === "play") {
             if (st.pick === "flags" && poolFor("flags", "@" + k).length < 4) {
               st.pick = "locate";
-              toast("Switched to Locate, no state flags available for " + SUBS[k].name);
+              toast(tf("Switched to Locate, no state flags available for {}", SUBS[k].name));
             }
             openPlay();
             M.toRegion("@" + k);
@@ -1497,7 +1500,7 @@ function openMe() {
   const L = lvlInfo(S.xp);
   const acc = S.tot.a ? Math.round((S.tot.c / S.tot.a) * 100) : 0;
   const R = ["World", ...REGIONS, "Islands"];
-  const top = `<div class="row-x"><div><h2 class="title">Level ${L.n}</h2><div class="cap" style="margin-top:3px">${L.into} / ${L.need} XP</div></div><span class="hbtns end"><button class="x" id="toShare" aria-label="Share your profile">${SHARE_IC}</button><button class="x" id="toTheme" aria-label="${S.settings.night ? "Switch to light theme" : "Switch to dark theme"}">${S.settings.night ? IC.sun : IC.moon}</button><button class="x" id="toSet" aria-label="Settings">${IC.gear}</button><button class="x" data-close aria-label="Close">${I.x}</button></span></div><div class="xpbar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div>`;
+  const top = `<div class="row-x"><div><h2 class="title">${tf("Level {}", L.n)}</h2><div class="cap" style="margin-top:3px">${tf("{} / {} XP", L.into, L.need)}</div></div><span class="hbtns end"><button class="x" id="toShare" aria-label="Share your profile">${SHARE_IC}</button><button class="x" id="toTheme" aria-label="${S.settings.night ? "Switch to light theme" : "Switch to dark theme"}">${S.settings.night ? IC.sun : IC.moon}</button><button class="x" id="toSet" aria-label="Settings">${IC.gear}</button><button class="x" data-close aria-label="Close">${I.x}</button></span></div><div class="xpbar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div>`;
   const stat = (ic, v, t) => `<div><span class="si">${ic}</span><b>${v}</b><span>${t}</span></div>`;
   const body = `<div class="grid-stats">
       ${stat(IC.star, nf.format(S.xp), "XP")}${stat(IC.target, acc + "%", "Accuracy")}${stat(I.flame, dayStreak(), "Day streak")}
@@ -1515,12 +1518,12 @@ function openMe() {
     </div>
     <div class="mt-leg"><span>0</span><i style="--h:0%"></i><i style="--h:25%"></i><i style="--h:50%"></i><i style="--h:75%"></i><i style="--h:100%"></i><span>100%</span></div>
     <div class="mt-key">${R.map((r) => `<span><b>${RSHORT[r]}</b> ${r}</span>`).join("")}</div>
-    <div class="gap"></div><div class="cap">Achievements ${BADGES.filter((b) => badgeTier(b) > 0).length}/${BADGES.length}</div>
+    <div class="gap"></div><div class="cap">${tf("Achievements {}/{}", BADGES.filter((b) => badgeTier(b) > 0).length, BADGES.length)}</div>
     <div class="achg">${BADGES.map((b) => ({ b, t: badgeTier(b), v: b.v() }))
       .sort((x, y) => y.t - x.t || y.v / y.b.at[Math.min(y.t, 2)] - x.v / x.b.at[Math.min(x.t, 2)])
       .map(({ b, t, v }, i) => {
         const nx = b.at[t];
-        return `<button class="achc${t ? " on" : ""}" style="--i:${i}" data-badge="${b.id}" aria-label="${b.t}, ${t ? TIERS[t - 1] : "locked"}">${medal(b, t)}<span class="at">${b.t}</span><span class="ap">${nx ? `${nf.format(Math.min(v, nx))}/${nf.format(nx)}` : "Maxed"}</span></button>`;
+        return `<button class="achc${t ? " on" : ""}" style="--i:${i}" data-badge="${b.id}" aria-label="${tf("{}, {}", b.t, t ? TIERS[t - 1] : translateAppText("locked"))}">${medal(b, t)}<span class="at">${b.t}</span><span class="ap">${nx ? `${nf.format(Math.min(v, nx))}/${nf.format(nx)}` : translateAppText("Maxed")}</span></button>`;
       })
       .join("")}</div>
     <a class="nudge supc" id="supc" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Enjoying GeoSynapse? Support its creator</a>`;

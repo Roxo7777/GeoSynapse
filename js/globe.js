@@ -98,7 +98,7 @@ function ensureSub(a3) {
       })
       .catch(() => {
         delete subLoads[a3];
-        toast("Could not load " + S2.name + ", check your connection");
+        toast(tf("Could not load {}, check your connection", S2.name));
         return false;
       }))
   );

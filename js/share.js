@@ -121,30 +121,38 @@ const FONT = (w, px, mono) =>
 /* ---------- card models ---------- */
 function regionText(r) {
   const sb = subOf(r);
-  if (sb && SUBS[sb]) return `${SUBS[sb].name} ${SUBS[sb].units}`;
-  if (!r || r === "World") return "World";
-  return String(r).split(",").join(" + ");
+  if (sb && SUBS[sb]) return `${translateAppText(SUBS[sb].name)} ${translateAppText(SUBS[sb].units)}`;
+  if (!r || r === "World") return translateAppText("World");
+  return String(r)
+    .split(",")
+    .map((x) => translateAppText(x.trim()))
+    .join(" + ");
 }
 function verdict(p) {
-  return p === 100 ? "Flawless" : p >= 80 ? "Sharp" : p >= 60 ? "Solid" : p >= 40 ? "Getting there" : "Still exploring";
+  return translateAppText(
+    p === 100 ? "Flawless" : p >= 80 ? "Sharp" : p >= 60 ? "Solid" : p >= 40 ? "Getting there" : "Still exploring",
+  );
 }
 const shortDate = () => new Date().toLocaleDateString(APP_LANG, { day: "numeric", month: "short" });
 function resultCard(R) {
   const pct = Math.round((R.correct / R.total) * 100);
   const grid = R.ok.map((x) => (x ? "🟩" : "🟥")).join("");
   const url = R.daily ? SITE + "?play=daily" : SITE;
-  const where = R.waters ? (regionText(R.region) === "World" ? "world waters" : `${regionText(R.region)} waters`) : regionText(R.region);
+  const where = R.waters ? tf("{} waters", regionText(R.region)) : regionText(R.region);
+  const modeName = translateAppText(R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t);
   const text = R.daily
-    ? `GeoSynapse daily challenge, ${shortDate()}\n${grid} ${R.correct}/${R.total}\nCan you beat it?`
-    : `I got ${R.correct}/${R.total} on GeoSynapse ${R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t} (${where}). ${grid}\nCan you beat it?`;
-  const chips = [`+${nf.format(R.gained)} XP`, `Level ${R.lv}`];
-  if (R.run >= 3) chips.push(`${R.run} in a row`);
+    ? `${tf("GeoSynapse daily challenge, {}", shortDate())}\n${grid} ${R.correct}/${R.total}\n${translateAppText("Can you beat it?")}`
+    : `${tf("I got {}/{} on GeoSynapse {} ({}). {}", R.correct, R.total, modeName, where, grid)}\n${translateAppText("Can you beat it?")}`;
+  const chips = [`+${nf.format(R.gained)} XP`, tf("Level {}", R.lv)];
+  if (R.run >= 3) chips.push(tf("{} in a row", R.run));
   return {
     kind: "result",
     file: `geosynapse-${R.daily ? "daily" : R.mode}-${R.correct}of${R.total}`,
-    kicker: R.daily ? `Daily challenge, ${shortDate()}` : `${R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t} quiz, ${where}`,
+    kicker: R.daily
+      ? tf("Daily challenge, {}", shortDate())
+      : tf("{} quiz, {}", modeName, where),
     big: pct + "%",
-    head: `${verdict(pct)}. ${R.correct} of ${R.total} right`,
+    head: `${verdict(pct)}. ${tf("{} of {} right", R.correct, R.total)}`,
     chips,
     grid: R.ok,
     visual: { type: "globe", ids: R.ids, ok: R.ok },
@@ -156,14 +164,14 @@ function badgeCard(b, t) {
   return {
     kind: "badge",
     file: `geosynapse-${b.id}-${TIERS[t - 1].toLowerCase()}`,
-    kicker: "Achievement unlocked",
-    big: b.t,
+    kicker: translateAppText("Achievement unlocked"),
+    big: translateAppText(b.t),
     bigSans: true,
-    head: `${TIERS[t - 1]} tier`,
+    head: tf("{} tier", translateAppText(TIERS[t - 1])),
     sub: b.d(b.at[t - 1]),
-    chips: [`Level ${lvlInfo(S.xp).n}`, `${nf.format(S.xp)} XP`],
+    chips: [tf("Level {}", lvlInfo(S.xp).n), `${nf.format(S.xp)} XP`],
     visual: { type: "medal", b, t },
-    text: `I unlocked "${b.t}" (${TIERS[t - 1]}) on GeoSynapse: ${b.d(b.at[t - 1])}.`,
+    text: tf('I unlocked "{}" ({}) on GeoSynapse: {}.', translateAppText(b.t), translateAppText(TIERS[t - 1]), b.d(b.at[t - 1])),
     url: SITE,
   };
 }
@@ -171,22 +179,22 @@ function levelCard(n) {
   return {
     kind: "level",
     file: `geosynapse-level-${n}`,
-    kicker: "Level up",
-    big: "Level " + n,
+    kicker: translateAppText("Level up"),
+    big: tf("Level {}", n),
     bigSans: true,
-    head: `${nf.format(S.xp)} XP earned`,
+    head: tf("{} XP earned", nf.format(S.xp)),
     chips: profileChips(),
     visual: { type: "level", n },
-    text: `Just reached level ${n} on GeoSynapse, the map-first geography quiz.`,
+    text: tf("Just reached level {} on GeoSynapse, the map-first geography quiz.", n),
     url: SITE,
   };
 }
 function profileChips() {
   const acc = S.tot.a ? Math.round((S.tot.c / S.tot.a) * 100) : 0;
-  const c = [`${acc}% accuracy`];
+  const c = [tf("{}% accuracy", acc)];
   const d = Math.max(dayStreak(), 0);
-  if (d) c.push(`${d}-day streak`);
-  c.push(`${nf.format(S.viewed.length)} countries explored`);
+  if (d) c.push(tf("{}-day streak", d));
+  c.push(tf("{} countries explored", nf.format(S.viewed.length)));
   return c;
 }
 function profileCard() {
@@ -198,14 +206,14 @@ function profileCard() {
   return {
     kind: "profile",
     file: "geosynapse-profile",
-    kicker: "My GeoSynapse",
-    big: "Level " + L.n,
+    kicker: translateAppText("My GeoSynapse"),
+    big: tf("Level {}", L.n),
     bigSans: true,
-    head: `${nf.format(S.xp)} XP, ${got.length}/${BADGES.length} achievements`,
+    head: tf("{} XP, {}/{} achievements", nf.format(S.xp), got.length, BADGES.length),
     chips: profileChips(),
     medals: got.slice(0, 6),
     visual: { type: "globe", ids: S.viewed.filter((id) => C.has(id)), ok: null, zoom: false },
-    text: `I'm level ${L.n} on GeoSynapse with ${acc}% accuracy and ${got.length} achievements. Come play.`,
+    text: tf("I'm level {} on GeoSynapse with {}% accuracy and {} achievements. Come play.", L.n, acc, got.length),
     url: SITE,
   };
 }
@@ -480,7 +488,7 @@ function drawLogo(ctx, x, y, s, th, align = "left") {
   ctx.font = FONT(800, s * 0.62);
   const w1 = ctx.measureText("Geo").width;
   ctx.font = FONT(400, s * 0.62);
-  const w2 = ctx.measureText("Zest").width;
+  const w2 = ctx.measureText("Synapse").width;
   const tw = s + s * 0.3 + w1 + w2;
   const x0 = align === "center" ? x - tw / 2 : x;
   ctx.beginPath();
@@ -499,7 +507,7 @@ function drawLogo(ctx, x, y, s, th, align = "left") {
   ctx.font = FONT(800, s * 0.62);
   ctx.fillText("Geo", x0 + s * 1.3, y + s * 0.03);
   ctx.font = FONT(400, s * 0.62);
-  ctx.fillText("Zest", x0 + s * 1.3 + w1, y + s * 0.03);
+  ctx.fillText("Synapse", x0 + s * 1.3 + w1, y + s * 0.03);
   ctx.textBaseline = "alphabetic";
 }
 function drawChips(ctx, chips, x, y, maxW, px, th, align) {
@@ -704,14 +712,14 @@ function openShare(card) {
   const files = canShareFiles();
   o.innerHTML = `<div class="lvcard shcard">
     <div class="row-x"><b class="cpt">${translateAppText("Share")}</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
-    <div class="shprev" data-f="${SHP.fmt}"><canvas aria-label="Share card preview" role="img"></canvas></div>
-    <div class="shseg" role="tablist" aria-label="Format">${Object.entries(SH_FMT)
-      .map(([k, f]) => `<button role="tab" data-fmt="${k}" aria-selected="${k === SHP.fmt}"><i class="shr-${k}"></i>${f.t}</button>`)
+    <div class="shprev" data-f="${SHP.fmt}"><canvas aria-label="${translateAppText("Share card preview")}" role="img"></canvas></div>
+    <div class="shseg" role="tablist" aria-label="${translateAppText("Format")}">${Object.entries(SH_FMT)
+      .map(([k, f]) => `<button role="tab" data-fmt="${k}" aria-selected="${k === SHP.fmt}"><i class="shr-${k}"></i>${translateAppText(f.t)}</button>`)
       .join("")}</div>
-    <p class="shhint">${SH_FMT[SHP.fmt].hint}</p>
-    <div class="shsw" role="radiogroup" aria-label="Colour">${SH_TH.map(
+    <p class="shhint">${translateAppText(SH_FMT[SHP.fmt].hint)}</p>
+    <div class="shsw" role="radiogroup" aria-label="${translateAppText("Colour")}">${SH_TH.map(
       (t) =>
-        `<button role="radio" data-th="${t.k}" aria-checked="${t.k === SHP.th}" aria-label="${t.t}" style="--a:${t.bg[0]};--b:${t.bg[2]}"></button>`,
+        `<button role="radio" data-th="${t.k}" aria-checked="${t.k === SHP.th}" aria-label="${translateAppText(t.t)}" style="--a:${t.bg[0]};--b:${t.bg[2]}"></button>`,
     ).join("")}</div>
     <div class="shact"><button class="btn" data-go>${SHARE_IC}${files ? translateAppText("Share image") : translateAppText("Save image")}</button><button class="btn ghost" data-l="cp" aria-label="${translateAppText("Copy caption and link")}" title="${translateAppText("Copy caption and link")}"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>${files ? `<button class="btn ghost" data-save aria-label="${translateAppText("Save image")}" title="${translateAppText("Save image")}"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></button>` : ""}</div>
   </div>`;
@@ -768,7 +776,7 @@ function openShare(card) {
       SHP.fmt = f.dataset.fmt;
       persist();
       o.querySelectorAll("[data-fmt]").forEach((b) => b.setAttribute("aria-selected", b === f));
-      o.querySelector(".shhint").textContent = SH_FMT[SHP.fmt].hint;
+      o.querySelector(".shhint").textContent = translateAppText(SH_FMT[SHP.fmt].hint);
       SND.play("tap");
       return draw();
     }
@@ -808,7 +816,7 @@ function openShare(card) {
       }
       return;
     }
-    if (e.target.closest("[data-l]")) toast((await copyText(full)) ? "Caption and link copied" : "Couldn't copy");
+    if (e.target.closest("[data-l]")) toast((await copyText(full)) ? translateAppText("Caption and link copied") : translateAppText("Couldn't copy"));
   };
   setTimeout(() => o.querySelector("[data-go]").focus({ preventScroll: true }), 60);
   return done;
