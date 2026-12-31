@@ -470,18 +470,35 @@ function openFlag(id, anon) {
   d.setAttribute("aria-modal", "true");
   d.setAttribute("aria-label", anon ? "Flag" : "Flag of " + c.n);
   const size = new Blob([svg]).size;
-  d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> · ${size} bytes</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <button class="pill" data-copy>Copiar SVG</button>
-    <button class="pill" data-open>Abrir em aba</button>
+  const sizeStr = size < 1024 ? size + " B" : (size / 1024).toFixed(1) + " KB";
+  d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> ${sizeStr}</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button class="pill" data-copy>Copiar PNG</button>
     <button class="pill" data-dlsvg>Baixar SVG</button>
     <button class="pill" data-dlpng>Baixar PNG</button>
+    <button class="pill" data-open>Abrir em aba</button>
   </div></figcaption></figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
   const close = () => { d.remove(); document.removeEventListener("keydown", k, true); };
   const k = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
-  d.querySelector("[data-copy]").onclick = async (e) => { e.stopPropagation(); try { await navigator.clipboard.writeText(svg); } catch {} };
-  d.querySelector("[data-open]").onclick = (e) => { e.stopPropagation(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); };
+  const svgToPng = (cb) => {
+    const img = new Image();
+    const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    img.onload = () => {
+      const scale = 4;
+      const canvas = document.createElement("canvas");
+      canvas.width = (img.naturalWidth || 512) * scale;
+      canvas.height = (img.naturalHeight || 320) * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => cb(blob), "image/png");
+    };
+    img.src = u;
+  };
+  d.querySelector("[data-copy]").onclick = async (e) => { e.stopPropagation(); svgToPng(async (blob) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }); };
   d.querySelector("[data-dlsvg]").onclick = (e) => { e.stopPropagation(); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = c.id + ".svg"; a.click(); };
-  d.querySelector("[data-dlpng]").onclick = (e) => { e.stopPropagation(); const img = new Image(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); img.onload = () => { const canvas = document.createElement("canvas"); canvas.width = img.naturalWidth || 512; canvas.height = img.naturalHeight || 320; const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, canvas.width, canvas.height); canvas.toBlob((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = c.id + ".png"; a.click(); }); }; img.src = u; };
+  d.querySelector("[data-dlpng]").onclick = (e) => { e.stopPropagation(); svgToPng((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = c.id + ".png"; a.click(); }); };
+  d.querySelector("[data-open]").onclick = (e) => { e.stopPropagation(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); };
   d.addEventListener("click", (e) => { if (!e.target.closest("a,button")) close(); });
   document.addEventListener("keydown", k, true);
   document.body.appendChild(d);
@@ -788,6 +805,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
+      ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
       ["Area", areaTxt(c.ar)],
       [
         "Borders",

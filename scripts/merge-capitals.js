@@ -42,3 +42,5 @@ for (const a3 of Object.keys(S)) {
 
 fs.writeFileSync("scripts/sources/states.json", JSON.stringify(S, null, 2));
 console.log("Matched and wrote:", matched, "capitals");
+
+// Also add population from world-cities-json
