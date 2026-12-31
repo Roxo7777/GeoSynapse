@@ -623,10 +623,7 @@ const M = {
       return p.land;
     const ci = COLOR.get(id) ?? 0,
       reg = regionOf(id);
-    if (this.sub && (RBY.get(id) || {}).sub) {
-      const countryState = this.state.get(this.sub);
-      return countryState ? p[countryState] || p.ink : p.p[COLOR.get(this.sub) ?? ci];
-    }
+    if (this.sub && (RBY.get(id) || {}).sub) return p.p[ci];
     if (this.mix >= 1) return p.p[ci];
     if (this.mix <= 0) return p.reg[reg];
     const key = id;

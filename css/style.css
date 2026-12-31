@@ -1377,15 +1377,14 @@ html[dir="rtl"] .language-select {
   gap: 14px;
 }
 .sthead .flag {
-  width: 44px;
-  height: 30px;
+  height: 66px;
+  max-width: 42%;
   border-radius: 5px;
   overflow: hidden;
   flex: none;
 }
 .sthead .flag svg {
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
 }
 .rows .kv {
   display: flex;
