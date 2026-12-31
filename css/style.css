@@ -745,6 +745,44 @@ svg.i {
   stroke: var(--accent);
   transition: stroke-dasharray 0.5s var(--ease);
 }
+.acct {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  border: 0;
+  transition: opacity 0.25s, height 0.3s var(--ease), margin 0.3s var(--ease);
+}
+.acct .acct-av {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.acct .acct-lbl {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  line-height: 1;
+}
+.acct.logged .acct-lbl {
+  color: var(--text);
+}
+.acct-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.acct-status.syncing { color: var(--accent); }
+.acct-status.error { color: var(--bad, #e55); }
+.acct-status.synced { color: var(--good, #4a4); }
 .dk-only {
   display: none;
 }

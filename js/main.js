@@ -29,6 +29,8 @@ document.addEventListener("keydown", (e) => {
 $("#btnSearch").onclick = openSearch;
 $("#btnPlay").onclick = openPlay;
 $("#btnMe").onclick = () => (SH.kind === "me" ? sheetClose() : openMe());
+const btnAcct = $("#btnAccount");
+if (btnAcct) btnAcct.onclick = () => (typeof acctOpenSheet === "function" ? acctOpenSheet() : null);
 $("#btnBrand").onclick = () => (SH.kind === "settings" ? sheetClose() : openSettings());
 function pjOpen(on) {
   const f = $("#pjFly"),
@@ -159,3 +161,4 @@ if (!S.badges2) checkBadges();
 }
 
 (window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => ensureSeas(), { timeout: 6000 });
+if (typeof acctInit === "function") acctInit();

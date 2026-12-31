@@ -239,6 +239,7 @@ function save() {
     localStorage.setItem(KEY, JSON.stringify(S));
     localStorage.removeItem(LEGACY_KEY);
   } catch (e) {}
+  if (typeof acctScheduleSync === "function") acctScheduleSync();
 }
 function applyTheme() {
   document.documentElement.classList.toggle("night", !!S.settings.night);
