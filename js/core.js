@@ -7,6 +7,7 @@ const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
 const G = window.GEO;
+if (!G.subflags) G.subflags = {};
 const C = new Map(G.countries.map((c) => [c.id, c]));
 const BY2 = new Map(G.countries.map((c) => [c.a2, c]));
 

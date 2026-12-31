@@ -1,6 +1,6 @@
 # Regional flag artwork: sources and licenses
 
-`subflags.js` is a generated, normalized and optimized bundle. Its SVGs are included inline so the static app and state-flag quizzes work offline. The builder removes XML/editor metadata, prefixes SVG IDs, and SVGO optimizes the source artwork; the flag designs themselves retain their source license.
+`data/subflags/<A3>.json` are generated, normalized and optimized bundles loaded lazily per country alongside `data/states/<A3>.json`, so the static app and state-flag quizzes work offline after a country is visited. The builder removes XML/editor metadata, prefixes SVG IDs, SVGO-optimizes artwork that stays small enough, and rasterizes larger artwork to WebP; the flag designs themselves retain their source license.
 
 ## Source repositories
 
@@ -50,4 +50,9 @@
 | MX-VER | [Flag of Veracruz](https://commons.wikimedia.org/wiki/File:Flag_of_Veracruz.svg) |
 | MX-YUC | [Flag of Yucatan](https://commons.wikimedia.org/wiki/File:Flag_of_Yucatan.svg) |
 
-See `scripts/build-subflags.py` for the subdivision-to-source mapping and `scripts/optimize-subflags.js` for the generated bundle's optimization step. Rebuild with `npm run build:subflags`.
+## Additional global sources
+
+- **ISO 3166-2 subdivision flags for the Americas and Europe (plus legacy Australia):** [amckenna41/iso3166-flags](https://github.com/amckenna41/iso3166-flags), under `iso3166-2-flags/<country>/<code>.(svg|png|jpg|jpeg)`. The repository compiles flags from Wikimedia Commons and other public sources; each upstream file page remains the authority for authorship and license.
+- **Wikidata / Wikimedia Commons fallback:** items with a flag image (`P41`) and Wikimedia Commons files (`Special:FilePath`), for subdivisions not present in the ISO repository.
+
+The per-subdivision source mapping is stored in `scripts/sources/subflags.json`; `scripts/build-subflags.js` builds the country bundles and `npm run build:subflags` rebuilds them.

@@ -277,6 +277,10 @@ function startQuiz(o) {
     ensureSub(sb).then((ok) => ok && startQuiz(o));
     return;
   }
+  if (o.mode === "flags" && sb && !flagsSettled(sb)) {
+    ensureSub(sb).then((ok) => ok && startQuiz(o));
+    return;
+  }
   return startQuiz0(o);
 }
 function startQuiz0({ mode, region, n, timer, daily = false, questions, waters = false }) {

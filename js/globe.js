@@ -38,18 +38,43 @@ function geoMeta(r) {
 for (const r of RECS) geoMeta(r);
 
 const subLoads = {};
+const flagLoads = {};
+const flagState = {};
+function ensureFlags(a3) {
+  if (!G.subflags) G.subflags = {};
+  if (flagLoads[a3]) return flagLoads[a3];
+  flagState[a3] = "loading";
+  return (flagLoads[a3] = fetch("data/subflags/" + a3 + ".json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((map) => {
+      Object.assign(G.subflags, map);
+      flagState[a3] = "done";
+      return map;
+    })
+    .catch(() => {
+      delete flagLoads[a3];
+      flagState[a3] = "failed";
+      return {};
+    }));
+}
+function flagsSettled(a3) {
+  return flagState[a3] === "done" || flagState[a3] === "failed";
+}
 function ensureSub(a3) {
   const S2 = SUBS[a3];
   if (!S2) return Promise.resolve(false);
-  if (S2.ready) return Promise.resolve(true);
+  const flagsP = ensureFlags(a3);
+  if (S2.ready) return flagsP.then(() => true);
   return (
     subLoads[a3] ||
-    (subLoads[a3] = fetch("data/states/" + a3 + ".json")
-      .then((r) => {
+    (subLoads[a3] = Promise.all([
+      fetch("data/states/" + a3 + ".json").then((r) => {
         if (!r.ok) throw new Error("states");
         return r.json();
-      })
-      .then((topo) => {
+      }),
+      flagsP,
+    ])
+      .then(([topo]) => {
         const fc = topojson.feature(topo, topo.objects.s);
         for (const f of fc.features) {
           const g = { type: "Feature", id: f.id, properties: {}, geometry: windOK(f.geometry) };

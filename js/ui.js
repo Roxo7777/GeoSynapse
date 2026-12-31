@@ -740,6 +740,12 @@ function openState(c) {
     ]
       .map(([k, v]) => `<div class="kv"><span>${translateAppText(k)}</span><b>${v}</b></div>`)
       .join("")}</div>`;
+  if (!flagSVG(c) && c.st) {
+    ensureFlags(c.st).then(() => {
+      const el = SH.body && SH.body.querySelector(".sthead .flag");
+      if (el && selected === c.id) el.innerHTML = flagSVG(c);
+    });
+  }
   const previousSub = M.sub;
   const previousSelected = selected;
   sheetOpen("country", top, body, { snap: "full", onClose: deselect });
@@ -1016,8 +1022,16 @@ function openPlay() {
   const W = !sc && !!st.wat;
   if (W && st.region === "Islands") st.region = "World";
   const offTxt = (k) => (W ? "Not for waters" : sc ? "Not for states" : "Not for Islands, too few land borders");
+  const flagsPending = sc && !flagsSettled(st.sub);
+  if (flagsPending && st.pick === "flags") {
+    ensureSub(st.sub).then(() => {
+      if (SH.kind === "play" && st.scope === "sub" && st.pick === "flags") openPlay();
+    });
+  }
   const gOff = (k) =>
-    W
+    sc && k === "flags" && flagsPending
+      ? false
+      : W
       ? !(k === "mixed" || WMODES.includes(k)) ||
         (SEA.size > 0 &&
           (k === "mixed" ? !WMODES.some((m) => poolFor(m, R0, true).length >= 4) : poolFor(k, R0, true).length < 4))
@@ -1126,6 +1140,7 @@ function openPlay() {
       () =>
         ensureSub(st.sub).then(() => {
           if (SH.kind === "play") {
+            openPlay();
             setInset();
             M.toRegion(R0);
           }
@@ -1167,7 +1182,8 @@ function openPlay() {
       g.style.setProperty("--i", v === "sub" ? 1 : 0);
       g.querySelectorAll("[data-sc]").forEach((b) => b.setAttribute("aria-checked", b === scb));
       const R1 = v === "sub" ? "@" + st.sub : st.region;
-      if (v === "sub" && poolFor(st.pick === "mixed" ? "locate" : st.pick, R1).length < 4) {
+      const flagsLoading = st.pick === "flags" && !flagsSettled(st.sub);
+      if (v === "sub" && !flagsLoading && poolFor(st.pick === "mixed" ? "locate" : st.pick, R1).length < 4) {
         const noFlags = st.pick === "flags" && SUBS[st.sub];
         st.pick = "locate";
         toast(
@@ -1179,7 +1195,17 @@ function openPlay() {
       playMoved = true;
       setTimeout(() => {
         if (SH.kind === "play") openPlay();
-        (v === "sub" ? ensureSub(st.sub) : Promise.resolve()).then(() => M.toRegion(R1));
+        if (v === "sub") {
+          ensureSub(st.sub).then(() => {
+            if (SH.kind !== "play") return;
+            if (st.pick === "flags" && poolFor("flags", R1).length < 4) {
+              st.pick = "locate";
+              toast("Switched to Locate, no state flags available for " + SUBS[st.sub].name);
+            }
+            openPlay();
+            M.toRegion(R1);
+          });
+        } else M.toRegion(R1);
       }, 200);
       return;
     }
@@ -1191,7 +1217,14 @@ function openPlay() {
         playMoved = true;
         openPlay();
         ensureSub(k).then(() => {
-          if (SH.kind === "play") M.toRegion("@" + k);
+          if (SH.kind === "play") {
+            if (st.pick === "flags" && poolFor("flags", "@" + k).length < 4) {
+              st.pick = "locate";
+              toast("Switched to Locate, no state flags available for " + SUBS[k].name);
+            }
+            openPlay();
+            M.toRegion("@" + k);
+          }
         });
       });
       return;

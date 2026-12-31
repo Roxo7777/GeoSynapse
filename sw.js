@@ -1,4 +1,4 @@
-const CACHE = "geosynapse-v60";
+const CACHE = "geosynapse-v61";
 const SHELL = [
   "./",
   "index.html",
@@ -14,7 +14,6 @@ const SHELL = [
   "js/main.js",
   "js/pwa.js",
   "data/geo.js",
-  "data/subflags.js",
   "data/seas.js",
   "favicon.svg",
   "manifest.webmanifest",

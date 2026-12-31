@@ -123,7 +123,7 @@ npm run build:data
 - Capitals: [SimpleMaps World Cities](https://simplemaps.com/data/world-cities) (CC BY 4.0).
 - Population: [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL), latest year per country.
 - Geoid: EGM96.
-- Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, [hayleox/flags](https://github.com/hayleox/flags) and [russian-flags/regions](https://github.com/russian-flags/regions); source files and license notes are listed in [`data/SUBFLAGS_CREDITS.md`](data/SUBFLAGS_CREDITS.md). Regenerate the bundle with `npm run build:subflags` after installing the dev dependencies.
+- Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, [hayleox/flags](https://github.com/hayleox/flags), [russian-flags/regions](https://github.com/russian-flags/regions) and [amckenna41/iso3166-flags](https://github.com/amckenna41/iso3166-flags); source files and license notes are listed in [`data/SUBFLAGS_CREDITS.md`](data/SUBFLAGS_CREDITS.md). Regenerate the per-country lazy bundles with `npm run build:subflags` after installing the dev dependencies.
 - Fonts: [Inter](https://rsms.me/inter/), [Geist Mono](https://vercel.com/font) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), all under the SIL Open Font License, bundled so the app looks the same on every device.
 - Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback. IPA from eSpeak NG.
 
