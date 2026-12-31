@@ -1386,6 +1386,12 @@ html[dir="rtl"] .language-select {
 .sthead .flagbtn {
   max-width: 42%;
   height: 66px;
+  width: auto;
+}
+.sthead .flagbtn .flag {
+  height: 66px;
+  max-width: 100%;
+  width: auto;
 }
 .sthead .flag svg {
   max-width: 100%;
