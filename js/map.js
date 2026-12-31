@@ -1013,6 +1013,8 @@ const M = {
             ctx.clip();
             ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
             ctx.restore();
+          } else if (typeof image.decode === "function") {
+            image.decode().then(() => this.sched()).catch(() => {});
           }
         }
       }
@@ -1020,22 +1022,6 @@ const M = {
     if (S.settings.countryStateMode === "none") {
       this.sub = null;
       this.only(null);
-    }
-    if (S.settings.countryStateMode === "names" && this.sub) {
-      for (const d of this.ld) {
-        if (d.id && SUBS[this.sub]?.ids.includes(d.id)) {
-          const fs = d.pt ? 11 : 12.5;
-          const label = localizedMapLabel(d.n, d.id);
-          for (const [x, y0] of this.at(d)) {
-            const y = y0 + (d.pt ? 12 : 0);
-            const tw = measure(label, fs, 600);
-            const b = [x - tw / 2 - 3, y - fs * 0.65, x + tw / 2 + 3, y + fs * 0.65];
-            if (hitBox(b)) continue;
-            placed.push(b);
-            this.text(label, x, y, fs, 600, "center", p.lbl, p.halo);
-          }
-        }
-      }
     }
     if (!(this.labels && this.mix >= 0.5)) return;
     for (const d of this.ld) {

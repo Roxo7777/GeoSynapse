@@ -13,7 +13,7 @@ const SH = {
 };
 function sheetOpen(kind, top, body, { snap = "full", onClose, foot = "" } = {}) {
   const was = !SH.el.hidden && SH.state !== "closed";
-  if (SH.onClose) {
+  if (SH.onClose && kind !== SH.kind) {
     const f = SH.onClose;
     SH.onClose = null;
     f();
@@ -653,15 +653,15 @@ function exploreClick(id) {
   openCountry(id);
 }
 function deselect() {
-  if (selected) {
-    M.cls(selected, "sel", false);
-    selected = null;
-    M.showLabels(null);
-    M.setPins([]);
-    M.sub = null;
-    M.only(null);
-    M.forceCountry = false;
-  }
+  if (selected) M.cls(selected, "sel", false);
+  selected = null;
+  M.showLabels(null);
+  M.setPins([]);
+  M.sub = null;
+  M.only(null);
+  M.forceCountry = false;
+  M.labels = S.settings.labels !== false;
+  M.sched();
 }
 function detailRows(c) {
   const id = c.id;
@@ -767,26 +767,27 @@ function openCountry(id) {
   const reg = REGIONS.includes(c.r) ? c.r : "World";
   const top = `<div class="row-x"><span class="cap">${esc(c.sr || c.r)}${c.ind ? "" : ", territory"}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(reg)}</button>`;
+  const changingFocus = SH.kind === "country" && selected && selected !== id;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
-  if (selected && selected !== id) {
-    M.cls(selected, "sel", false);
-  }
+  if (changingFocus) M.cls(selected, "sel", false);
   selected = id;
   M.cls(id, "sel");
   M.setPins([id]);
-  M.forceCountry = S.settings.countryStateMode !== "none" && !!SUBS[id];
-  if (S.settings.countryStateMode === "none" || !SUBS[id]) {
+  const mode = S.settings.countryStateMode;
+  M.forceCountry = mode !== "none" && !!SUBS[id];
+  M.labels = mode === "none" ? S.settings.labels !== false : true;
+  if (mode === "none" || !SUBS[id]) {
     M.sub = null;
     M.only(null);
     M.showLabels([id]);
   } else {
     M.sub = id;
-    M.only(new Set(SUBS[id].ids));
-    M.showLabels(S.settings.countryStateMode === "names" ? SUBS[id].ids : null);
+    M.only(null);
+    M.showLabels(mode === "names" ? SUBS[id].ids : null);
     ensureSub(id).then((ok) => {
       if (ok && selected === id) {
         M.sub = id;
-        M.only(new Set(SUBS[id].ids));
+        M.only(null);
         M.showLabels(S.settings.countryStateMode === "names" ? SUBS[id].ids : null);
         M.build(M.lod || "50");
         M.toRegion("@" + id, 900);
@@ -1536,6 +1537,13 @@ function openSettings() {
       st.countryStateMode = ["none", "names", "flags"].includes(stateMode.dataset.stateMode) ? stateMode.dataset.stateMode : "names";
       save();
       $$("[data-state-mode]", SH.body).forEach((b) => b.setAttribute("aria-pressed", b === stateMode));
+      if (selected && SUBS[selected]) {
+        M.sub = st.countryStateMode === "none" ? null : selected;
+        M.only(null);
+        M.forceCountry = st.countryStateMode !== "none";
+        M.labels = st.countryStateMode === "none" ? st.labels !== false : true;
+        M.showLabels(st.countryStateMode === "names" ? SUBS[selected].ids : null);
+      }
       M.sched();
       return;
     }
