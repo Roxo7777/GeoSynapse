@@ -354,7 +354,7 @@ const shuffle = (a, r = Math.random) => {
 };
 const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
 const flagSVG = (c) =>
-  (c && (G.subflags?.[c.id] || G.flags[c.a2 || (c.st && C.get(c.st)?.a2)])) || "";
+  (c && (c.st ? G.subflags?.[c.id] : G.flags[c.a2])) || "";
 const flag = (c, st = "") =>
   `<span class="flag" style="${st}" aria-hidden="true">${flagSVG(c)}</span>`;
 function fmtLL(ll) {
@@ -545,7 +545,7 @@ function poolFor(mode, region, waters) {
   if (waters) return typeof watPool === "function" ? watPool(mode, region) : [];
   const sb = subOf(region);
   return (sb ? (SUBS[sb] || { cs: [] }).cs : G.countries).filter(
-    (c) => inRegion(c, region) && MODES[mode].ok(c),
+    (c) => inRegion(c, region) && MODES[mode].ok(c) && (mode !== "flags" || !!flagSVG(c)),
   );
 }
 const isIsle = (c) => !(c.b && c.b.length) && c.ar < 30000;

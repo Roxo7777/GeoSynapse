@@ -99,7 +99,7 @@ def source_for(code):
         return "https://commons.wikimedia.org/wiki/Special:Redirect/file/" + urllib.parse.quote(
             COMMONS[code].replace(" ", "_")
         )
-    a3, sub = code.split("-")
+    a3, sub = code.split("-", 1)
     if a3 == "RU":
         return "https://raw.githubusercontent.com/russian-flags/regions/main/assets/" + sub.lower() + "/index.svg"
     if a3 in HAYLEOX:
@@ -141,7 +141,9 @@ def main():
     text = GEO.read_text("utf-8")
     geo = json.loads(text[text.index("=") + 1 : text.rfind(";")])
     out = {}
-    for a3 in ["USA", "AUS", "CAN", "MEX", "BRA", "RUS"]:
+    countries = ["USA", "AUS", "CAN", "MEX", "BRA", "RUS", "IND", "CHN", "DEU", "ARG", "BOL", "COL", "IDN", "JPN", "GBR"]
+    countries = [a3 for a3 in countries if a3 in geo.get("sub", {})]
+    for a3 in countries:
         for m in geo["sub"][a3]["meta"]:
             code = m["id"]
             url = source_for(code)

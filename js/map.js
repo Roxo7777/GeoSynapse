@@ -991,6 +991,35 @@ const M = {
       this.sub = null;
       this.only(null);
     }
+    if (this.sub && S.settings.countryStateMode === "names") {
+      for (const d of forced) {
+        if (!d.id || !G.subflags?.[d.id]) continue;
+        for (const [x, y0] of this.at(d)) {
+          const y = y0 + (d.pt ? 15 : 0);
+          const w = 24, h = 16;
+          const b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
+          if (hitBox(b)) continue;
+          placed.push(b);
+          this.__subFlagImages = this.__subFlagImages || new Map();
+          let image = this.__subFlagImages.get(d.id);
+          if (!image) {
+            image = new Image();
+            image.onload = () => this.sched();
+            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[d.id]);
+            this.__subFlagImages.set(d.id, image);
+          }
+          if (image.complete && image.naturalWidth) {
+            const ctx = this.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
+            ctx.clip();
+            ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
+            ctx.restore();
+          }
+        }
+      }
+    }
     if (!(this.labels && this.mix >= 0.5)) return;
     for (const d of this.ld) {
       if (this.force && this.force.has(d.id)) continue;
