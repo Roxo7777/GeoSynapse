@@ -941,12 +941,7 @@ function renderResults(term) {
           (c.nv || []).some((x) => norm(x[2]).includes(nterm)) ||
           norm(translateAppText(c.n)).includes(nterm),
       )
-      .sort(
-        (a, b) =>
-          b.n.toLowerCase().startsWith(term) - a.n.toLowerCase().startsWith(term) ||
-          b.ind - a.ind ||
-          a.n.localeCompare(b.n),
-      )
+      .sort((a, b) => a.n.localeCompare(b.n))
       .slice(0, 40);
     res.innerHTML = L.length
       ? `<ul class="list">${L.map((c) => rowHTML(c)).join("")}</ul>`

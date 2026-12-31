@@ -970,13 +970,17 @@ function countryPicker(cur, pick) {
     }
   };
   document.addEventListener("keydown", kd, true);
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const q = o.querySelector(".cps input");
   if (q)
     q.oninput = () => {
-      const t = q.value.trim().toLowerCase();
-      o.querySelectorAll(".cprow").forEach(
-        (b) => (b.hidden = !!t && !SUBS[b.dataset.k].name.toLowerCase().includes(t)),
-      );
+      const t = norm(q.value.trim());
+      o.querySelectorAll(".cprow").forEach((b) => {
+        const sub = SUBS[b.dataset.k];
+        const c = C.get(b.dataset.k);
+        const names = [sub.name, c ? c.n : "", c ? c.o : "", ...(c && c.nv ? c.nv.map((x) => x[2]) : []), translateAppText(sub.name)];
+        b.hidden = !!t && !names.some((n) => norm(n).includes(t));
+      });
     };
   o.onclick = (e) => {
     const b = e.target.closest(".cprow");
