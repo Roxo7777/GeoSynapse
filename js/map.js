@@ -987,38 +987,6 @@ const M = {
         }
       }
     }
-    if (S.settings.countryStateMode === "flags" && this.sub) {
-      for (const d of this.ld) {
-        if (!d.id || !SUBS[this.sub]?.ids.includes(d.id) || !G.subflags?.[d.id]) continue;
-        for (const [x, y0] of this.at(d)) {
-          const y = y0 + (d.pt ? 12 : 0);
-          const w = 22,
-            h = 15,
-            b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
-          if (hitBox(b)) continue;
-          placed.push(b);
-          this.__subFlagImages = this.__subFlagImages || new Map();
-          let image = this.__subFlagImages.get(d.id);
-          if (!image) {
-            image = new Image();
-            image.onload = () => this.sched();
-            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[d.id]);
-            this.__subFlagImages.set(d.id, image);
-          }
-          if (image.complete && image.naturalWidth) {
-            const ctx = this.ctx;
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
-            ctx.clip();
-            ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
-            ctx.restore();
-          } else if (typeof image.decode === "function") {
-            image.decode().then(() => this.sched()).catch(() => {});
-          }
-        }
-      }
-    }
     if (S.settings.countryStateMode === "none") {
       this.sub = null;
       this.only(null);

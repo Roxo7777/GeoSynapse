@@ -218,7 +218,7 @@ function load() {
 }
 let S = load();
 S.settings.language = normalizeLanguagePreference(S.settings.language);
-if (!["none", "names", "flags"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
+if (!["none", "names"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
 function applyLanguageSetting() {
   setAppLanguage(S.settings.language);
   nf = new Intl.NumberFormat(APP_LANG, { numberingSystem: "latn" });

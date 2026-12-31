@@ -1467,7 +1467,7 @@ function openSettings() {
     ${sw("calm", "Reduce motion", !!st.calm, "Fewer animations and instant map moves")}
     <div class="set"><span>Units</span><span class="pills"><button class="pill" data-u="km" aria-pressed="${st.units !== "mi"}">km</button><button class="pill" data-u="mi" aria-pressed="${st.units === "mi"}">miles</button></span></div>
     <div class="set"><span><label for="appLanguage">${translateAppText("Language")}</label><small>${translateAppText("Detected from your browser. You can change it anytime.")}</small></span><select class="language-select" id="appLanguage" aria-label="${translateAppText("Language")}">${languageOptions}</select></div>
-    <div class="set state-focus-setting"><span>State divisions in focus<small>Choose how a country's divisions appear when it is selected</small></span><div class="pills state-mode-options" role="radiogroup" aria-label="State divisions in focus"><button class="pill" data-state-mode="none" aria-pressed="${st.countryStateMode === "none"}">None</button><button class="pill" data-state-mode="names" aria-pressed="${st.countryStateMode === "names"}">Names</button><button class="pill" data-state-mode="flags" aria-pressed="${st.countryStateMode === "flags"}">Flags</button></div></div>
+    <div class="set state-focus-setting"><span>State divisions in focus<small>Choose how a country's divisions appear when it is selected</small></span><div class="pills state-mode-options" role="radiogroup" aria-label="State divisions in focus"><button class="pill" data-state-mode="none" aria-pressed="${st.countryStateMode === "none"}">None</button><button class="pill" data-state-mode="names" aria-pressed="${st.countryStateMode === "names" || st.countryStateMode == null}">Names</button></div></div>
     <div class="gap"></div><div class="cap">Quiz</div>
     ${sw("hints", "Direction hints", !!st.hints, "On map questions, a wrong tap shows an arrow toward the answer. Two tries, less XP")}
     <div class="gap"></div><div class="cap">Sound</div>
@@ -1492,7 +1492,7 @@ function openSettings() {
         const d = defaults();
         S = Object.assign(d, o, { settings: Object.assign(d.settings, o.settings || {}) });
         S.settings.language = normalizeLanguagePreference(S.settings.language);
-        if (!["none", "names", "flags"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
+        if (!["none", "names"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
         save();
         applyLanguageSetting();
         applyTheme();
@@ -1534,7 +1534,7 @@ function openSettings() {
     }
     const stateMode = e.target.closest("[data-state-mode]");
     if (stateMode) {
-      st.countryStateMode = ["none", "names", "flags"].includes(stateMode.dataset.stateMode) ? stateMode.dataset.stateMode : "names";
+      st.countryStateMode = ["none", "names"].includes(stateMode.dataset.stateMode) ? stateMode.dataset.stateMode : "names";
       save();
       $$("[data-state-mode]", SH.body).forEach((b) => b.setAttribute("aria-pressed", b === stateMode));
       if (selected && SUBS[selected]) {

@@ -951,7 +951,7 @@ function countryPicker(cur, pick) {
     `<button class="cprow" role="radio" aria-checked="${k === cur}" data-k="${k}">${flag(C.get(k) || { a2: "" })}<span><b>${esc(x.name)}</b><small>${esc(subCount(x))}</small></span>${k === cur ? `<i class="cpck">${CK}</i>` : ""}</button>`;
   o.innerHTML = `<div class="lvcard"><div class="row-x"><b class="cpt">Choose a country</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
     ${L.length > 10 ? `<label class="searchbox cps">${I.search}<input type="search" placeholder="Search countries" aria-label="Search countries"></label>` : ""}
-    <div class="cplist" role="radiogroup">${L.map(row).join("")}</div><p class="cpnote">More countries are being added soon.</p></div>`;
+    <div class="cplist" role="radiogroup">${L.map(row).join("")}</div></div>`;
   document.body.appendChild(o);
   requestAnimationFrame(() => o.classList.add("on"));
   const close = () => {
