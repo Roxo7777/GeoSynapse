@@ -988,24 +988,22 @@ const M = {
       }
     }
     if (S.settings.countryStateMode === "flags" && this.sub) {
-      for (const id of SUBS[this.sub]?.ids || []) {
-        const c = C.get(id);
-        if (!c || !G.subflags?.[id]) continue;
-        const it = this.dotPos.get(id) || (c.ll ? P([c.ll[1], c.ll[0]]) : null);
-        if (!it) continue;
-        for (const [x, y] of this.at(it)) {
-          const w = 18,
-            h = 12,
+      for (const d of this.ld) {
+        if (!d.id || !SUBS[this.sub]?.ids.includes(d.id) || !G.subflags?.[d.id]) continue;
+        for (const [x, y0] of this.at(d)) {
+          const y = y0 + (d.pt ? 12 : 0);
+          const w = 22,
+            h = 15,
             b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
           if (hitBox(b)) continue;
           placed.push(b);
-          c.__subFlagCanvas = c.__subFlagCanvas || new Map();
-          let image = c.__subFlagCanvas.get(id);
+          this.__subFlagImages = this.__subFlagImages || new Map();
+          let image = this.__subFlagImages.get(d.id);
           if (!image) {
             image = new Image();
             image.onload = () => this.sched();
-            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[id]);
-            c.__subFlagCanvas.set(id, image);
+            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[d.id]);
+            this.__subFlagImages.set(d.id, image);
           }
           if (image.complete && image.naturalWidth) {
             const ctx = this.ctx;
