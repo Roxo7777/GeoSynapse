@@ -615,6 +615,35 @@ async function openSay(id) {
   const first = d.querySelector("[data-i]:not([disabled])");
   first && first.focus({ preventScroll: true });
 }
+document.addEventListener("contextmenu", (e) => {
+  const f = e.target.closest("[data-flag]");
+  if (!f) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const id = f.dataset.flag;
+  const c = C.get(id);
+  const svg = flagSVG(c);
+  if (!svg) return;
+  const old = document.querySelector(".flagctx");
+  if (old) old.remove();
+  const m = document.createElement("div");
+  m.className = "flagctx";
+  m.style.cssText = "position:fixed;left:" + e.clientX + "px;top:" + e.clientY + "px;z-index:9999;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:4px;min-width:150px;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.4)";
+  const item = (label, fn) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.style.cssText = "display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 10px;cursor:pointer;border-radius:4px";
+    b.onmouseenter = () => (b.style.background = "#333");
+    b.onmouseleave = () => (b.style.background = "none");
+    b.onclick = (ev) => { ev.stopPropagation(); m.remove(); fn(); };
+    return b;
+  };
+  m.appendChild(item("Copiar SVG", async () => { try { await navigator.clipboard.writeText(svg); } catch {} }));
+  m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
+  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
+  document.body.appendChild(m);
+  setTimeout(() => document.addEventListener("click", () => m.remove(), { once: true }), 0);
+});
 document.addEventListener(
   "click",
   (e) => {
