@@ -32,6 +32,20 @@ const APP_TRANSLATIONS = {
     "That file is not a GeoSynapse backup": "该文件不是 GeoSynapse 备份", "Backup downloaded": "备份已下载",
     "Progress erased": "进度已清除", "No audio for this one": "此内容没有音频",
     "Too few places in this mix, add a region": "此组合中的地点太少，请添加一个地区",
+    "Game type": "游戏类型", "Find 6 countries on the map": "在地图上找出6个国家",
+    "Name 6 highlighted countries": "识别6个高亮国家", "Name 6 capitals": "识别6个首都",
+    "Recognise 6 flags": "识别6面国旗", "Place 6 languages": "找出6种语言",
+    "Match 6 currencies": "配对6种货币", "Find 6 neighbors": "找出6个邻国",
+    "Find the country on the map": "在地图上找出国家", "Name the highlighted country": "识别高亮国家",
+    "Pick each country's capital": "选择每个国家的首都", "Name the country from its flag": "根据国旗识别国家",
+    "Find where a language is official": "找出该语言的官方使用地区", "Pick each country's currency": "选择每个国家的货币",
+    "Spot the country that shares a border": "找出接壤国家", "A bit of everything": "各种类型混合",
+    departments: "省", department: "省", divisions: "行政区", division: "行政区",
+    provinces: "省份", province: "省份", regions: "地区", region: "地区",
+    districts: "地区", district: "地区", counties: "县", county: "县",
+    municipalities: "市", municipality: "市", states: "州", state: "州",
+    governorates: "省", governorate: "省", prefectures: "县", prefecture: "县",
+    Pando: "潘多", Beni: "贝尼", Bolivia: "玻利维亚",
   },
   hi: {
     Search: "खोजें", Play: "खेलें", Settings: "सेटिंग्स", Display: "प्रदर्शन", Night: "रात मोड",
@@ -55,6 +69,20 @@ const APP_TRANSLATIONS = {
     "That file is not a GeoSynapse backup": "यह GeoSynapse बैकअप फ़ाइल नहीं है", "Backup downloaded": "बैकअप डाउनलोड हुआ",
     "Progress erased": "प्रगति मिटाई गई", "No audio for this one": "इसके लिए ऑडियो उपलब्ध नहीं है",
     "Too few places in this mix, add a region": "इस मिश्रण में बहुत कम स्थान हैं; कोई क्षेत्र जोड़ें",
+    "Game type": "खेल का प्रकार", "Find 6 countries on the map": "मानचित्र पर 6 देश खोजें",
+    "Name 6 highlighted countries": "6 चिह्नित देशों की पहचान करें", "Name 6 capitals": "6 राजधानियों की पहचान करें",
+    "Recognise 6 flags": "6 झंडों को पहचानें", "Place 6 languages": "6 भाषाएँ खोजें",
+    "Match 6 currencies": "6 मुद्राओं का मिलान करें", "Find 6 neighbors": "6 पड़ोसी देश खोजें",
+    "Find the country on the map": "मानचित्र पर देश खोजें", "Name the highlighted country": "चिह्नित देश की पहचान करें",
+    "Pick each country's capital": "हर देश की राजधानी चुनें", "Name the country from its flag": "झंडे से देश पहचानें",
+    "Find where a language is official": "जानें भाषा कहाँ आधिकारिक है", "Pick each country's currency": "हर देश की मुद्रा चुनें",
+    "Spot the country that shares a border": "सीमा साझा करने वाला देश खोजें", "A bit of everything": "सबका मिश्रण",
+    departments: "विभाग", department: "विभाग", divisions: "प्रभाग", division: "प्रभाग",
+    provinces: "प्रदेश", province: "प्रदेश", regions: "क्षेत्र", region: "क्षेत्र",
+    districts: "जिले", district: "जिला", counties: "काउंटी", county: "काउंटी",
+    municipalities: "नगर पालिकाएँ", municipality: "नगर पालिका", states: "राज्य", state: "राज्य",
+    governorates: "प्रांत", governorate: "प्रांत", prefectures: "प्रशासनिक क्षेत्र", prefecture: "प्रशासनिक क्षेत्र",
+    Pando: "पांडो", Beni: "बेनी", Bolivia: "बोलिविया",
   },
   es: {
     Search: "Buscar", Play: "Jugar", Settings: "Configuración", Display: "Pantalla", Night: "Modo oscuro",
@@ -78,6 +106,20 @@ const APP_TRANSLATIONS = {
     "That file is not a GeoSynapse backup": "Ese archivo no es una copia de GeoSynapse", "Backup downloaded": "Copia descargada",
     "Progress erased": "Progreso borrado", "No audio for this one": "No hay audio para este elemento",
     "Too few places in this mix, add a region": "Hay pocos lugares en esta mezcla; añade una región",
+    "Game type": "Tipo de juego", "Find 6 countries on the map": "Encuentra 6 países en el mapa",
+    "Name 6 highlighted countries": "Identifica 6 países destacados", "Name 6 capitals": "Identifica 6 capitales",
+    "Recognise 6 flags": "Reconoce 6 banderas", "Place 6 languages": "Ubica 6 idiomas",
+    "Match 6 currencies": "Relaciona 6 monedas", "Find 6 neighbors": "Encuentra 6 países vecinos",
+    "Find the country on the map": "Encuentra el país en el mapa", "Name the highlighted country": "Identifica el país destacado",
+    "Pick each country's capital": "Elige la capital de cada país", "Name the country from its flag": "Identifica el país por su bandera",
+    "Find where a language is official": "Encuentra dónde es oficial un idioma", "Pick each country's currency": "Elige la moneda de cada país",
+    "Spot the country that shares a border": "Encuentra el país que comparte frontera", "A bit of everything": "Un poco de todo",
+    departments: "departamentos", department: "departamento", divisions: "divisiones", division: "división",
+    provinces: "provincias", province: "provincia", regions: "regiones", region: "región",
+    districts: "distritos", district: "distrito", counties: "condados", county: "condado",
+    municipalities: "municipios", municipality: "municipio", states: "estados", state: "estado",
+    governorates: "gobernaciones", governorate: "gobernación", prefectures: "prefecturas", prefecture: "prefectura",
+    Pando: "Pando", Beni: "Beni", Bolivia: "Bolivia",
   },
   ar: {
     Search: "بحث", Play: "العب", Settings: "الإعدادات", Display: "العرض", Night: "الوضع الليلي",
@@ -100,6 +142,20 @@ const APP_TRANSLATIONS = {
     "Progress restored": "تمت استعادة التقدم", "That file is not a GeoSynapse backup": "هذا الملف ليس نسخة GeoSynapse احتياطية",
     "Backup downloaded": "تم تنزيل النسخة الاحتياطية", "Progress erased": "تم مسح التقدم", "No audio for this one": "لا يتوفر صوت لهذا العنصر",
     "Too few places in this mix, add a region": "عدد الأماكن في هذا المزيج قليل جدًا؛ أضف منطقة",
+    "Game type": "نوع اللعبة", "Find 6 countries on the map": "اعثر على 6 دول على الخريطة",
+    "Name 6 highlighted countries": "عرّف على 6 دول محددة", "Name 6 capitals": "عرّف على 6 عواصم",
+    "Recognise 6 flags": "تعرف على 6 أعلام", "Place 6 languages": "حدد مواقع 6 لغات",
+    "Match 6 currencies": "طابق 6 عملات", "Find 6 neighbors": "اعثر على 6 دول مجاورة",
+    "Find the country on the map": "اعثر على الدولة على الخريطة", "Name the highlighted country": "عرّف على الدولة المحددة",
+    "Pick each country's capital": "اختر عاصمة كل دولة", "Name the country from its flag": "عرّف الدولة من علمها",
+    "Find where a language is official": "اعثر على مكان رسمية اللغة", "Pick each country's currency": "اختر عملة كل دولة",
+    "Spot the country that shares a border": "اعثر على الدولة المتاخمة", "A bit of everything": "مزيج من كل شيء",
+    departments: "إدارات", department: "إدارة", divisions: "تقسيمات", division: "تقسيم",
+    provinces: "مقاطعات", province: "مقاطعة", regions: "مناطق", region: "منطقة",
+    districts: "مناطق", district: "منطقة", counties: "مقاطعات", county: "مقاطعة",
+    municipalities: "بلديات", municipality: "بلدية", states: "ولايات", state: "ولاية",
+    governorates: "محافظات", governorate: "محافظة", prefectures: "محافظات", prefecture: "محافظة",
+    Pando: "باندو", Beni: "بيني", Bolivia: "بوليفيا",
   },
   "pt-BR": {
     Search: "Buscar", Play: "Jogar", Settings: "Configurações", Display: "Exibição", Night: "Modo noturno",
@@ -123,6 +179,23 @@ const APP_TRANSLATIONS = {
     "That file is not a GeoSynapse backup": "Esse arquivo não é um backup do GeoSynapse", "Backup downloaded": "Backup baixado",
     "Progress erased": "Progresso apagado", "No audio for this one": "Não há áudio para este item",
     "Too few places in this mix, add a region": "Poucos locais nesta combinação; adicione uma região",
+    "Game type": "Tipo de jogo", Country: "País", "Countries": "Países", "States": "Estados", "DESAFIO DIÁRIO": "DESAFIO DIÁRIO", "DAILY CHALLENGE": "DESAFIO DIÁRIO",
+    "Find 6 countries on the map": "Encontre 6 países no mapa",
+    "Name 6 highlighted countries": "Identifique 6 países destacados", "Name 6 capitals": "Identifique 6 capitais",
+    "Recognise 6 flags": "Reconheça 6 bandeiras", "Place 6 languages": "Localize 6 idiomas",
+    "Match 6 currencies": "Associe 6 moedas", "Find 6 neighbors": "Encontre 6 países vizinhos",
+    "Find the country on the map": "Encontre o país no mapa", "Name the highlighted country": "Identifique o país destacado",
+    "Pick each country's capital": "Escolha a capital de cada país", "Name the country from its flag": "Identifique o país pela bandeira",
+    "Find where a language is official": "Encontre onde o idioma é oficial", "Pick each country's currency": "Escolha a moeda de cada país",
+    "Spot the country that shares a border": "Encontre o país que faz fronteira", "A bit of everything": "Um pouco de tudo",
+    "Departament divisions": "Divisões departamentais", departments: "departamentos", department: "departamento",
+    divisions: "divisões", division: "divisão", provinces: "províncias", province: "província",
+    regions: "regiões", region: "região", districts: "distritos", district: "distrito",
+    counties: "condados", county: "condado", municipalities: "municípios", municipality: "município",
+    states: "estados", state: "estado", governorates: "províncias", governorate: "província",
+    prefectures: "prefeituras", prefecture: "prefeitura", divisions: "divisões", division: "divisão",
+    Pando: "Pando", Beni: "Beni", Bolivia: "Bolívia", Brazil: "Brasil", "Costa do Marfim": "Costa do Marfim",
+    "Name the department from its flag": "Identifique o departamento pela bandeira",
   },
 };
 Object.assign(APP_TRANSLATIONS["zh-Hans"], {
@@ -277,7 +350,13 @@ function activeAppLanguage(preference = "auto") {
   return normalized === "auto" ? detectAppLanguage() : normalized;
 }
 function translateAppText(text, language = APP_LANG) {
-  const translated = (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][text]) || text;
+  let translated = (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][text]) || text;
+  translated = translated.replace(/\b(\d+) (departments|department|divisions|division|provinces|province|regions|region|districts|district|counties|county|municipalities|municipality|states|state|governorates|governorate|prefectures|prefecture)\b/gi, (match, number, unit) => {
+    const translatedUnit = APP_TRANSLATIONS[language]?.[unit.toLowerCase()] || unit;
+    return `${number} ${translatedUnit}`;
+  });
+  translated = translated.replace(/\bWorldwide\b/g, (APP_TRANSLATIONS[language]?.Worldwide) || "Worldwide");
+  translated = translated.replace(/\bWorld\b/g, (APP_TRANSLATIONS[language]?.World) || "World");
   return translateCountryNames(translated, language);
 }
 const translatedTextNodes = new WeakMap();
