@@ -761,7 +761,7 @@ function finish() {
     <div class="res-top"><span class="big">${pct}%</span><span class="res-r"><span class="mono res-c">${correct}/${total} correct</span><span class="res-xp" id="resXp">+<b id="xpn">0</b> xp</span></span></div>
     ${missed.length ? `<div class="cap">Review</div><ul class="list" style="max-height:26vh;overflow:auto">${missed.map((x) => (SEA.has(x.q.ans) ? seaRow(SEA.get(x.q.ans), SEA_KIND[SEA.get(x.q.ans).k]) : rowHTML(C.get(x.q.ans), x.q.sea && x.q.mode === "neighbours" ? "Coasts" : MODES[x.q.mode].t)).replace(`<span class="n">${esc(place(x.q.ans).n)}</span>`, `<span class="n">${esc(label(x))}</span>`)).join("")}</ul>` : ""}
     <div class="res-act">${Q.daily ? "" : `<button class="btn ghost" id="again">Again</button>`}<button class="btn ghost" id="shareRes">${SHARE_IC}Share</button><button class="btn" id="done">Done</button></div>
-    ${nudge ? `<a class="nudge" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Enjoying GeoZest? Support it</a>` : ""}
+    ${nudge ? `<a class="nudge" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Enjoying GeoSynapse? Support its creator</a>` : ""}
   </div>`;
   const last = { mode: Q.mode, region: Q.region, n: total, timer: Q.timer, waters: Q.waters };
   const res = {

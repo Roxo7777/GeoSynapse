@@ -1,26 +1,26 @@
-# GeoZest
+# GeoSynapse
 
-> GeoZest is a free, open-source (GPL-3.0), map-first geography quiz that runs in the browser on a 3D globe. No ads, no sign-up, installable as an app and playable offline.
+> GeoSynapse is a free, open-source, map-first geography quiz that runs in the browser on a 3D globe. It has no ads or sign-up, can be installed as an app, and works offline.
 
-GeoZest helps people learn world geography: where every country is, its flag, capital, languages, currency and neighbours. Country names, capitals and languages can be heard in their own languages, mostly from real native-speaker recordings on Wikimedia Commons.
+Explore countries, flags, capitals, languages, currencies, borders and neighboring countries. Hear native pronunciations, play daily challenges, and track quiz progress locally in your browser.
 
 ## Play
 
-- [GeoZest](https://aumgupta.github.io/GeoZest/): the web app
-- [Daily challenge](https://aumgupta.github.io/GeoZest/?play=daily): six questions, the same for everyone each day
+- [GeoSynapse](https://roxo7777.github.io/GeoSynapse/): the web app
+- [Daily challenge](https://roxo7777.github.io/GeoSynapse/?play=daily)
 
 ## Features
 
 - Quiz modes: Locate, Identify, Capitals, Flags, Languages, Currencies, Neighbors and Mixed
-- Waters option: find and name 81 oceans, seas, gulfs, bays and straits, or pick countries on their coasts
-- Optional direction hints: after a wrong tap on the map, an arrow points toward the answer
-- Regions: the whole world, any mix of continents, or islands; state and province quizzes for India, the United States, Russia, China, Brazil, Canada, Australia and Mexico
-- Map views: 3D globe, geoid heights (EGM96), Equal Earth and Mercator
-- Progress: XP levels, mastery by mode and region, 15 achievements with bronze, silver and gold tiers
-- Share cards for results and achievements in story, square and wide formats
+- State and province quizzes for India, the United States, Russia, China, Brazil, Canada, Australia and Mexico
+- Regional-flag quizzes where regional flag artwork is available: the United States, Russia, Brazil, Canada, Australia and Mexico
+- 3D globe, geoid heights, Equal Earth and Mercator map views
+- Progress levels, achievements, regional mastery and share cards
+- Offline support after the app has loaded
 
 ## Project
 
-- [Source code](https://github.com/AumGupta/GeoZest): GitHub repository, GPL-3.0
-- [Audio credits](https://github.com/AumGupta/GeoZest/blob/main/AUDIO_CREDITS.md): Wikimedia Commons recordings and their licences
-- [Support the project](https://github.com/sponsors/AumGupta)
+- [Source code](https://github.com/Roxo7777/GeoSynapse): GeoSynapse repository, GPL-3.0
+- [Regional flag sources and licenses](https://github.com/Roxo7777/GeoSynapse/blob/main/data/SUBFLAGS_CREDITS.md)
+- [Original upstream source](https://github.com/AumGupta/GeoZest): project lineage and attribution
+- [Original author support](https://github.com/sponsors/AumGupta)

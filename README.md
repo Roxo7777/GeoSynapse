@@ -11,16 +11,16 @@
 [![Play GeoSynapse](https://img.shields.io/badge/Play-GeoSynapse-000000?logo=googlechrome&logoColor=white)](https://roxo7777.github.io/GeoSynapse/)
 [![Source repository](https://img.shields.io/badge/source-public-2da44e?logo=github)](https://github.com/Roxo7777/GeoSynapse)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![Upstream project](https://img.shields.io/badge/upstream-GeoZest-1f6feb)](https://github.com/AumGupta/GeoZest)
+[![Original upstream](https://img.shields.io/badge/original-upstream-1f6feb)](https://github.com/AumGupta/GeoZest)
 
 <p>
-  <img src="docs/assets/preview-desktop.gif" width="65%" alt="GeoZest on desktop: the globe, map views and a quiz">
-  <img src="docs/assets/preview-mobile.gif" width="25.3%" alt="GeoZest on a phone: a Locate quiz">
+  <img src="docs/assets/preview-desktop.gif" width="65%" alt="GeoSynapse on desktop: the globe, map views and a quiz">
+  <img src="docs/assets/preview-mobile.gif" width="25.3%" alt="GeoSynapse on a phone: a Locate quiz">
 </p>
 
-GeoSynapse is an independently maintained fork of [GeoZest by AumGupta](https://github.com/AumGupta/GeoZest). Explore countries on a 3D globe, hear native pronunciations, and quiz yourself on maps, flags, capitals, languages, currencies and borders. The inherited in-app interface still carries the GeoZest name.
+GeoSynapse is an independently maintained geography quiz based on an open-source upstream project. Explore countries on a 3D globe, hear native pronunciations, and quiz yourself on maps, flags, capitals, languages, currencies and borders. The original source and author are credited in the links below.
 
-**Play GeoSynapse:** [roxo7777.github.io/GeoSynapse](https://roxo7777.github.io/GeoSynapse/) · **Original demo:** [aumgupta.github.io/GeoZest](https://aumgupta.github.io/GeoZest/)
+**Play GeoSynapse:** [roxo7777.github.io/GeoSynapse](https://roxo7777.github.io/GeoSynapse/) · **Original upstream project and demo:** [AumGupta's source](https://github.com/AumGupta/GeoZest) · [original demo](https://aumgupta.github.io/GeoZest/)
 
 </div>
 
@@ -112,7 +112,7 @@ npm run build:data
    git switch -c my-change
    ```
 2. Run it locally and test on both phone and desktop sizes.
-3. Submit a Pull Request to `Roxo7777/GeoSynapse`. For changes to the original project, contribute separately at [AumGupta/GeoZest](https://github.com/AumGupta/GeoZest).
+3. Submit a Pull Request to `Roxo7777/GeoSynapse`. For changes to the upstream source, contribute separately at [AumGupta's original repository](https://github.com/AumGupta/GeoZest).
 
 ## Data & Credits
 
@@ -133,6 +133,6 @@ GeoSynapse retains the upstream project's [GNU General Public License v3.0 (GPL-
 
 ## Support & Feedback
 
-For suggestions, feature requests, or bug reports about GeoSynapse, use [GeoSynapse issues](https://github.com/Roxo7777/GeoSynapse/issues). For the upstream project, use [GeoZest issues](https://github.com/AumGupta/GeoZest/issues).
+For suggestions, feature requests, or bug reports about GeoSynapse, use [GeoSynapse issues](https://github.com/Roxo7777/GeoSynapse/issues). For the upstream source, use [the original project's issues](https://github.com/AumGupta/GeoZest/issues).
 
 To support the original author, visit [AumGupta's GitHub Sponsors page](https://github.com/sponsors/AumGupta).

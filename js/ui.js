@@ -1258,7 +1258,7 @@ const IC = {
   back: '<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
 };
 const ME_FOOT = () => {
-  return `<a class="cta primary" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Support</a><a class="cta ghost" href="${LINKS.repo}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></svg>GitHub</a>`;
+  return `<a class="cta ghost" href="${LINKS.repo}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></svg>GitHub</a>`;
 };
 const bIc = (b) => IC[b.ic] || I[b.ic] || IC.star;
 
@@ -1369,7 +1369,7 @@ function openMe() {
         return `<button class="achc${t ? " on" : ""}" style="--i:${i}" data-badge="${b.id}" aria-label="${b.t}, ${t ? TIERS[t - 1] : "locked"}">${medal(b, t)}<span class="at">${b.t}</span><span class="ap">${nx ? `${nf.format(Math.min(v, nx))}/${nf.format(nx)}` : "Maxed"}</span></button>`;
       })
       .join("")}</div>
-    <a class="nudge supc" id="supc" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Enjoying GeoZest? Support it</a>`;
+    <a class="nudge supc" id="supc" href="${LINKS.support}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)" stroke="none"/></svg>Enjoying GeoSynapse? Support its creator</a>`;
   sheetOpen("me", top, body, { snap: "full", onClose: () => coverage(false) });
   coverage(true);
   {
@@ -1467,7 +1467,7 @@ function openSettings() {
         openSettings();
         toast("Progress restored");
       } catch (err) {
-        toast("That file is not a GeoZest backup");
+        toast("That file is not a GeoSynapse backup");
       }
     };
     rd.readAsText(f);
@@ -1501,7 +1501,7 @@ function openSettings() {
     if (e.target.closest("#bkUp")) {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
-      a.download = `geozest-progress-${todayKey()}.json`;
+      a.download = `geosynapse-progress-${todayKey()}.json`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => {

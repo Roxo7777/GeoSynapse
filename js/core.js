@@ -171,7 +171,8 @@ const I = {
   mute: ic('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
 };
 
-const KEY = "geozest.v1";
+const KEY = "geosynapse.v1";
+const LEGACY_KEY = "geozest.v1";
 const defaults = () => ({
   xp: 0,
   prog: {},
@@ -201,9 +202,12 @@ const defaults = () => ({
 });
 function load() {
   try {
-    const s = localStorage.getItem(KEY) || localStorage.getItem("meridian-atlas.v1");
+    const current = localStorage.getItem(KEY);
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    const s = current || legacy || localStorage.getItem("meridian-atlas.v1");
     if (s) {
       const o = JSON.parse(s);
+      if (!current && legacy) localStorage.setItem(KEY, legacy);
       const d = defaults();
       return Object.assign(d, o, { settings: Object.assign(d.settings, o.settings || {}) });
     }
@@ -218,6 +222,7 @@ if (!S.settings.v3) {
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
+    localStorage.removeItem(LEGACY_KEY);
   } catch (e) {}
 }
 function applyTheme() {

@@ -135,13 +135,13 @@ function resultCard(R) {
   const url = R.daily ? SITE + "?play=daily" : SITE;
   const where = R.waters ? (regionText(R.region) === "World" ? "world waters" : `${regionText(R.region)} waters`) : regionText(R.region);
   const text = R.daily
-    ? `GeoZest daily challenge, ${shortDate()}\n${grid} ${R.correct}/${R.total}\nCan you beat it?`
-    : `I got ${R.correct}/${R.total} on GeoZest ${R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t} (${where}). ${grid}\nCan you beat it?`;
+    ? `GeoSynapse daily challenge, ${shortDate()}\n${grid} ${R.correct}/${R.total}\nCan you beat it?`
+    : `I got ${R.correct}/${R.total} on GeoSynapse ${R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t} (${where}). ${grid}\nCan you beat it?`;
   const chips = [`+${nf.format(R.gained)} XP`, `Level ${R.lv}`];
   if (R.run >= 3) chips.push(`${R.run} in a row`);
   return {
     kind: "result",
-    file: `geozest-${R.daily ? "daily" : R.mode}-${R.correct}of${R.total}`,
+    file: `geosynapse-${R.daily ? "daily" : R.mode}-${R.correct}of${R.total}`,
     kicker: R.daily ? `Daily challenge, ${shortDate()}` : `${R.waters && R.mode === "neighbours" ? "Coasts" : MODES[R.mode].t} quiz, ${where}`,
     big: pct + "%",
     head: `${verdict(pct)}. ${R.correct} of ${R.total} right`,
@@ -155,7 +155,7 @@ function resultCard(R) {
 function badgeCard(b, t) {
   return {
     kind: "badge",
-    file: `geozest-${b.id}-${TIERS[t - 1].toLowerCase()}`,
+    file: `geosynapse-${b.id}-${TIERS[t - 1].toLowerCase()}`,
     kicker: "Achievement unlocked",
     big: b.t,
     bigSans: true,
@@ -163,21 +163,21 @@ function badgeCard(b, t) {
     sub: b.d(b.at[t - 1]),
     chips: [`Level ${lvlInfo(S.xp).n}`, `${nf.format(S.xp)} XP`],
     visual: { type: "medal", b, t },
-    text: `I unlocked "${b.t}" (${TIERS[t - 1]}) on GeoZest: ${b.d(b.at[t - 1])}.`,
+    text: `I unlocked "${b.t}" (${TIERS[t - 1]}) on GeoSynapse: ${b.d(b.at[t - 1])}.`,
     url: SITE,
   };
 }
 function levelCard(n) {
   return {
     kind: "level",
-    file: `geozest-level-${n}`,
+    file: `geosynapse-level-${n}`,
     kicker: "Level up",
     big: "Level " + n,
     bigSans: true,
     head: `${nf.format(S.xp)} XP earned`,
     chips: profileChips(),
     visual: { type: "level", n },
-    text: `Just reached level ${n} on GeoZest, the map-first geography quiz.`,
+    text: `Just reached level ${n} on GeoSynapse, the map-first geography quiz.`,
     url: SITE,
   };
 }
@@ -197,15 +197,15 @@ function profileCard() {
   const acc = S.tot.a ? Math.round((S.tot.c / S.tot.a) * 100) : 0;
   return {
     kind: "profile",
-    file: "geozest-profile",
-    kicker: "My GeoZest",
+    file: "geosynapse-profile",
+    kicker: "My GeoSynapse",
     big: "Level " + L.n,
     bigSans: true,
     head: `${nf.format(S.xp)} XP, ${got.length}/${BADGES.length} achievements`,
     chips: profileChips(),
     medals: got.slice(0, 6),
     visual: { type: "globe", ids: S.viewed.filter((id) => C.has(id)), ok: null, zoom: false },
-    text: `I'm level ${L.n} on GeoZest with ${acc}% accuracy and ${got.length} achievements. Come play.`,
+    text: `I'm level ${L.n} on GeoSynapse with ${acc}% accuracy and ${got.length} achievements. Come play.`,
     url: SITE,
   };
 }
@@ -657,8 +657,14 @@ async function renderCard(cv, card, fk, tk) {
 
 /* ---------- share sheet ---------- */
 const SHP = { fmt: "story", th: "grape" };
+const SHARE_KEY = "geosynapse.share";
+const LEGACY_SHARE_KEY = "geozest.share";
 try {
-  Object.assign(SHP, JSON.parse(localStorage.getItem("geozest.share") || "{}"));
+  const current = localStorage.getItem(SHARE_KEY);
+  const legacy = localStorage.getItem(LEGACY_SHARE_KEY);
+  Object.assign(SHP, JSON.parse(current || legacy || "{}"));
+  if (!current && legacy) localStorage.setItem(SHARE_KEY, legacy);
+  if (legacy) localStorage.removeItem(LEGACY_SHARE_KEY);
 } catch (e) {}
 const canShareFiles = () => {
   try {
@@ -734,7 +740,7 @@ function openShare(card) {
   };
   const persist = () => {
     try {
-      localStorage.setItem("geozest.share", JSON.stringify(SHP));
+      localStorage.setItem(SHARE_KEY, JSON.stringify(SHP));
     } catch (e) {}
   };
   draw();
