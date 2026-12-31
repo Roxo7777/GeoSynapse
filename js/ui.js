@@ -440,7 +440,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     ? `${esc(c.l.slice(0, LMAX).join(", "))}<span class="lmore" hidden>, ${esc(c.l.slice(LMAX).join(", "))}</span> <button class="pill lbtn" data-lmore>+${c.l.length - LMAX}</button>`
     : esc(c.l.join(", "));
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}</div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -642,14 +642,9 @@ async function openSay(id) {
   first && first.focus({ preventScroll: true });
 }
 document.addEventListener("contextmenu", (e) => {
-  let id = null;
   const f = e.target.closest("[data-flag]");
-  if (f) id = f.dataset.flag;
-  else {
-    const opt = e.target.closest("[data-id]");
-    if (opt) id = opt.dataset.id;
-    else if (e.target.closest(".sthead")) id = window._lastStateId;
-  }
+  if (!f) return;
+  const id = f.dataset.flag;
   if (!id) return;
   const c = (typeof C !== "undefined" && C.get) ? C.get(id) : null;
   const svg = (typeof flagSVG === "function") ? flagSVG(c || { id }) : "";
@@ -700,6 +695,15 @@ document.addEventListener(
     if (f) {
       e.stopPropagation();
       openFlag(f.dataset.flag, !!f.dataset.anon);
+      return;
+    }
+    const cp = e.target.closest("[data-copyname]");
+    if (cp) {
+      e.stopPropagation();
+      try { navigator.clipboard.writeText(cp.dataset.copyname); } catch {}
+      const orig = cp.textContent;
+      cp.textContent = "✓";
+      setTimeout(() => (cp.textContent = orig), 900);
       return;
     }
     const lm = e.target.closest("[data-lmore]");
@@ -805,7 +809,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const stateName = localizedMapLabel(c.n, c.id);
   const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
+  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button></h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
       ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
