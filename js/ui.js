@@ -473,8 +473,8 @@ function openFlag(id, anon) {
   const sizeStr = size < 1024 ? size + " B" : (size / 1024).toFixed(1) + " KB";
   d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> ${sizeStr}</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
     <button class="pill" data-copy>Copiar PNG</button>
-    <button class="pill" data-dlsvg>Baixar SVG</button>
     <button class="pill" data-dlpng>Baixar PNG</button>
+    <button class="pill" data-dlsvg>Baixar SVG</button>
     <button class="pill" data-open>Abrir em aba</button>
   </div></figcaption></figure><button class="x lbx" aria-label="Close">${I.x}</button>`;
   const close = () => { d.remove(); document.removeEventListener("keydown", k, true); };
@@ -687,8 +687,8 @@ document.addEventListener("contextmenu", (e) => {
     img.src = u;
   };
   m.appendChild(item("Copiar PNG", async () => { svgToPngCtx(async (blob) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }); }));
-  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
   m.appendChild(item("Baixar PNG", () => { svgToPngCtx((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click(); }); }));
+  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
   m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener("click", () => m.remove(), { once: true }), 0);
