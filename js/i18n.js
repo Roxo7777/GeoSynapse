@@ -1,12 +1,12 @@
 "use strict";
 
 const APP_LANGUAGES = [
-  { code: "en", name: "English" },
-  { code: "zh-Hans", name: "中文（普通话，简体）" },
-  { code: "hi", name: "हिन्दी" },
-  { code: "es", name: "Español" },
-  { code: "ar", name: "العربية الفصحى" },
-  { code: "pt-BR", name: "Português (Brasil)" },
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "zh-Hans", name: "中文（普通话，简体）", flag: "🇨🇳" },
+  { code: "hi", name: "हिन्दी", flag: "🇮🇳" },
+  { code: "es", name: "Español", flag: "🇪🇸" },
+  { code: "ar", name: "العربية الفصحى", flag: "🇸🇦" },
+  { code: "pt-BR", name: "Português", flag: "🇵🇹/🇧🇷" },
 ];
 const APP_LANGUAGE_CODES = new Set(APP_LANGUAGES.map(({ code }) => code));
 const APP_TRANSLATIONS = {

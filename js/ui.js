@@ -1434,8 +1434,8 @@ function openSettings() {
   const top = `<div class="row-x"><span class="hbtns"><button class="x" data-back aria-label="Back to level">${IC.back}</button><h2 class="title">Settings</h2></span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const detectedLanguage = APP_LANGUAGES.find(({ code }) => code === activeAppLanguage("auto"));
   const languageOptions = [
-    `<option value="auto" ${st.language === "auto" ? "selected" : ""}>${translateAppText("Automatic")} — ${detectedLanguage.name}</option>`,
-    ...APP_LANGUAGES.map(({ code, name }) => `<option value="${code}" ${st.language === code ? "selected" : ""}>${name}</option>`),
+    `<option value="auto" ${st.language === "auto" ? "selected" : ""}>${translateAppText("Automatic")} — ${detectedLanguage.flag} ${detectedLanguage.name}</option>`,
+    ...APP_LANGUAGES.map(({ code, name, flag }) => `<option value="${code}" ${st.language === code ? "selected" : ""}>${flag} ${name}</option>`),
   ].join("");
   const body = `<div class="cap">Display</div>
     ${sw("night", "Night", !!st.night)}
