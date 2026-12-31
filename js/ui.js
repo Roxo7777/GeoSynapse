@@ -912,7 +912,7 @@ function openCountry(id) {
 }
 
 function openSearch() {
-  const top = `<div class="row-x"><label class="searchbox" style="flex:1">${I.search}<input id="q" type="search" placeholder="Country, capital, language" autocomplete="off" enterkeyhint="search" aria-label="Search"></label><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const top = `<div class="row-x"><label class="searchbox" style="flex:1">${I.search}<input id="q" type="search" placeholder="Country, state, capital, language" autocomplete="off" enterkeyhint="search" aria-label="Search"></label><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   sheetOpen("search", top, `<div id="res"></div>`, { snap: "full" });
   const q = $("#q");
   q.addEventListener("input", () => renderResults(q.value));
@@ -935,7 +935,7 @@ function renderResults(term) {
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (term) {
     const nterm = norm(term);
-    const L = G.countries
+    const countryHits = G.countries
       .filter(
         (c) =>
           norm(c.n).includes(nterm) ||
@@ -945,10 +945,26 @@ function renderResults(term) {
           (c.nv || []).some((x) => norm(x[2]).includes(nterm)) ||
           norm(translateAppText(c.n)).includes(nterm),
       )
-      .sort((a, b) => a.n.localeCompare(b.n))
-      .slice(0, 40);
-    res.innerHTML = L.length
-      ? `<ul class="list">${L.map((c) => rowHTML(c)).join("")}</ul>`
+      .map((c) => ({ kind: "country", c, sub: null }));
+    // subdivisions (states/provinces/cantons/counties/divisions)
+    const subHits = [];
+    for (const a3 of Object.keys(G.sub || {})) {
+      const meta = (G.sub[a3].meta || []);
+      const par = G.countries.find((cc) => cc.a3 === a3 || cc.id === a3);
+      for (const m of meta) {
+        const name = m.n || m.name;
+        if (!name) continue;
+        if (norm(name).includes(nterm)) {
+          const c = C.get(m.id);
+          if (c) subHits.push({ kind: "sub", c, parent: par });
+        }
+      }
+    }
+    const merged = [...countryHits, ...subHits]
+      .sort((a, b) => (a.c.n || "").localeCompare(b.c.n || ""))
+      .slice(0, 60);
+    res.innerHTML = merged.length
+      ? `<ul class="list">${merged.map((e) => e.kind === "sub" ? `<li><button class="li" data-id="${e.c.id}"><span class="fbox">${flag(e.c)}</span><span class="n">${esc(e.c.n)}</span><span class="s">${esc(e.parent ? e.parent.n : (e.c.cap && e.c.cap[0]) || "")}</span></button></li>` : rowHTML(e.c)).join("")}</ul>`
       : `<div class="empty">No match</div>`;
   } else {
     const recent = S.viewed
