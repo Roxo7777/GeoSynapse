@@ -5,22 +5,22 @@
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-light.svg">
     <img src="docs/assets/logo-dark.svg" height="40" alt="" align="center">
   </picture>
-  GeoZest
+  GeoSynapse
 </h1>
 
-[![Play now](https://img.shields.io/badge/Play-now-000000?logo=googlechrome&logoColor=white)](https://aumgupta.github.io/GeoZest/)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/AumGupta)
-[![GitHub stars](https://img.shields.io/github/stars/AumGupta/GeoZest?style=flat&logo=github)](https://github.com/AumGupta/GeoZest/stargazers)
-[![License](https://img.shields.io/github/license/AumGupta/GeoZest)](LICENSE)
+[![Original demo](https://img.shields.io/badge/Original-demo-000000?logo=googlechrome&logoColor=white)](https://aumgupta.github.io/GeoZest/)
+[![Source repository](https://img.shields.io/badge/source-private-8250df?logo=github)](https://github.com/Roxo7777/GeoSynapse)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Upstream project](https://img.shields.io/badge/upstream-GeoZest-1f6feb)](https://github.com/AumGupta/GeoZest)
 
 <p>
   <img src="docs/assets/preview-desktop.gif" width="65%" alt="GeoZest on desktop: the globe, map views and a quiz">
   <img src="docs/assets/preview-mobile.gif" width="25.3%" alt="GeoZest on a phone: a Locate quiz">
 </p>
 
-GeoZest is a minimal, map-first geography quiz game. Explore every country on a 3D globe, hear how places are said in their own languages, and test yourself on maps, flags, capitals, languages, currencies and borders.
+GeoSynapse is a private, independently maintained fork of [GeoZest by AumGupta](https://github.com/AumGupta/GeoZest). Explore countries on a 3D globe, hear native pronunciations, and quiz yourself on maps, flags, capitals, languages, currencies and borders. The inherited in-app interface still carries the GeoZest name.
 
-**Try it:** [aumgupta.github.io/GeoZest](https://aumgupta.github.io/GeoZest/)
+**Live demo:** [Original GeoZest demo](https://aumgupta.github.io/GeoZest/). GitHub Pages is not enabled for this private fork because the current GitHub plan does not support Pages for it; run GeoSynapse locally using the instructions below.
 
 </div>
 
@@ -86,8 +86,8 @@ Questions are picked to help you learn. Countries you got wrong come back more o
 The app is static, but it loads pronunciation clips with `fetch`, so serve it rather than opening the file directly.
 
 ```
-git clone https://github.com/AumGupta/GeoZest.git
-cd GeoZest
+git clone https://github.com/Roxo7777/GeoSynapse.git
+cd GeoSynapse
 npm start
 ```
 
@@ -104,14 +104,16 @@ npm run build:data
 
 ### How to contribute?
 
-1. Fork the repository.
-2. Clone your fork:
+1. This repository is private; contributors need access from `Roxo7777`.
+2. Clone it and create a feature branch:
 
    ```
-   git clone https://github.com/<your-username>/GeoZest.git
+   git clone https://github.com/Roxo7777/GeoSynapse.git
+   cd GeoSynapse
+   git switch -c my-change
    ```
-3. Run it locally, make your changes and test on both phone and desktop sizes.
-4. Submit a Pull Request with your improvements.
+3. Run it locally and test on both phone and desktop sizes.
+4. Submit a Pull Request to `Roxo7777/GeoSynapse`. For changes to the original project, contribute separately at [AumGupta/GeoZest](https://github.com/AumGupta/GeoZest).
 
 ## Data & Credits
 
@@ -128,10 +130,10 @@ npm run build:data
 
 ## License
 
-GeoZest is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+GeoSynapse retains the upstream project's [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
 
 ## Support & Feedback
 
-For suggestions, feature requests, or bug reports, open an issue on the [Issues](https://github.com/AumGupta/GeoZest/issues) page.
+For suggestions, feature requests, or bug reports about this fork, use [GeoSynapse issues](https://github.com/Roxo7777/GeoSynapse/issues) (GitHub access is required while the repository is private). For the upstream project, use [GeoZest issues](https://github.com/AumGupta/GeoZest/issues).
 
-If you enjoy GeoZest, consider [supporting the project](https://github.com/sponsors/AumGupta) or starring the repository on GitHub.
+To support the original author, visit [AumGupta's GitHub Sponsors page](https://github.com/sponsors/AumGupta).
