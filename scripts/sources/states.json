@@ -122082,7 +122082,9 @@
         "id": "FR-GF",
         "n": "French Guiana",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cayenne"
+        ],
         "sr": "Guyane française",
         "ll": [
           3.858,
@@ -122095,7 +122097,9 @@
         "id": "FR-59",
         "n": "Nord",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lille"
+        ],
         "sr": "Hauts-de-France",
         "ll": [
           50.403,
@@ -122112,7 +122116,9 @@
         "id": "FR-08",
         "n": "Ardennes",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Charleville-Mézières"
+        ],
         "sr": "Grand Est",
         "ll": [
           49.54,
@@ -122129,7 +122135,9 @@
         "id": "FR-02",
         "n": "Aisne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Laon"
+        ],
         "sr": "Hauts-de-France",
         "ll": [
           49.567,
@@ -122149,7 +122157,9 @@
         "id": "FR-55",
         "n": "Meuse",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bar-le-Duc"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.95,
@@ -122168,7 +122178,9 @@
         "id": "FR-54",
         "n": "Meurthe-et-Moselle",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nancy"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.706,
@@ -122185,7 +122197,9 @@
         "id": "FR-57",
         "n": "Moselle",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Metz"
+        ],
         "sr": "Grand Est",
         "ll": [
           49.084,
@@ -122201,7 +122215,9 @@
         "id": "FR-06",
         "n": "Alpes-Maritimes",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nice"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           43.87,
@@ -122217,7 +122233,9 @@
         "id": "FR-04",
         "n": "Alpes-de-Haute-Provence",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Digne-les-Bains"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           44.045,
@@ -122236,7 +122254,9 @@
         "id": "FR-05",
         "n": "Hautes-Alpes",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Gap"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           44.673,
@@ -122254,7 +122274,9 @@
         "id": "FR-73",
         "n": "Savoie",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Chambéry"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.483,
@@ -122272,7 +122294,9 @@
         "id": "FR-74",
         "n": "Haute-Savoie",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Annecy"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           46.05,
@@ -122288,7 +122312,9 @@
         "id": "FR-64",
         "n": "Pyrenees-Atlantics",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pau"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           43.259,
@@ -122305,7 +122331,9 @@
         "id": "FR-31",
         "n": "Haute-Garonne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Toulouse"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.546,
@@ -122325,7 +122353,9 @@
         "id": "FR-65",
         "n": "Hautes-Pyrénées",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tarbes"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.06,
@@ -122342,7 +122372,9 @@
         "id": "FR-09",
         "n": "Ariège",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Foix"
+        ],
         "sr": "Occitanie",
         "ll": [
           42.905,
@@ -122359,7 +122391,9 @@
         "id": "FR-66",
         "n": "Pyrénées-Orientales",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Perpignan"
+        ],
         "sr": "Occitanie",
         "ll": [
           42.574,
@@ -122375,7 +122409,9 @@
         "id": "FR-67",
         "n": "Bas-Rhin",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Strasbourg"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.618,
@@ -122392,7 +122428,9 @@
         "id": "FR-68",
         "n": "Haut-Rhin",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Colmar"
+        ],
         "sr": "Grand Est",
         "ll": [
           47.886,
@@ -122409,7 +122447,9 @@
         "id": "FR-90",
         "n": "Territoire de Belfort",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Belfort"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.657,
@@ -122427,7 +122467,9 @@
         "id": "FR-25",
         "n": "Doubs",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Besançon"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.158,
@@ -122444,7 +122486,9 @@
         "id": "FR-01",
         "n": "Ain",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bourg-en-Bresse"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           46.084,
@@ -122464,7 +122508,9 @@
         "id": "FR-39",
         "n": "Jura",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lons-le-Saunier"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           46.732,
@@ -122483,7 +122529,9 @@
         "id": "FR-83",
         "n": "Var",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Toulon"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           43.41,
@@ -122500,7 +122548,9 @@
         "id": "FR-13",
         "n": "Bouches-du-Rhône",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Marseille"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           43.532,
@@ -122517,7 +122567,9 @@
         "id": "FR-30",
         "n": "Gard",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nîmes"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.991,
@@ -122537,7 +122589,9 @@
         "id": "FR-34",
         "n": "Hérault",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Montpellier"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.552,
@@ -122555,7 +122609,9 @@
         "id": "FR-11",
         "n": "Aude",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Carcassonne"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.1,
@@ -122574,7 +122630,9 @@
         "id": "FR-40",
         "n": "Landes",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mont-de-Marsan"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           43.964,
@@ -122592,7 +122650,9 @@
         "id": "FR-33",
         "n": "Gironde",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bordeaux"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           44.734,
@@ -122610,7 +122670,9 @@
         "id": "FR-17",
         "n": "Charente-Maritime",
         "main": true,
-        "cap": [],
+        "cap": [
+          "La Rochelle"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           45.844,
@@ -122629,7 +122691,9 @@
         "id": "FR-85",
         "n": "Vendée",
         "main": true,
-        "cap": [],
+        "cap": [
+          "La Roche-sur-Yon"
+        ],
         "sr": "Pays de la Loire",
         "ll": [
           46.689,
@@ -122647,7 +122711,9 @@
         "id": "FR-44",
         "n": "Loire-Atlantique",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nantes"
+        ],
         "sr": "Pays de la Loire",
         "ll": [
           47.364,
@@ -122665,7 +122731,9 @@
         "id": "FR-56",
         "n": "Morbihan",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vannes"
+        ],
         "sr": "Bretagne",
         "ll": [
           47.87,
@@ -122683,7 +122751,9 @@
         "id": "FR-29",
         "n": "Finistère",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Quimper"
+        ],
         "sr": "Bretagne",
         "ll": [
           48.331,
@@ -122699,7 +122769,9 @@
         "id": "FR-22",
         "n": "Côtes-d'Armor",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saint-Brieuc"
+        ],
         "sr": "Bretagne",
         "ll": [
           48.438,
@@ -122716,7 +122788,9 @@
         "id": "FR-35",
         "n": "Ille-et-Vilaine",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rennes"
+        ],
         "sr": "Bretagne",
         "ll": [
           48.143,
@@ -122736,7 +122810,9 @@
         "id": "FR-50",
         "n": "Manche",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saint-Lô"
+        ],
         "sr": "Normandie",
         "ll": [
           49.164,
@@ -122754,7 +122830,9 @@
         "id": "FR-14",
         "n": "Calvados",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Caen"
+        ],
         "sr": "Normandie",
         "ll": [
           49.06,
@@ -122771,7 +122849,9 @@
         "id": "FR-27",
         "n": "Eure",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Évreux"
+        ],
         "sr": "Normandie",
         "ll": [
           49.041,
@@ -122792,7 +122872,9 @@
         "id": "FR-76",
         "n": "Seine-Maritime",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rouen"
+        ],
         "sr": "Normandie",
         "ll": [
           49.594,
@@ -122809,7 +122891,9 @@
         "id": "FR-80",
         "n": "Somme",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Amiens"
+        ],
         "sr": "Hauts-de-France",
         "ll": [
           49.876,
@@ -122828,7 +122912,9 @@
         "id": "FR-62",
         "n": "Pas-de-Calais",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Arras"
+        ],
         "sr": "Hauts-de-France",
         "ll": [
           50.466,
@@ -122844,7 +122930,9 @@
         "id": "FR-MQ",
         "n": "Martinique",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Fort-de-France"
+        ],
         "sr": "Martinique",
         "ll": [
           14.725,
@@ -122857,7 +122945,9 @@
         "id": "FR-GP",
         "n": "Guadeloupe",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Basse-Terre"
+        ],
         "sr": "Guadeloupe",
         "ll": [
           16.188,
@@ -122870,7 +122960,9 @@
         "id": "FR-RE",
         "n": "Réunion",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saint-Denis"
+        ],
         "sr": "Réunion",
         "ll": [
           -21.116,
@@ -122883,7 +122975,9 @@
         "id": "FR-YT",
         "n": "Mayotte",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mamoudzou"
+        ],
         "sr": "Mayotte",
         "ll": [
           -12.777,
@@ -122896,7 +122990,9 @@
         "id": "FR-2B",
         "n": "Haute-Corse",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bastia"
+        ],
         "sr": "Corse",
         "ll": [
           42.4,
@@ -122911,7 +123007,9 @@
         "id": "FR-2A",
         "n": "Corse-du-Sud",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ajaccio"
+        ],
         "sr": "Corse",
         "ll": [
           41.845,
@@ -122926,7 +123024,9 @@
         "id": "FR-32",
         "n": "Gers",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Auch"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.681,
@@ -122946,7 +123046,9 @@
         "id": "FR-87",
         "n": "Haute-Vienne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Limoges"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           45.846,
@@ -122966,7 +123068,9 @@
         "id": "FR-19",
         "n": "Corrèze",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tulle"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           45.355,
@@ -122986,7 +123090,9 @@
         "id": "FR-82",
         "n": "Tarn-et-Garonne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Montauban"
+        ],
         "sr": "Occitanie",
         "ll": [
           44.066,
@@ -123006,7 +123112,9 @@
         "id": "FR-81",
         "n": "Tarn",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Albi"
+        ],
         "sr": "Occitanie",
         "ll": [
           43.802,
@@ -123025,7 +123133,9 @@
         "id": "FR-38",
         "n": "Isère",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Grenoble"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.248,
@@ -123046,7 +123156,9 @@
         "id": "FR-26",
         "n": "Drôme",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Valence"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           44.741,
@@ -123065,7 +123177,9 @@
         "id": "FR-12",
         "n": "Aveyron",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rodez"
+        ],
         "sr": "Occitanie",
         "ll": [
           44.288,
@@ -123086,7 +123200,9 @@
         "id": "FR-46",
         "n": "Lot",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cahors"
+        ],
         "sr": "Occitanie",
         "ll": [
           44.633,
@@ -123106,7 +123222,9 @@
         "id": "FR-37",
         "n": "Indre-et-Loire",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tours"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           47.29,
@@ -123125,7 +123243,9 @@
         "id": "FR-36",
         "n": "Indre",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Châteauroux"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           46.8,
@@ -123145,7 +123265,9 @@
         "id": "FR-41",
         "n": "Loir-et-Cher",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Blois"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           47.548,
@@ -123165,7 +123287,9 @@
         "id": "FR-23",
         "n": "Creuse",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Guéret"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           46.071,
@@ -123185,7 +123309,9 @@
         "id": "FR-53",
         "n": "Mayenne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Laval"
+        ],
         "sr": "Pays de la Loire",
         "ll": [
           48.156,
@@ -123204,7 +123330,9 @@
         "id": "FR-72",
         "n": "Sarthe",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Le Mans"
+        ],
         "sr": "Pays de la Loire",
         "ll": [
           47.968,
@@ -123224,7 +123352,9 @@
         "id": "FR-84",
         "n": "Vaucluse",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Avignon"
+        ],
         "sr": "Provence-Alpes-Côte-d'Azur",
         "ll": [
           43.998,
@@ -123243,7 +123373,9 @@
         "id": "FR-52",
         "n": "Haute-Marne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Chaumont"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.155,
@@ -123263,7 +123395,9 @@
         "id": "FR-51",
         "n": "Marne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Châlons-en-Champagne"
+        ],
         "sr": "Grand Est",
         "ll": [
           49.022,
@@ -123283,7 +123417,9 @@
         "id": "FR-24",
         "n": "Dordogne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Périgueux"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           45.159,
@@ -123304,7 +123440,9 @@
         "id": "FR-69",
         "n": "Rhône",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lyon"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.841,
@@ -123322,7 +123460,9 @@
         "id": "FR-88",
         "n": "Vosges",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Épinal"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.245,
@@ -123343,7 +123483,9 @@
         "id": "FR-07",
         "n": "Ardèche",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Privas"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           44.801,
@@ -123364,7 +123506,9 @@
         "id": "FR-42",
         "n": "Loire",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saint-Étienne"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.706,
@@ -123385,7 +123529,9 @@
         "id": "FR-63",
         "n": "Puy-de-Dôme",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Clermont-Ferrand"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.813,
@@ -123405,7 +123551,9 @@
         "id": "FR-03",
         "n": "Allier",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Moulins"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           46.408,
@@ -123425,7 +123573,9 @@
         "id": "FR-45",
         "n": "Loiret",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Orléans"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           47.901,
@@ -123446,7 +123596,9 @@
         "id": "FR-49",
         "n": "Maine-et-Loire",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Angers"
+        ],
         "sr": "Pays de la Loire",
         "ll": [
           47.377,
@@ -123468,7 +123620,9 @@
         "id": "FR-10",
         "n": "Aube",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Troyes"
+        ],
         "sr": "Grand Est",
         "ll": [
           48.313,
@@ -123487,7 +123641,9 @@
         "id": "FR-75",
         "n": "Paris",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Paris"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.859,
@@ -123504,7 +123660,9 @@
         "id": "FR-92",
         "n": "Hauts-de-Seine",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nanterre"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.856,
@@ -123524,7 +123682,9 @@
         "id": "FR-93",
         "n": "Seine-Saint-Denis",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bobigny"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.929,
@@ -123543,7 +123703,9 @@
         "id": "FR-95",
         "n": "Val-d'Oise",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pontoise"
+        ],
         "sr": "Île-de-France",
         "ll": [
           49.075,
@@ -123563,7 +123725,9 @@
         "id": "FR-78",
         "n": "Yvelines",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Versailles"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.819,
@@ -123582,7 +123746,9 @@
         "id": "FR-16",
         "n": "Charente",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Angoulême"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           45.7,
@@ -123601,7 +123767,9 @@
         "id": "FR-18",
         "n": "Cher",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bourges"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           47.136,
@@ -123621,7 +123789,9 @@
         "id": "FR-28",
         "n": "Eure-et-Loir",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Chartres"
+        ],
         "sr": "Centre-Val de Loire",
         "ll": [
           48.356,
@@ -123642,7 +123812,9 @@
         "id": "FR-43",
         "n": "Haute-Loire",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Le Puy-en-Velay"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.125,
@@ -123661,7 +123833,9 @@
         "id": "FR-15",
         "n": "Cantal",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Aurillac"
+        ],
         "sr": "Auvergne-Rhône-Alpes",
         "ll": [
           45.159,
@@ -123681,7 +123855,9 @@
         "id": "FR-47",
         "n": "Lot-et-Garonne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Agen"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           44.383,
@@ -123701,7 +123877,9 @@
         "id": "FR-48",
         "n": "Lozère",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mende"
+        ],
         "sr": "Occitanie",
         "ll": [
           44.491,
@@ -123720,7 +123898,9 @@
         "id": "FR-58",
         "n": "Nièvre",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nevers"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.151,
@@ -123740,7 +123920,9 @@
         "id": "FR-21",
         "n": "Côte-d’Or",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Dijon"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.4,
@@ -123761,7 +123943,9 @@
         "id": "FR-60",
         "n": "Oise",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Beauvais"
+        ],
         "sr": "Hauts-de-France",
         "ll": [
           49.397,
@@ -123781,7 +123965,9 @@
         "id": "FR-61",
         "n": "Orne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Alençon"
+        ],
         "sr": "Normandie",
         "ll": [
           48.653,
@@ -123801,7 +123987,9 @@
         "id": "FR-70",
         "n": "Haute-Saône",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vesoul"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.697,
@@ -123821,7 +124009,9 @@
         "id": "FR-71",
         "n": "Saône-et-Loire",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mâcon"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           46.679,
@@ -123842,7 +124032,9 @@
         "id": "FR-79",
         "n": "Deux-Sèvres",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Niort"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           46.568,
@@ -123861,7 +124053,9 @@
         "id": "FR-86",
         "n": "Vienne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Poitiers"
+        ],
         "sr": "Nouvelle-Aquitaine",
         "ll": [
           46.534,
@@ -123881,7 +124075,9 @@
         "id": "FR-89",
         "n": "Yonne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Auxerre"
+        ],
         "sr": "Bourgogne-Franche-Comté",
         "ll": [
           47.772,
@@ -123900,7 +124096,9 @@
         "id": "FR-91",
         "n": "Essonne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Évry"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.563,
@@ -123920,7 +124118,9 @@
         "id": "FR-77",
         "n": "Seine-et-Marne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Melun"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.551,
@@ -123944,7 +124144,9 @@
         "id": "FR-94",
         "n": "Val-de-Marne",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Créteil"
+        ],
         "sr": "Île-de-France",
         "ll": [
           48.775,
@@ -139802,7 +140004,9 @@
         "id": "DE-HB",
         "n": "Free Hanseatic Bremen",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bremen"
+        ],
         "sr": "",
         "ll": [
           53.121,
@@ -192437,7 +192641,9 @@
         "id": "ES-CE",
         "n": "Ceuta",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ceuta"
+        ],
         "sr": "Ceuta",
         "ll": [
           35.88,
@@ -192450,7 +192656,9 @@
         "id": "ES-ML",
         "n": "Melilla",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Melilla"
+        ],
         "sr": "Melilla",
         "ll": [
           35.293,
@@ -192484,7 +192692,9 @@
         "id": "ES-SS",
         "n": "Gipuzkoa",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Donostia-San Sebastián"
+        ],
         "sr": "País Vasco",
         "ll": [
           43.15,
@@ -192501,7 +192711,9 @@
         "id": "ES-HU",
         "n": "Huesca",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Huesca"
+        ],
         "sr": "Aragón",
         "ll": [
           42.186,
@@ -192518,7 +192730,9 @@
         "id": "ES-L",
         "n": "Lleida",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lleida"
+        ],
         "sr": "Cataluña",
         "ll": [
           42.014,
@@ -192537,7 +192751,9 @@
         "id": "ES-GI",
         "n": "Girona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Girona"
+        ],
         "sr": "Cataluña",
         "ll": [
           42.084,
@@ -192553,7 +192769,9 @@
         "id": "ES-BA",
         "n": "Badajoz",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Badajoz"
+        ],
         "sr": "Extremadura",
         "ll": [
           38.573,
@@ -192573,7 +192791,9 @@
         "id": "ES-CA",
         "n": "Cádiz",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cádiz"
+        ],
         "sr": "Andalucía",
         "ll": [
           36.483,
@@ -192589,7 +192809,9 @@
         "id": "ES-OR",
         "n": "Ourense",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ourense"
+        ],
         "sr": "Galicia",
         "ll": [
           42.161,
@@ -192607,7 +192829,9 @@
         "id": "ES-CC",
         "n": "Cáceres",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cáceres"
+        ],
         "sr": "Extremadura",
         "ll": [
           39.728,
@@ -192625,7 +192849,9 @@
         "id": "ES-SA",
         "n": "Salamanca",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Salamanca"
+        ],
         "sr": "Castilla y León",
         "ll": [
           40.832,
@@ -192643,7 +192869,9 @@
         "id": "ES-ZA",
         "n": "Zamora",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Zamora"
+        ],
         "sr": "Castilla y León",
         "ll": [
           41.684,
@@ -192661,7 +192889,9 @@
         "id": "ES-PO",
         "n": "Pontevedra",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pontevedra"
+        ],
         "sr": "Galicia",
         "ll": [
           42.526,
@@ -192678,7 +192908,9 @@
         "id": "ES-H",
         "n": "Huelva",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Huelva"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.622,
@@ -192694,7 +192926,9 @@
         "id": "ES-B",
         "n": "Barcelona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Barcelona"
+        ],
         "sr": "Cataluña",
         "ll": [
           41.657,
@@ -192711,7 +192945,9 @@
         "id": "ES-T",
         "n": "Tarragona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tarragona"
+        ],
         "sr": "Cataluña",
         "ll": [
           41.148,
@@ -192730,7 +192966,9 @@
         "id": "ES-CS",
         "n": "Castellón",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Castellón"
+        ],
         "sr": "Valenciana",
         "ll": [
           40.222,
@@ -192768,7 +193006,9 @@
         "id": "ES-A",
         "n": "Alicante",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Alicante"
+        ],
         "sr": "Valenciana",
         "ll": [
           38.542,
@@ -192805,7 +193045,9 @@
         "id": "ES-AL",
         "n": "Almería",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Almería"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.156,
@@ -192821,7 +193063,9 @@
         "id": "ES-GR",
         "n": "Granada",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Granada"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.267,
@@ -192841,7 +193085,9 @@
         "id": "ES-MA",
         "n": "Málaga",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Málaga"
+        ],
         "sr": "Andalucía",
         "ll": [
           36.838,
@@ -192859,7 +193105,9 @@
         "id": "ES-SE",
         "n": "Seville",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Seville"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.438,
@@ -192878,7 +193126,9 @@
         "id": "ES-C",
         "n": "A Coruña",
         "main": true,
-        "cap": [],
+        "cap": [
+          "A Coruña"
+        ],
         "sr": "Galicia",
         "ll": [
           43.103,
@@ -192894,7 +193144,9 @@
         "id": "ES-LU",
         "n": "Lugo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lugo"
+        ],
         "sr": "Galicia",
         "ll": [
           42.947,
@@ -192953,7 +193205,9 @@
         "id": "ES-BI",
         "n": "Biscay",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bilbao"
+        ],
         "sr": "País Vasco",
         "ll": [
           43.239,
@@ -192971,7 +193225,9 @@
         "id": "ES-TF",
         "n": "Santa Cruz de Tenerife",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Santa Cruz de Tenerife"
+        ],
         "sr": "Canary Is.",
         "ll": [
           28.257,
@@ -192984,7 +193240,9 @@
         "id": "ES-GC",
         "n": "Las Palmas",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Las Palmas"
+        ],
         "sr": "Canary Is.",
         "ll": [
           27.946,
@@ -193012,7 +193270,9 @@
         "id": "ES-Z",
         "n": "Zaragoza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Zaragoza"
+        ],
         "sr": "Aragón",
         "ll": [
           41.581,
@@ -193055,7 +193315,9 @@
         "id": "ES-VI",
         "n": "Araba / Álava",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vitoria-Gasteiz"
+        ],
         "sr": "País Vasco",
         "ll": [
           42.89,
@@ -193074,7 +193336,9 @@
         "id": "ES-AB",
         "n": "Albacete",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Albacete"
+        ],
         "sr": "Castilla-La Mancha",
         "ll": [
           38.834,
@@ -193095,7 +193359,9 @@
         "id": "ES-TE",
         "n": "Teruel",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Teruel"
+        ],
         "sr": "Aragón",
         "ll": [
           40.625,
@@ -193115,7 +193381,9 @@
         "id": "ES-CU",
         "n": "Cuenca",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cuenca"
+        ],
         "sr": "Castilla-La Mancha",
         "ll": [
           39.911,
@@ -193136,7 +193404,9 @@
         "id": "ES-TO",
         "n": "Toledo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Toledo"
+        ],
         "sr": "Castilla-La Mancha",
         "ll": [
           39.74,
@@ -193156,7 +193426,9 @@
         "id": "ES-LE",
         "n": "León",
         "main": true,
-        "cap": [],
+        "cap": [
+          "León"
+        ],
         "sr": "Castilla y León",
         "ll": [
           42.601,
@@ -193177,7 +193449,9 @@
         "id": "ES-SO",
         "n": "Soria",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Soria"
+        ],
         "sr": "Castilla y León",
         "ll": [
           41.646,
@@ -193196,7 +193470,9 @@
         "id": "ES-BU",
         "n": "Burgos",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Burgos"
+        ],
         "sr": "Castilla y León",
         "ll": [
           42.348,
@@ -193218,7 +193494,9 @@
         "id": "ES-AV",
         "n": "Ávila",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ávila"
+        ],
         "sr": "Castilla y León",
         "ll": [
           40.561,
@@ -193238,7 +193516,9 @@
         "id": "ES-P",
         "n": "Palencia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Palencia"
+        ],
         "sr": "Castilla y León",
         "ll": [
           42.339,
@@ -193256,7 +193536,9 @@
         "id": "ES-CR",
         "n": "Ciudad Real",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ciudad Real"
+        ],
         "sr": "Castilla-La Mancha",
         "ll": [
           38.894,
@@ -193276,7 +193558,9 @@
         "id": "ES-CO",
         "n": "Córdoba",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Córdoba"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.97,
@@ -193296,7 +193580,9 @@
         "id": "ES-GU",
         "n": "Guadalajara",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Guadalajara"
+        ],
         "sr": "Castilla-La Mancha",
         "ll": [
           40.842,
@@ -193316,7 +193602,9 @@
         "id": "ES-J",
         "n": "Jaén",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Jaén"
+        ],
         "sr": "Andalucía",
         "ll": [
           37.983,
@@ -193334,7 +193622,9 @@
         "id": "ES-M",
         "n": "Community of Madrid",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Madrid"
+        ],
         "sr": "Madrid",
         "ll": [
           40.459,
@@ -193353,7 +193643,9 @@
         "id": "ES-SG",
         "n": "Segovia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Segovia"
+        ],
         "sr": "Castilla y León",
         "ll": [
           41.207,
@@ -193373,7 +193665,9 @@
         "id": "ES-VA",
         "n": "Valladolid",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Valladolid"
+        ],
         "sr": "Castilla y León",
         "ll": [
           41.572,
@@ -245756,7 +246050,9 @@
         "id": "IT-AO",
         "n": "Aosta",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Aosta"
+        ],
         "sr": "Valle d'Aosta",
         "ll": [
           45.713,
@@ -245774,7 +246070,9 @@
         "id": "IT-VB",
         "n": "Verbano-Cusio-Ossola",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Verbano-Cusio-Ossola"
+        ],
         "sr": "Piemonte",
         "ll": [
           46.074,
@@ -245792,7 +246090,9 @@
         "id": "IT-VA",
         "n": "Varese",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Varese"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.788,
@@ -245811,7 +246111,9 @@
         "id": "IT-CO",
         "n": "Como",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Como"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.939,
@@ -245829,7 +246131,9 @@
         "id": "IT-SO",
         "n": "Sondrio",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Sondrio"
+        ],
         "sr": "Lombardia",
         "ll": [
           46.203,
@@ -245849,7 +246153,9 @@
         "id": "IT-BZ",
         "n": "Trentino-South Tyrol",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bolzano"
+        ],
         "sr": "Trentino-Alto Adige",
         "ll": [
           46.707,
@@ -245866,7 +246172,9 @@
         "id": "IT-IM",
         "n": "Imperia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Imperia"
+        ],
         "sr": "Liguria",
         "ll": [
           44.011,
@@ -245882,7 +246190,9 @@
         "id": "IT-CN",
         "n": "Cuneo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cuneo"
+        ],
         "sr": "Piemonte",
         "ll": [
           44.486,
@@ -245900,7 +246210,9 @@
         "id": "IT-TO",
         "n": "Turin",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Turin"
+        ],
         "sr": "Piemonte",
         "ll": [
           45.161,
@@ -245920,7 +246232,9 @@
         "id": "IT-RN",
         "n": "Rimini",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rimini"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44,
@@ -245937,7 +246251,9 @@
         "id": "IT-PU",
         "n": "Pesaro and Urbino",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pesaro"
+        ],
         "sr": "Marche",
         "ll": [
           43.702,
@@ -245955,7 +246271,9 @@
         "id": "IT-BL",
         "n": "Belluno",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Belluno"
+        ],
         "sr": "Veneto",
         "ll": [
           46.317,
@@ -245975,7 +246293,9 @@
         "id": "IT-UD",
         "n": "Udine",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Udine"
+        ],
         "sr": "Friuli-Venezia Giulia",
         "ll": [
           46.084,
@@ -245993,7 +246313,9 @@
         "id": "IT-GO",
         "n": "Gorizia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Gorizia"
+        ],
         "sr": "Friuli-Venezia Giulia",
         "ll": [
           45.86,
@@ -246009,7 +246331,9 @@
         "id": "IT-TS",
         "n": "Trieste",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Trieste"
+        ],
         "sr": "Friuli-Venezia Giulia",
         "ll": [
           45.687,
@@ -246024,7 +246348,9 @@
         "id": "IT-VE",
         "n": "Venice",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Venice"
+        ],
         "sr": "Veneto",
         "ll": [
           45.459,
@@ -246043,7 +246369,9 @@
         "id": "IT-PD",
         "n": "Padua",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Padua"
+        ],
         "sr": "Veneto",
         "ll": [
           45.361,
@@ -246062,7 +246390,9 @@
         "id": "IT-RO",
         "n": "Rovigo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rovigo"
+        ],
         "sr": "Veneto",
         "ll": [
           45.053,
@@ -246081,7 +246411,9 @@
         "id": "IT-FE",
         "n": "Ferrara",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ferrara"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.773,
@@ -246100,7 +246432,9 @@
         "id": "IT-RA",
         "n": "Ravenna",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ravenna"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.423,
@@ -246118,7 +246452,9 @@
         "id": "IT-FC",
         "n": "Forlì-Cesena",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Forlì-Cesena"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.057,
@@ -246136,7 +246472,9 @@
         "id": "IT-AN",
         "n": "Ancona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ancona"
+        ],
         "sr": "Marche",
         "ll": [
           43.538,
@@ -246153,7 +246491,9 @@
         "id": "IT-MC",
         "n": "Macerata",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Macerata"
+        ],
         "sr": "Marche",
         "ll": [
           43.192,
@@ -246171,7 +246511,9 @@
         "id": "IT-FM",
         "n": "Fermo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Fermo"
+        ],
         "sr": "Marche",
         "ll": [
           43.123,
@@ -246187,7 +246529,9 @@
         "id": "IT-AP",
         "n": "Ascoli Piceno",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ascoli Piceno"
+        ],
         "sr": "Marche",
         "ll": [
           42.905,
@@ -246206,7 +246550,9 @@
         "id": "IT-TE",
         "n": "Teramo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Teramo"
+        ],
         "sr": "Abruzzo",
         "ll": [
           42.67,
@@ -246224,7 +246570,9 @@
         "id": "IT-PE",
         "n": "Pescara",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pescara"
+        ],
         "sr": "Abruzzo",
         "ll": [
           42.313,
@@ -246241,7 +246589,9 @@
         "id": "IT-CH",
         "n": "Chieti",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Chieti"
+        ],
         "sr": "Abruzzo",
         "ll": [
           42.103,
@@ -246259,7 +246609,9 @@
         "id": "IT-CB",
         "n": "Campobasso",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Campobasso"
+        ],
         "sr": "Molise",
         "ll": [
           41.642,
@@ -246278,7 +246630,9 @@
         "id": "IT-FG",
         "n": "Foggia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Foggia"
+        ],
         "sr": "Apulia",
         "ll": [
           41.548,
@@ -246297,7 +246651,9 @@
         "id": "IT-BT",
         "n": "Barletta-Andria-Trani",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Barletta"
+        ],
         "sr": "Apulia",
         "ll": [
           41.164,
@@ -246314,7 +246670,9 @@
         "id": "IT-BA",
         "n": "Bari",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bari"
+        ],
         "sr": "Apulia",
         "ll": [
           40.928,
@@ -246333,7 +246691,9 @@
         "id": "IT-BR",
         "n": "Brindisi",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Brindisi"
+        ],
         "sr": "Apulia",
         "ll": [
           40.62,
@@ -246350,7 +246710,9 @@
         "id": "IT-LE",
         "n": "Lecce",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lecce"
+        ],
         "sr": "Apulia",
         "ll": [
           40.167,
@@ -246366,7 +246728,9 @@
         "id": "IT-TA",
         "n": "Taranto",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Taranto"
+        ],
         "sr": "Apulia",
         "ll": [
           40.608,
@@ -246384,7 +246748,9 @@
         "id": "IT-MT",
         "n": "Matera",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Matera"
+        ],
         "sr": "Basilicata",
         "ll": [
           40.453,
@@ -246402,7 +246768,9 @@
         "id": "IT-CS",
         "n": "Cosenza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cosenza"
+        ],
         "sr": "Calabria",
         "ll": [
           39.556,
@@ -246420,7 +246788,9 @@
         "id": "IT-KR",
         "n": "Crotone",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Crotone"
+        ],
         "sr": "Calabria",
         "ll": [
           39.164,
@@ -246436,7 +246806,9 @@
         "id": "IT-CZ",
         "n": "Catanzaro",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Catanzaro"
+        ],
         "sr": "Calabria",
         "ll": [
           38.878,
@@ -246454,7 +246826,9 @@
         "id": "IT-RC",
         "n": "Reggio Calabria",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Reggio Calabria"
+        ],
         "sr": "Calabria",
         "ll": [
           38.236,
@@ -246470,7 +246844,9 @@
         "id": "IT-VV",
         "n": "Vibo Valentia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vibo Valentia"
+        ],
         "sr": "Calabria",
         "ll": [
           38.643,
@@ -246486,7 +246862,9 @@
         "id": "IT-PZ",
         "n": "Potenza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Potenza"
+        ],
         "sr": "Basilicata",
         "ll": [
           40.333,
@@ -246507,7 +246885,9 @@
         "id": "IT-SA",
         "n": "Salerno",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Salerno"
+        ],
         "sr": "Campania",
         "ll": [
           40.436,
@@ -246524,7 +246904,9 @@
         "id": "IT-NA",
         "n": "Naples",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Naples"
+        ],
         "sr": "Campania",
         "ll": [
           40.877,
@@ -246542,7 +246924,9 @@
         "id": "IT-CE",
         "n": "Caserta",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Caserta"
+        ],
         "sr": "Campania",
         "ll": [
           41.216,
@@ -246562,7 +246946,9 @@
         "id": "IT-LT",
         "n": "Latina",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Latina"
+        ],
         "sr": "Lazio",
         "ll": [
           41.382,
@@ -246579,7 +246965,9 @@
         "id": "IT-RM",
         "n": "Rome",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rome"
+        ],
         "sr": "Lazio",
         "ll": [
           41.965,
@@ -246598,7 +246986,9 @@
         "id": "IT-VT",
         "n": "Viterbo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Viterbo"
+        ],
         "sr": "Lazio",
         "ll": [
           42.43,
@@ -246617,7 +247007,9 @@
         "id": "IT-GR",
         "n": "Grosseto",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Grosseto"
+        ],
         "sr": "Toscana",
         "ll": [
           42.819,
@@ -246635,7 +247027,9 @@
         "id": "IT-LI",
         "n": "Livorno",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Livorno"
+        ],
         "sr": "Toscana",
         "ll": [
           43.06,
@@ -246651,7 +247045,9 @@
         "id": "IT-PI",
         "n": "Pisa",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pisa"
+        ],
         "sr": "Toscana",
         "ll": [
           43.553,
@@ -246670,7 +247066,9 @@
         "id": "IT-LU",
         "n": "Lucca",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lucca"
+        ],
         "sr": "Toscana",
         "ll": [
           43.988,
@@ -246690,7 +247088,9 @@
         "id": "IT-MS",
         "n": "Massa-Carrara",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Massa"
+        ],
         "sr": "Toscana",
         "ll": [
           44.234,
@@ -246708,7 +247108,9 @@
         "id": "IT-SP",
         "n": "La Spezia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "La Spezia"
+        ],
         "sr": "Liguria",
         "ll": [
           44.211,
@@ -246746,7 +247148,9 @@
         "id": "IT-SV",
         "n": "Savona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Savona"
+        ],
         "sr": "Liguria",
         "ll": [
           44.286,
@@ -246765,7 +247169,9 @@
         "id": "IT-TP",
         "n": "Trapani",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Trapani"
+        ],
         "sr": "Sicily",
         "ll": [
           37.852,
@@ -246781,7 +247187,9 @@
         "id": "IT-ME",
         "n": "Messina",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Messina"
+        ],
         "sr": "Sicily",
         "ll": [
           38.047,
@@ -246798,7 +247206,9 @@
         "id": "IT-PA",
         "n": "Palermo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Palermo"
+        ],
         "sr": "Sicily",
         "ll": [
           37.889,
@@ -246817,7 +247227,9 @@
         "id": "IT-AG",
         "n": "Agrigento",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Agrigento"
+        ],
         "sr": "Sicily",
         "ll": [
           37.452,
@@ -246834,7 +247246,9 @@
         "id": "IT-CL",
         "n": "Caltanissetta",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Caltanissetta"
+        ],
         "sr": "Sicily",
         "ll": [
           37.223,
@@ -246853,7 +247267,9 @@
         "id": "IT-RG",
         "n": "Ragusa",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ragusa"
+        ],
         "sr": "Sicily",
         "ll": [
           36.908,
@@ -246870,7 +247286,9 @@
         "id": "IT-SR",
         "n": "Syracuse",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Syracuse"
+        ],
         "sr": "Sicily",
         "ll": [
           37.087,
@@ -246886,7 +247304,9 @@
         "id": "IT-CT",
         "n": "Catania",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Catania"
+        ],
         "sr": "Sicily",
         "ll": [
           37.588,
@@ -246905,7 +247325,9 @@
         "id": "IT-CI",
         "n": "Carbonia-Iglesias",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Carbonia"
+        ],
         "sr": "Sardegna",
         "ll": [
           39.24,
@@ -246921,7 +247343,9 @@
         "id": "IT-SS",
         "n": "Sassari",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Sassari"
+        ],
         "sr": "Sardegna",
         "ll": [
           40.636,
@@ -246938,7 +247362,9 @@
         "id": "IT-NU",
         "n": "Nuoro",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nuoro"
+        ],
         "sr": "Sardegna",
         "ll": [
           40.332,
@@ -246957,7 +247383,9 @@
         "id": "IT-OT",
         "n": "Olbia-Tempio",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Olbia-Tempio"
+        ],
         "sr": "Sardegna",
         "ll": [
           40.928,
@@ -246973,7 +247401,9 @@
         "id": "IT-OR",
         "n": "Oristano",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Oristano"
+        ],
         "sr": "Sardegna",
         "ll": [
           40,
@@ -246991,7 +247421,9 @@
         "id": "IT-VS",
         "n": "Medio Campidano",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Medio Campidano"
+        ],
         "sr": "Sardegna",
         "ll": [
           39.513,
@@ -247008,7 +247440,9 @@
         "id": "IT-CA",
         "n": "Cagliari",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cagliari"
+        ],
         "sr": "Sardegna",
         "ll": [
           39.45,
@@ -247027,7 +247461,9 @@
         "id": "IT-OG",
         "n": "Ogliastra",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ogliastra"
+        ],
         "sr": "Sardegna",
         "ll": [
           39.891,
@@ -247043,7 +247479,9 @@
         "id": "IT-EN",
         "n": "Enna",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Enna"
+        ],
         "sr": "Sicily",
         "ll": [
           37.66,
@@ -247061,7 +247499,9 @@
         "id": "IT-BN",
         "n": "Benevento",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Benevento"
+        ],
         "sr": "Campania",
         "ll": [
           41.233,
@@ -247080,7 +247520,9 @@
         "id": "IT-AT",
         "n": "Asti",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Asti"
+        ],
         "sr": "Piemonte",
         "ll": [
           44.924,
@@ -247098,7 +247540,9 @@
         "id": "IT-BG",
         "n": "Bergamo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bergamo"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.81,
@@ -247118,7 +247562,9 @@
         "id": "IT-BS",
         "n": "Brescia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Brescia"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.631,
@@ -247138,7 +247584,9 @@
         "id": "IT-CR",
         "n": "Cremona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Cremona"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.226,
@@ -247159,7 +247607,9 @@
         "id": "IT-MN",
         "n": "Mantua",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mantua"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.14,
@@ -247180,7 +247630,9 @@
         "id": "IT-MI",
         "n": "Milan",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Milan"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.442,
@@ -247201,7 +247653,9 @@
         "id": "IT-LC",
         "n": "Lecco",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lecco"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.761,
@@ -247219,7 +247673,9 @@
         "id": "IT-MB",
         "n": "Monza and Brianza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Monza"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.626,
@@ -247238,7 +247694,9 @@
         "id": "IT-LO",
         "n": "Lodi",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Lodi"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.253,
@@ -247256,7 +247714,9 @@
         "id": "IT-SI",
         "n": "Siena",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Siena"
+        ],
         "sr": "Toscana",
         "ll": [
           43.221,
@@ -247277,7 +247737,9 @@
         "id": "IT-AR",
         "n": "Arezzo",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Arezzo"
+        ],
         "sr": "Toscana",
         "ll": [
           43.53,
@@ -247297,7 +247759,9 @@
         "id": "IT-FI",
         "n": "Florence",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Florence"
+        ],
         "sr": "Toscana",
         "ll": [
           43.73,
@@ -247320,7 +247784,9 @@
         "id": "IT-VC",
         "n": "Vercelli",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vercelli"
+        ],
         "sr": "Piemonte",
         "ll": [
           45.842,
@@ -247341,7 +247807,9 @@
         "id": "IT-PV",
         "n": "Pavia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pavia"
+        ],
         "sr": "Lombardia",
         "ll": [
           45.14,
@@ -247361,7 +247829,9 @@
         "id": "IT-RI",
         "n": "Rieti",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Rieti"
+        ],
         "sr": "Lazio",
         "ll": [
           42.338,
@@ -247382,7 +247852,9 @@
         "id": "IT-NO",
         "n": "Novara",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Novara"
+        ],
         "sr": "Piemonte",
         "ll": [
           45.588,
@@ -247401,7 +247873,9 @@
         "id": "IT-AL",
         "n": "Alessandria",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Alessandria"
+        ],
         "sr": "Piemonte",
         "ll": [
           44.81,
@@ -247422,7 +247896,9 @@
         "id": "IT-TN",
         "n": "Trentino",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Trento"
+        ],
         "sr": "Trentino-Alto Adige",
         "ll": [
           46.041,
@@ -247442,7 +247918,9 @@
         "id": "IT-VI",
         "n": "Vicenza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Vicenza"
+        ],
         "sr": "Veneto",
         "ll": [
           45.712,
@@ -247461,7 +247939,9 @@
         "id": "IT-VR",
         "n": "Verona",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Verona"
+        ],
         "sr": "Veneto",
         "ll": [
           45.453,
@@ -247481,7 +247961,9 @@
         "id": "IT-TV",
         "n": "Treviso",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Treviso"
+        ],
         "sr": "Veneto",
         "ll": [
           45.809,
@@ -247500,7 +247982,9 @@
         "id": "IT-PC",
         "n": "Piacenza",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Piacenza"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.87,
@@ -247520,7 +248004,9 @@
         "id": "IT-PR",
         "n": "Parma",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Parma"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.636,
@@ -247540,7 +248026,9 @@
         "id": "IT-RE",
         "n": "Reggio Emilia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Reggio Emilia"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.67,
@@ -247559,7 +248047,9 @@
         "id": "IT-MO",
         "n": "Modena",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Modena"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.431,
@@ -247579,7 +248069,9 @@
         "id": "IT-BO",
         "n": "Bologna",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Bologna"
+        ],
         "sr": "Emilia-Romagna",
         "ll": [
           44.395,
@@ -247599,7 +248091,9 @@
         "id": "IT-PT",
         "n": "Pistoia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pistoia"
+        ],
         "sr": "Toscana",
         "ll": [
           43.948,
@@ -247618,7 +248112,9 @@
         "id": "IT-TR",
         "n": "Terni",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Terni"
+        ],
         "sr": "Umbria",
         "ll": [
           42.579,
@@ -247636,7 +248132,9 @@
         "id": "IT-PG",
         "n": "Perugia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Perugia"
+        ],
         "sr": "Umbria",
         "ll": [
           43.101,
@@ -247658,7 +248156,9 @@
         "id": "IT-FR",
         "n": "Frosinone",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Frosinone"
+        ],
         "sr": "Lazio",
         "ll": [
           41.611,
@@ -247677,7 +248177,9 @@
         "id": "IT-AV",
         "n": "Avellino",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Avellino"
+        ],
         "sr": "Campania",
         "ll": [
           40.94,
@@ -247696,7 +248198,9 @@
         "id": "IT-AQ",
         "n": "L'Aquila",
         "main": true,
-        "cap": [],
+        "cap": [
+          "L'Aquila"
+        ],
         "sr": "Abruzzo",
         "ll": [
           42.057,
@@ -247717,7 +248221,9 @@
         "id": "IT-PN",
         "n": "Pordenone",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Pordenone"
+        ],
         "sr": "Friuli-Venezia Giulia",
         "ll": [
           46.212,
@@ -247735,7 +248241,9 @@
         "id": "IT-IS",
         "n": "Isernia",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Isernia"
+        ],
         "sr": "Molise",
         "ll": [
           41.645,
@@ -247754,7 +248262,9 @@
         "id": "IT-BI",
         "n": "Biella",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Biella"
+        ],
         "sr": "Piemonte",
         "ll": [
           45.593,
@@ -247771,7 +248281,9 @@
         "id": "IT-PO",
         "n": "Prato",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Prato"
+        ],
         "sr": "Toscana",
         "ll": [
           43.897,
@@ -297833,7 +298345,9 @@
         "id": "AR-V",
         "n": "Tierra del Fuego",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ushuaia"
+        ],
         "sr": "",
         "ll": [
           -54.389,
@@ -469702,7 +470216,9 @@
         "id": "JP-46",
         "n": "Kagoshima Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kagoshima"
+        ],
         "sr": "Kyushu",
         "ll": [
           29.457,
@@ -469718,7 +470234,9 @@
         "id": "JP-44",
         "n": "Ōita Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ōita"
+        ],
         "sr": "Kyushu",
         "ll": [
           33.201,
@@ -469735,7 +470253,9 @@
         "id": "JP-40",
         "n": "Fukuoka Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Fukuoka"
+        ],
         "sr": "Kyushu",
         "ll": [
           33.491,
@@ -469752,7 +470272,9 @@
         "id": "JP-41",
         "n": "Saga Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saga"
+        ],
         "sr": "",
         "ll": [
           33.01,
@@ -469768,7 +470290,9 @@
         "id": "JP-42",
         "n": "Nagasaki Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nagasaki"
+        ],
         "sr": "",
         "ll": [
           32.675,
@@ -469783,7 +470307,9 @@
         "id": "JP-43",
         "n": "Kumamoto Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kumamoto"
+        ],
         "sr": "Kyushu",
         "ll": [
           32.588,
@@ -469801,7 +470327,9 @@
         "id": "JP-45",
         "n": "Miyazaki Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Miyazaki"
+        ],
         "sr": "Kyushu",
         "ll": [
           32.098,
@@ -469818,7 +470346,9 @@
         "id": "JP-36",
         "n": "Tokushima Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tokushima"
+        ],
         "sr": "Shikoku",
         "ll": [
           33.855,
@@ -469835,7 +470365,9 @@
         "id": "JP-37",
         "n": "Kagawa Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Takamatsu"
+        ],
         "sr": "Shikoku",
         "ll": [
           34.216,
@@ -469851,7 +470383,9 @@
         "id": "JP-38",
         "n": "Ehime Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Matsuyama"
+        ],
         "sr": "Shikoku",
         "ll": [
           33.814,
@@ -469868,7 +470402,9 @@
         "id": "JP-39",
         "n": "Kōchi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kōchi"
+        ],
         "sr": "Shikoku",
         "ll": [
           33.613,
@@ -469884,7 +470420,9 @@
         "id": "JP-32",
         "n": "Shimane Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Matsue"
+        ],
         "sr": "Chugoku",
         "ll": [
           35.097,
@@ -469901,7 +470439,9 @@
         "id": "JP-35",
         "n": "Yamaguchi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Yamaguchi"
+        ],
         "sr": "Chugoku",
         "ll": [
           34.215,
@@ -469917,7 +470457,9 @@
         "id": "JP-31",
         "n": "Tottori Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tottori"
+        ],
         "sr": "Chugoku",
         "ll": [
           35.366,
@@ -469935,7 +470477,9 @@
         "id": "JP-28",
         "n": "Hyōgo Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kobe"
+        ],
         "sr": "Kinki",
         "ll": [
           35.063,
@@ -469953,7 +470497,9 @@
         "id": "JP-26",
         "n": "Kyōto Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kyoto"
+        ],
         "sr": "Kinki",
         "ll": [
           35.212,
@@ -469973,7 +470519,9 @@
         "id": "JP-18",
         "n": "Fukui Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Fukui"
+        ],
         "sr": "Chubu",
         "ll": [
           35.93,
@@ -469991,7 +470539,9 @@
         "id": "JP-17",
         "n": "Ishikawa Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kanazawa"
+        ],
         "sr": "Chubu",
         "ll": [
           36.565,
@@ -470008,7 +470558,9 @@
         "id": "JP-16",
         "n": "Toyama Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Toyama"
+        ],
         "sr": "Chubu",
         "ll": [
           36.596,
@@ -470026,7 +470578,9 @@
         "id": "JP-15",
         "n": "Niigata Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Niigata"
+        ],
         "sr": "Chubu",
         "ll": [
           37.547,
@@ -470045,7 +470599,9 @@
         "id": "JP-06",
         "n": "Yamagata Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Yamagata"
+        ],
         "sr": "Tohoku",
         "ll": [
           38.402,
@@ -470063,7 +470619,9 @@
         "id": "JP-05",
         "n": "Akita Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Akita"
+        ],
         "sr": "Tohoku",
         "ll": [
           39.732,
@@ -470081,7 +470639,9 @@
         "id": "JP-02",
         "n": "Aomori Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Aomori"
+        ],
         "sr": "Tohoku",
         "ll": [
           40.639,
@@ -470097,7 +470657,9 @@
         "id": "JP-03",
         "n": "Iwate Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Morioka"
+        ],
         "sr": "Tohoku",
         "ll": [
           39.572,
@@ -470114,7 +470676,9 @@
         "id": "JP-04",
         "n": "Miyagi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Sendai"
+        ],
         "sr": "Tohoku",
         "ll": [
           38.531,
@@ -470132,7 +470696,9 @@
         "id": "JP-07",
         "n": "Fukushima Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Fukushima"
+        ],
         "sr": "Tohoku",
         "ll": [
           37.415,
@@ -470152,7 +470718,9 @@
         "id": "JP-08",
         "n": "Ibaraki Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Mito"
+        ],
         "sr": "Kanto",
         "ll": [
           36.277,
@@ -470171,7 +470739,9 @@
         "id": "JP-12",
         "n": "Chiba Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Chiba"
+        ],
         "sr": "Kanto",
         "ll": [
           35.489,
@@ -470208,7 +470778,9 @@
         "id": "JP-14",
         "n": "Kanagawa Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Yokohama"
+        ],
         "sr": "Kanto",
         "ll": [
           35.438,
@@ -470225,7 +470797,9 @@
         "id": "JP-22",
         "n": "Shizuoka Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Shizuoka"
+        ],
         "sr": "Chubu",
         "ll": [
           35.036,
@@ -470243,7 +470817,9 @@
         "id": "JP-23",
         "n": "Aichi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nagoya"
+        ],
         "sr": "Chubu",
         "ll": [
           34.997,
@@ -470261,7 +470837,9 @@
         "id": "JP-24",
         "n": "Mie Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Tsu"
+        ],
         "sr": "Kinki",
         "ll": [
           34.568,
@@ -470281,7 +470859,9 @@
         "id": "JP-30",
         "n": "Wakayama Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Wakayama"
+        ],
         "sr": "Kinki",
         "ll": [
           33.93,
@@ -470298,7 +470878,9 @@
         "id": "JP-27",
         "n": "Ōsaka Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Osaka"
+        ],
         "sr": "Kinki",
         "ll": [
           34.599,
@@ -470316,7 +470898,9 @@
         "id": "JP-33",
         "n": "Okayama Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Okayama"
+        ],
         "sr": "Chugoku",
         "ll": [
           34.852,
@@ -470333,7 +470917,9 @@
         "id": "JP-34",
         "n": "Hiroshima Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Hiroshima"
+        ],
         "sr": "Chugoku",
         "ll": [
           34.607,
@@ -470366,7 +470952,9 @@
         "id": "JP-47",
         "n": "Okinawa Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Naha"
+        ],
         "sr": "Okinawa",
         "ll": [
           24.335,
@@ -470379,7 +470967,9 @@
         "id": "JP-10",
         "n": "Gunma Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Maebashi"
+        ],
         "sr": "Kanto",
         "ll": [
           36.559,
@@ -470399,7 +470989,9 @@
         "id": "JP-20",
         "n": "Nagano Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nagano"
+        ],
         "sr": "Chubu",
         "ll": [
           36.067,
@@ -470421,7 +471013,9 @@
         "id": "JP-09",
         "n": "Tochigi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Utsunomiya"
+        ],
         "sr": "Kanto",
         "ll": [
           36.659,
@@ -470438,7 +471032,9 @@
         "id": "JP-21",
         "n": "Gifu Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Gifu"
+        ],
         "sr": "Chubu",
         "ll": [
           35.852,
@@ -470459,7 +471055,9 @@
         "id": "JP-25",
         "n": "Shiga Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Ōtsu"
+        ],
         "sr": "Kinki",
         "ll": [
           35.183,
@@ -470477,7 +471075,9 @@
         "id": "JP-11",
         "n": "Saitama Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Saitama"
+        ],
         "sr": "Kanto",
         "ll": [
           36.017,
@@ -470497,7 +471097,9 @@
         "id": "JP-19",
         "n": "Yamanashi Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Kōfu"
+        ],
         "sr": "Chubu",
         "ll": [
           35.615,
@@ -470516,7 +471118,9 @@
         "id": "JP-29",
         "n": "Nara Prefecture",
         "main": true,
-        "cap": [],
+        "cap": [
+          "Nara"
+        ],
         "sr": "Kinki",
         "ll": [
           34.282,
