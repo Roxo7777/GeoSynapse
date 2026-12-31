@@ -288,10 +288,10 @@ Object.assign(APP_TRANSLATIONS.hi, { "Federal District": "संघीय जि
 Object.assign(APP_TRANSLATIONS.es, { "Federal District": "Distrito Federal", State: "Estado", Department: "Departamento", Province: "Provincia", District: "Distrito" });
 Object.assign(APP_TRANSLATIONS.ar, { "Federal District": "المقاطعة الاتحادية", State: "ولاية", Department: "إدارة", Province: "مقاطعة", District: "منطقة" });
 Object.assign(APP_TRANSLATIONS["pt-BR"], { "Federal District": "Distrito Federal", State: "Estado", Department: "Departamento", Province: "Província", District: "Distrito" });
-Object.assign(APP_TRANSLATIONS["zh-Hans"], { Capital: "首府", Area: "面积", Borders: "边界", "None by land": "无陆地边界", Country: "国家" });
-Object.assign(APP_TRANSLATIONS.hi, { Capital: "राजधानी", Area: "क्षेत्रफल", Borders: "सीमाएँ", "None by land": "कोई स्थलीय सीमा नहीं", Country: "देश" });
-Object.assign(APP_TRANSLATIONS.es, { Capital: "Capital", Area: "Superficie", Borders: "Fronteras", "None by land": "Sin fronteras terrestres", Country: "País" });
-Object.assign(APP_TRANSLATIONS.ar, { Capital: "العاصمة", Area: "المساحة", Borders: "الحدود", "None by land": "لا حدود برية", Country: "الدولة" });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], { Capital: "首府", Area: "面积", Borders: "边界", "None by land": "无陆地边界", Country: "国家", Population: "人口", "Capital population": "首都人口" });
+Object.assign(APP_TRANSLATIONS.hi, { Capital: "राजधानी", Area: "क्षेत्रफल", Borders: "सीमाएँ", "None by land": "कोई स्थलीय सीमा नहीं", Country: "देश", Population: "जनसंख्या", "Capital population": "राजधानी की जनसंख्या" });
+Object.assign(APP_TRANSLATIONS.es, { Capital: "Capital", Area: "Superficie", Borders: "Fronteras", "None by land": "Sin fronteras terrestres", Country: "País", Population: "Población", "Capital population": "Población de la capital" });
+Object.assign(APP_TRANSLATIONS.ar, { Capital: "العاصمة", Area: "المساحة", Borders: "الحدود", "None by land": "لا حدود برية", Country: "الدولة", Population: "السكان", "Capital population": "سكان العاصمة" });
 Object.assign(APP_TRANSLATIONS["pt-BR"], { Capital: "Capital", Area: "Área", Borders: "Fronteiras", "None by land": "Sem fronteiras terrestres", Country: "País", Population: "População", "Capital population": "População da capital" });
 Object.assign(APP_TRANSLATIONS["zh-Hans"], {
   "State divisions in focus": "聚焦时的行政区划", "Choose how a country's divisions appear when it is selected": "选择选中该国时其行政区如何显示",
