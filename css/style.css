@@ -758,7 +758,9 @@ svg.i {
   gap: 2px;
   cursor: pointer;
   border: 0;
-  transition: opacity 0.25s, height 0.3s var(--ease), margin 0.3s var(--ease);
+  padding: 0;
+  overflow: hidden;
+  transition: opacity 0.25s, height 0.3s var(--ease), margin 0.3s var(--ease), border-radius 0.3s var(--ease);
 }
 .acct .acct-av {
   width: 24px;
@@ -773,8 +775,22 @@ svg.i {
   color: var(--muted);
   line-height: 1;
 }
+.acct.logged {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--card);
+}
+.acct.logged .acct-av {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
 .acct.logged .acct-lbl {
-  color: var(--text);
+  display: none;
 }
 .acct-status {
   font-size: 12px;
@@ -1178,6 +1194,10 @@ html[dir="rtl"] .language-select {
 .btn.ghost {
   background: var(--fill);
   color: var(--ink);
+}
+.btn.danger {
+  background: #e5484d;
+  color: #fff;
 }
 .btn.w {
   width: 100%;

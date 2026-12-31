@@ -5,6 +5,9 @@ const ACCT_GIST_KEY = "geosynapse.gh.gist";
 const ACCT_STATE_FILE = "geosynapse-state.json";
 const ACCT_GIST_DESC = "GeoSynapse state v1";
 
+const T = (s) => translateAppText(s);
+const TF = (f, ...a) => tf(f, ...a);
+
 const ACCT = {
   token: null,
   user: null,
@@ -58,15 +61,11 @@ function acctCsrfState() {
 }
 
 function acctLogin() {
-  if (!navigator.onLine) { acctToast("Offline — connect to sign in"); return; }
+  if (!navigator.onLine) { acctToast(T("Offline — connect to sign in")); return; }
   const state = acctCsrfState();
   const url = ACCT_WORKER + "/auth/github?state=" + encodeURIComponent(state);
   const w = window.open(url, "gh-oauth", "width=600,height=700");
-  if (!w) {
-    // fallback: full redirect
-    window.location.href = url;
-    return;
-  }
+  if (!w) { window.location.href = url; return; }
   const onMsg = (e) => {
     if (!e.data || e.data.type !== "gh-token") return;
     const saved = (function () { try { return sessionStorage.getItem("geosynapse.oauth.state"); } catch (e) { return null; } })();
@@ -80,12 +79,12 @@ function acctLogin() {
 
 async function acctHandleToken(token) {
   acctSaveToken(token);
-  acctSetStatus("syncing");
+  acctSetStatus(T("Syncing…"));
   const u = await acctFetchUser();
-  if (!u) { acctSetStatus("error"); return; }
+  if (!u) { acctSetStatus(T("Sync error")); return; }
   acctUpdateUI();
   await acctSync(true);
-  acctSetStatus("synced");
+  acctSetStatus(T("Synced"));
 }
 
 function acctLogout(silent) {
@@ -94,9 +93,9 @@ function acctLogout(silent) {
   ACCT.user = null;
   ACCT.lastSync = 0;
   ACCT.dirty = false;
-  if (!silent) acctToast("Signed out. Local data kept on this device.");
+  if (!silent) acctToast(T("Signed out. Local data kept on this device."));
   acctUpdateUI();
-  acctSetStatus("idle");
+  acctSetStatus(T("Idle"));
 }
 
 // ---- gist helpers ----
@@ -152,29 +151,21 @@ async function acctWriteGist(id, state) {
 // ---- merge ----
 function acctMerge(remoteState) {
   if (!remoteState) return;
-  const L = S, R = remoteState;
-  // xp: max
+  const R = remoteState;
   if (typeof R.xp === "number") S.xp = Math.max(S.xp || 0, R.xp);
-  // viewed: union
   if (Array.isArray(R.viewed)) {
     const set = new Set(S.viewed || []);
     for (const id of R.viewed) set.add(id);
     S.viewed = [...set];
   }
-  // ach: union with max tier
   if (R.ach) {
     if (!S.ach) S.ach = {};
-    for (const k of Object.keys(R.ach)) {
-      S.ach[k] = Math.max(S.ach[k] || 0, R.ach[k] || 0);
-    }
+    for (const k of Object.keys(R.ach)) S.ach[k] = Math.max(S.ach[k] || 0, R.ach[k] || 0);
   }
   if (R.badges2) {
     if (!S.badges2) S.badges2 = {};
-    for (const k of Object.keys(R.badges2)) {
-      S.badges2[k] = Math.max(S.badges2[k] || 0, R.badges2[k] || 0);
-    }
+    for (const k of Object.keys(R.badges2)) S.badges2[k] = Math.max(S.badges2[k] || 0, R.badges2[k] || 0);
   }
-  // prog: per-quiz, keep higher score / more recent
   if (R.prog) {
     if (!S.prog) S.prog = {};
     for (const k of Object.keys(R.prog)) {
@@ -183,13 +174,11 @@ function acctMerge(remoteState) {
       if ((b && b.score || 0) > (a.score || 0)) S.prog[k] = b;
     }
   }
-  // days: union
   if (Array.isArray(R.days)) {
     const set = new Set(S.days || []);
     for (const d of R.days) set.add(d);
     S.days = [...set];
   }
-  // daily: per date, keep more complete
   if (R.daily) {
     if (!S.daily) S.daily = {};
     for (const k of Object.keys(R.daily)) {
@@ -197,14 +186,12 @@ function acctMerge(remoteState) {
       else if ((R.daily[k].score || 0) > (S.daily[k].score || 0)) S.daily[k] = R.daily[k];
     }
   }
-  // best, tot
   if (typeof R.best === "number") S.best = Math.max(S.best || 0, R.best);
   if (R.tot) {
     if (!S.tot) S.tot = { a: 0, c: 0 };
     S.tot.a = Math.max(S.tot.a || 0, R.tot.a || 0);
     S.tot.c = Math.max(S.tot.c || 0, R.tot.c || 0);
   }
-  // sessions: concat + dedupe by ts, keep last 50
   if (Array.isArray(R.sessions)) {
     const seen = new Set();
     const merged = [];
@@ -216,7 +203,6 @@ function acctMerge(remoteState) {
     }
     S.sessions = merged.slice(-50);
   }
-  // settings: if remote newer, take remote (deep merge keys)
   if (R.settings && R.syncedAt && (!S._syncedAt || R.syncedAt > S._syncedAt)) {
     S.settings = Object.assign({}, S.settings, R.settings);
   }
@@ -228,14 +214,13 @@ async function acctSync(force) {
   if (!ACCT.token) return;
   if (ACCT.syncing) return;
   ACCT.syncing = true;
-  acctSetStatus("syncing");
+  acctSetStatus(T("Syncing…"));
   try {
     let id = await acctFindGist();
     if (!id) {
-      // create with current state
       await acctCreateGist(JSON.parse(JSON.stringify(S)));
       ACCT.lastSync = Date.now();
-      acctSetStatus("synced");
+      acctSetStatus(T("Synced"));
       return;
     }
     const remote = await acctReadGist(id);
@@ -249,13 +234,12 @@ async function acctSync(force) {
         if (typeof window.__M !== "undefined" && window.__M.sched) window.__M.sched();
       }
     }
-    // push current (merged) state
     const ok = await acctWriteGist(id, JSON.parse(JSON.stringify(S)));
     ACCT.lastSync = Date.now();
-    acctSetStatus(ok ? "synced" : "error");
+    acctSetStatus(ok ? T("Synced") : T("Sync error"));
   } catch (e) {
     console.warn("sync error", e);
-    acctSetStatus("error");
+    acctSetStatus(T("Sync error"));
   } finally {
     ACCT.syncing = false;
     acctUpdateUI();
@@ -272,9 +256,8 @@ function acctScheduleSync() {
 function acctSetStatus(s) {
   const el = document.getElementById("acctStatus");
   if (!el) return;
-  const map = { idle: "", syncing: "Syncing…", synced: "Synced", error: "Sync error", offline: "Offline" };
-  el.textContent = map[s] || s;
-  el.className = "acct-status " + s;
+  el.textContent = s;
+  el.className = "acct-status " + (s === T("Synced") ? "synced" : s === T("Syncing…") ? "syncing" : s === T("Sync error") ? "error" : "");
 }
 
 function acctUpdateUI() {
@@ -284,12 +267,15 @@ function acctUpdateUI() {
   if (!btn) return;
   if (ACCT.user) {
     btn.classList.add("logged");
-    if (lbl) lbl.textContent = ACCT.user.login;
+    if (lbl) lbl.hidden = true;
     if (av) { av.src = ACCT.user.avatar; av.hidden = false; }
+    btn.setAttribute("aria-label", TF("Account, {}", ACCT.user.login));
   } else {
     btn.classList.remove("logged");
-    if (lbl) lbl.textContent = "Sign in";
+    if (lbl) lbl.hidden = false;
+    if (lbl) lbl.textContent = T("Sign in");
     if (av) av.hidden = true;
+    btn.setAttribute("aria-label", T("Sign in with GitHub"));
   }
 }
 
@@ -300,33 +286,33 @@ function acctToast(msg) {
 // ---- UI sheet ----
 function acctOpenSheet() {
   if (!ACCT.user) { acctLogin(); return; }
-  const top = `<div class="row-x"><h2 class="title">Account</h2><button class="x" data-close aria-label="Close">${(typeof I !== "undefined" ? I.x : "×")}</button></div>`;
+  const top = `<div class="row-x"><h2 class="title">${T("Account")}</h2><button class="x" data-close aria-label="${T("Close")}">${(typeof I !== "undefined" ? I.x : "×")}</button></div>`;
   const body = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
       <img src="${ACCT.user.avatar}" alt="" style="width:48px;height:48px;border-radius:50%">
-      <div><b>${ACCT.user.name}</b><div class="cap">@${ACCT.user.login}</div></div>
+      <div><b>${esc(ACCT.user.name)}</b><div class="cap">@${esc(ACCT.user.login)}</div></div>
     </div>
     <div class="gap"></div>
-    <div class="kv"><span>Status</span><b id="acctStatus">—</b></div>
-    <div class="kv"><span>Last sync</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : "never"}</b></div>
+    <div class="kv"><span>${T("Status")}</span><b id="acctStatus">—</b></div>
+    <div class="kv"><span>${T("Last sync")}</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : T("never")}</b></div>
     <div class="gap"></div>
-    <button class="btn" id="acctSyncNow">Sync now</button>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="acctAuto" ${ACCT.autoSync ? "checked" : ""}> Auto-sync</label>
+    <button class="btn" id="acctSyncNow">${T("Sync now")}</button>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="acctAuto" ${ACCT.autoSync ? "checked" : ""}> ${T("Auto-sync")}</label>
     <div class="gap"></div>
-    <button class="btn ghost" id="acctSignOut">Sign out</button>
+    <button class="btn danger" id="acctSignOut">${T("Sign out")}</button>
   `;
   if (typeof sheetOpen === "function") sheetOpen("account", top, body, { snap: "full" });
   setTimeout(() => {
     const sn = document.getElementById("acctSyncNow");
     if (sn) sn.onclick = () => acctSync(true);
     const so = document.getElementById("acctSignOut");
-    if (so) so.onclick = () => { if (confirm("Sign out? Your data stays on this device.")) acctLogout(); };
+    if (so) so.onclick = () => { if (confirm(T("Sign out? Your data stays on this device."))) acctLogout(); };
     const cb = document.getElementById("acctAuto");
     if (cb) cb.onchange = () => {
       ACCT.autoSync = cb.checked;
       try { localStorage.setItem("geosynapse.acct.autosync", cb.checked ? "1" : "0"); } catch (e) {}
     };
-    acctSetStatus(ACCT.dirty ? "syncing" : "synced");
+    acctSetStatus(ACCT.dirty ? T("Syncing…") : T("Synced"));
   }, 50);
 }
 
@@ -335,12 +321,8 @@ function acctInit() {
   acctLoad();
   acctUpdateUI();
   if (ACCT.token) {
-    acctFetchUser().then((u) => {
-      if (u) acctSync(true);
-      else acctUpdateUI();
-    });
+    acctFetchUser().then((u) => { if (u) acctSync(true); else acctUpdateUI(); });
   }
-  // handle redirect fallback (fragment)
   if (location.hash.includes("gh_token=")) {
     const p = new URLSearchParams(location.hash.slice(1));
     const t = p.get("gh_token");
@@ -351,14 +333,12 @@ function acctInit() {
       acctHandleToken(t);
     }
   }
-  // auto-sync on online
   window.addEventListener("online", () => { if (ACCT.token && ACCT.dirty) acctSync(false); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && ACCT.token && ACCT.dirty) acctSync(false);
   });
 }
 
-// expose
 window.ACCT = ACCT;
 window.acctInit = acctInit;
 window.acctLogin = acctLogin;

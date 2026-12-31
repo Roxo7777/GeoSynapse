@@ -1459,3 +1459,50 @@ if (document.body)
     childList: true,
     subtree: true,
   });
+
+// ---- Account / GitHub sync (translations) ----
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "Sign in": "登录", "Sign in with GitHub": "用 GitHub 登录", "Account, {}": "账户，{}",
+  "Account": "账户", "Close": "关闭", "Status": "状态", "Last sync": "上次同步",
+  "never": "从未", "Sync now": "立即同步", "Auto-sync": "自动同步",
+  "Syncing…": "同步中…", "Synced": "已同步", "Sync error": "同步错误", "Idle": "空闲",
+  "Sign out": "登出", "Sign out? Your data stays on this device.": "确定退出？数据保留在此设备上。",
+  "Signed out. Local data kept on this device.": "已退出。本地数据保留在此设备上。",
+  "Offline — connect to sign in": "离线 — 连接后可登录",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "Sign in": "साइन इन", "Sign in with GitHub": "GitHub से साइन इन", "Account, {}": "खाता, {}",
+  "Account": "खाता", "Close": "बंद", "Status": "स्थिति", "Last sync": "अंतिम सिंक",
+  "never": "कभी नहीं", "Sync now": "अभी सिंक करें", "Auto-sync": "स्वतः सिंक",
+  "Syncing…": "सिंक हो रहा है…", "Synced": "सिंक हो गया", "Sync error": "सिंक त्रुटि", "Idle": "विश्राम",
+  "Sign out": "साइन आउट", "Sign out? Your data stays on this device.": "साइन आउट? आपका डेटा इस डिवाइस पर रहता है।",
+  "Signed out. Local data kept on this device.": "साइन आउट। स्थानीय डेटा इस डिवाइस पर रहता है।",
+  "Offline — connect to sign in": "ऑफ़लाइन — साइन इन के लिए कनेक्ट करें",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "Sign in": "Iniciar sesión", "Sign in with GitHub": "Iniciar sesión con GitHub", "Account, {}": "Cuenta, {}",
+  "Account": "Cuenta", "Close": "Cerrar", "Status": "Estado", "Last sync": "Última sincronización",
+  "never": "nunca", "Sync now": "Sincronizar ahora", "Auto-sync": "Sincronización automática",
+  "Syncing…": "Sincronizando…", "Synced": "Sincronizado", "Sync error": "Error de sincronización", "Idle": "En espera",
+  "Sign out": "Cerrar sesión", "Sign out? Your data stays on this device.": "¿Cerrar sesión? Tus datos se quedan en este dispositivo.",
+  "Signed out. Local data kept on this device.": "Sesión cerrada. Los datos locales se mantienen en este dispositivo.",
+  "Offline — connect to sign in": "Sin conexión — conéctate para iniciar sesión",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "Sign in": "تسجيل الدخول", "Sign in with GitHub": "تسجيل الدخول عبر GitHub", "Account, {}": "الحساب، {}",
+  "Account": "الحساب", "Close": "إغلاق", "Status": "الحالة", "Last sync": "آخر مزامنة",
+  "never": "أبدًا", "Sync now": "مزامنة الآن", "Auto-sync": "مزامنة تلقائية",
+  "Syncing…": "جارٍ المزامنة…", "Synced": "مُزامن", "Sync error": "خطأ المزامنة", "Idle": "خامل",
+  "Sign out": "تسجيل الخروج", "Sign out? Your data stays on this device.": "تسجيل الخروج؟ تبقى بياناتك على هذا الجهاز.",
+  "Signed out. Local data kept on this device.": "تم تسجيل الخروج. تبقى البيانات المحلية على هذا الجهاز.",
+  "Offline — connect to sign in": "غير متصل — اتصل لتسجيل الدخول",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "Sign in": "Entrar", "Sign in with GitHub": "Entrar com GitHub", "Account, {}": "Conta, {}",
+  "Account": "Conta", "Close": "Fechar", "Status": "Status", "Last sync": "Última sincronização",
+  "never": "nunca", "Sync now": "Sincronizar agora", "Auto-sync": "Sincronização automática",
+  "Syncing…": "Sincronizando…", "Synced": "Sincronizado", "Sync error": "Erro de sincronização", "Idle": "Parado",
+  "Sign out": "Sair", "Sign out? Your data stays on this device.": "Sair? Seus dados ficam neste dispositivo.",
+  "Signed out. Local data kept on this device.": "Desconectado. Os dados locais permanecem neste dispositivo.",
+  "Offline — connect to sign in": "Offline — conecte-se para entrar",
+});

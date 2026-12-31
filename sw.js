@@ -1,4 +1,4 @@
-const CACHE = "geosynapse-v90";
+const CACHE = "geosynapse-v91";
 const SHELL = [
   "./",
   "index.html",
