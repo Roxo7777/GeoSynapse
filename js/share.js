@@ -128,7 +128,7 @@ function regionText(r) {
 function verdict(p) {
   return p === 100 ? "Flawless" : p >= 80 ? "Sharp" : p >= 60 ? "Solid" : p >= 40 ? "Getting there" : "Still exploring";
 }
-const shortDate = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const shortDate = () => new Date().toLocaleDateString(APP_LANG, { day: "numeric", month: "short" });
 function resultCard(R) {
   const pct = Math.round((R.correct / R.total) * 100);
   const grid = R.ok.map((x) => (x ? "🟩" : "🟥")).join("");

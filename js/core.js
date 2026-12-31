@@ -114,7 +114,7 @@ const OCEANS = [
   ["Arctic Ocean", [10, 80]],
   ["Southern Ocean", [60, -58]],
 ];
-const nf = new Intl.NumberFormat("en-GB");
+let nf = new Intl.NumberFormat("en-GB");
 const isPhone = () => matchMedia("(max-width:700px)").matches;
 const reduced = () =>
   !!(S && S.settings && S.settings.calm) || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -195,6 +195,7 @@ const defaults = () => ({
     region: "World",
     len: 10,
     sound: true,
+    language: "auto",
     scope: "world",
     sub: "IND",
     subx: true,
@@ -215,6 +216,12 @@ function load() {
   return defaults();
 }
 let S = load();
+S.settings.language = normalizeLanguagePreference(S.settings.language);
+function applyLanguageSetting() {
+  setAppLanguage(S.settings.language);
+  nf = new Intl.NumberFormat(APP_LANG, { numberingSystem: "latn" });
+}
+applyLanguageSetting();
 if (!S.settings.v3) {
   S.settings.proj = "globe";
   S.settings.v3 = true;

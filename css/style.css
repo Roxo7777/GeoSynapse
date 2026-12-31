@@ -1084,6 +1084,28 @@ body.psheet .play {
 .pill .flag {
   height: 13px;
 }
+.language-select {
+  flex: none;
+  max-width: 62%;
+  min-width: 136px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.language-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+html[dir="rtl"] .language-select {
+  text-align: right;
+}
+.set label {
+  display: block;
+}
 .lbtn {
   padding: 2px 8px;
   font-family: var(--mono);

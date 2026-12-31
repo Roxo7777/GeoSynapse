@@ -1432,11 +1432,17 @@ function openSettings() {
   const sw = (k, label, on, sub = "") =>
     `<div class="set"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><button class="sw" role="switch" data-s="${k}" aria-checked="${on}" aria-label="${label}"></button></div>`;
   const top = `<div class="row-x"><span class="hbtns"><button class="x" data-back aria-label="Back to level">${IC.back}</button><h2 class="title">Settings</h2></span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const detectedLanguage = APP_LANGUAGES.find(({ code }) => code === activeAppLanguage("auto"));
+  const languageOptions = [
+    `<option value="auto" ${st.language === "auto" ? "selected" : ""}>${translateAppText("Automatic")} — ${detectedLanguage.name}</option>`,
+    ...APP_LANGUAGES.map(({ code, name }) => `<option value="${code}" ${st.language === code ? "selected" : ""}>${name}</option>`),
+  ].join("");
   const body = `<div class="cap">Display</div>
     ${sw("night", "Night", !!st.night)}
     ${sw("labels", "Map labels", st.labels !== false, "Turn off to practise on a blank map")}
     ${sw("calm", "Reduce motion", !!st.calm, "Fewer animations and instant map moves")}
     <div class="set"><span>Units</span><span class="pills"><button class="pill" data-u="km" aria-pressed="${st.units !== "mi"}">km</button><button class="pill" data-u="mi" aria-pressed="${st.units === "mi"}">miles</button></span></div>
+    <div class="set"><span><label for="appLanguage">${translateAppText("Language")}</label><small>${translateAppText("Detected from your browser. You can change it anytime.")}</small></span><select class="language-select" id="appLanguage" aria-label="${translateAppText("Language")}">${languageOptions}</select></div>
     <div class="gap"></div><div class="cap">Quiz</div>
     ${sw("hints", "Direction hints", !!st.hints, "On map questions, a wrong tap shows an arrow toward the answer. Two tries, less XP")}
     <div class="gap"></div><div class="cap">Sound</div>
@@ -1460,7 +1466,9 @@ function openSettings() {
         if (typeof o.xp !== "number" || typeof o.prog !== "object") throw 0;
         const d = defaults();
         S = Object.assign(d, o, { settings: Object.assign(d.settings, o.settings || {}) });
+        S.settings.language = normalizeLanguagePreference(S.settings.language);
         save();
+        applyLanguageSetting();
         applyTheme();
         applySound();
         renderChrome();
@@ -1533,6 +1541,15 @@ function openSettings() {
       openSettings();
       toast("Progress erased");
     }
+  };
+  SH.body.onchange = (e) => {
+    const language = e.target.closest("#appLanguage");
+    if (!language) return;
+    st.language = normalizeLanguagePreference(language.value);
+    save();
+    applyLanguageSetting();
+    renderChrome();
+    openSettings();
   };
 }
 function setProj(p) {

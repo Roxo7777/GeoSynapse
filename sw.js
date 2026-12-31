@@ -1,8 +1,9 @@
-const CACHE = "geosynapse-v47";
+const CACHE = "geosynapse-v48";
 const SHELL = [
   "./",
   "index.html",
   "css/style.css",
+  "js/i18n.js",
   "js/core.js",
   "js/map.js",
   "js/globe.js",
