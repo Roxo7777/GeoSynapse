@@ -950,7 +950,7 @@ function renderResults(term) {
     const subHits = [];
     for (const a3 of Object.keys(G.sub || {})) {
       const meta = (G.sub[a3].meta || []);
-      const par = G.countries.find((cc) => cc.a3 === a3 || cc.id === a3);
+      const par = G.countries.find((cc) => cc.id === a3);
       for (const m of meta) {
         const name = m.n || m.name;
         if (!name) continue;
