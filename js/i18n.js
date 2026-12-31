@@ -1219,6 +1219,86 @@ addUITranslations("pt-BR", {
   "{} daily challenge": "{} desafio diário", "{} daily challenges": "{} desafios diários",
   "Reach level {}": "Alcance o nível {}",
 });
+addUITranslations("zh-Hans", {
+  "{} is the {} largest country in the world by area.": "{} 是世界面积第 {} 大的国家。",
+  "{} is one of the 15 smallest countries in the world by area.": "{} 是世界面积最小的 15 个国家之一。",
+  "{} shares a land border with {} countries.": "{} 与 {} 个国家接壤。",
+  "{} is landlocked: it has no coastline at all.": "{} 没有海岸线，是内陆国家。",
+  "{} has {} official languages.": "{} 有 {} 种官方语言。",
+  "With about {} people per km², {} is one of the most densely populated countries.":
+    "{} 人口密度约为每平方公里 {} 人，是人口最稠密的国家之一。",
+  "With about {} people per km², {} is one of the most sparsely populated countries.":
+    "{} 人口密度约为每平方公里 {} 人，是人口最稀少的国家之一。",
+  "{} shares no land border with any other country.": "{} 不与任何其他国家接壤。",
+});
+addUITranslations("hi", {
+  "{} is the {} largest country in the world by area.": "{} विश्व का {}वाँ सबसे बड़ा देश है।",
+  "{} is one of the 15 smallest countries in the world by area.": "{} दुनिया के 15 सबसे छोटे देशों में से एक है।",
+  "{} shares a land border with {} countries.": "{} की सीमा {} देशों से मिलती है।",
+  "{} is landlocked: it has no coastline at all.": "{} समुद्र तट रहित आंतरिक देश है।",
+  "{} has {} official languages.": "{} की {} आधिकारिक भाषाएँ हैं।",
+  "With about {} people per km², {} is one of the most densely populated countries.":
+    "{} की जनसंख्या घनत्व लगभग {} प्रति वर्ग किमी है, यह सबसे घनी आबादी वाले देशों में से एक है।",
+  "With about {} people per km², {} is one of the most sparsely populated countries.":
+    "{} की जनसंख्या घनत्व लगभग {} प्रति वर्ग किमी है, यह सबसे कम आबादी वाले देशों में से एक है।",
+  "{} shares no land border with any other country.": "{} की सीमा किसी अन्य देश से नहीं मिलती।",
+});
+addUITranslations("es", {
+  "{} is the {} largest country in the world by area.": "{} es el {} país más grande del mundo por área.",
+  "{} is one of the 15 smallest countries in the world by area.": "{} es uno de los 15 países más pequeños del mundo por área.",
+  "{} shares a land border with {} countries.": "{} limita por tierra con {} países.",
+  "{} is landlocked: it has no coastline at all.": "{} no tiene costa, es un país sin litoral.",
+  "{} has {} official languages.": "{} tiene {} idiomas oficiales.",
+  "With about {} people per km², {} is one of the most densely populated countries.":
+    "{} tiene una densidad de aproximadamente {} habitantes por km², es uno de los países más densamente poblados.",
+  "With about {} people per km², {} is one of the most sparsely populated countries.":
+    "{} tiene una densidad de aproximadamente {} habitantes por km², es uno de los países menos densamente poblados.",
+  "{} shares no land border with any other country.": "{} no limita con ningún otro país.",
+});
+addUITranslations("ar", {
+  "{} is the {} largest country in the world by area.": "{} هي {} أكبر بلد في العالم من حيث المساحة.",
+  "{} is one of the 15 smallest countries in the world by area.": "{} هي واحدة من أصغر 15 بلدًا في العالم من حيث المساحة.",
+  "{} shares a land border with {} countries.": "{} تشارك حدودًا برية مع {} دول.",
+  "{} is landlocked: it has no coastline at all.": "{} لا تملك ساحلًا، هي بلد محصور بالبر.",
+  "{} has {} official languages.": "{} بها {} لغات رسمية.",
+  "With about {} people per km², {} is one of the most densely populated countries.":
+    "كثافة سكانية حوالي {} لكل كيلومتر مربع، {} هي واحدة من أكثر الدول كثافة سكانية.",
+  "With about {} people per km², {} is one of the most sparsely populated countries.":
+    "كثافة سكانية حوالي {} لكل كيلومتر مربع، {} هي واحدة من أقل الدول كثافة سكانية.",
+  "{} shares no land border with any other country.": "{} لا تشارك حدودًا برية مع أي دولة أخرى.",
+});
+addUITranslations("pt-BR", {
+  "{} is the {} largest country in the world by area.": "{} é o {}º maior país do mundo em área.",
+  "{} is one of the 15 smallest countries in the world by area.": "{} é um dos 15 menores países do mundo em área.",
+  "{} shares a land border with {} countries.": "{} faz fronteira terrestre com {} países.",
+  "{} is landlocked: it has no coastline at all.": "{} não tem litoral, é um país sem acesso ao mar.",
+  "{} has {} official languages.": "{} tem {} idiomas oficiais.",
+  "With about {} people per km², {} is one of the most densely populated countries.":
+    "{} tem cerca de {} habitantes por km², sendo um dos países mais densamente povoados.",
+  "With about {} people per km², {} is one of the most sparsely populated countries.":
+    "{} tem cerca de {} habitantes por km², sendo um dos países menos densamente povoados.",
+  "{} shares no land border with any other country.": "{} não faz fronteira com nenhum outro país.",
+});
+addUITranslations("zh-Hans", {
+  "India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.":
+    "印度宪法承认22种官方语言。中央政府使用印地语和英语。",
+});
+addUITranslations("hi", {
+  "India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.":
+    "भारत का संविधान 22 अनुसूचित भाषाओं को मान्यता देता है। केंद्र सरकार हिंदी और अंग्रेजी में काम करती है।",
+});
+addUITranslations("es", {
+  "India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.":
+    "La Constitución de la India reconoce 22 idiomas oficiales. El gobierno central trabaja en hindi e inglés.",
+});
+addUITranslations("ar", {
+  "India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.":
+    "دستور الهند يعترف بـ22 لغة رسمية. تعمل الحكومة المركزية بالهندية والإنجليزية.",
+});
+addUITranslations("pt-BR", {
+  "India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.":
+    "A Constituição da Índia reconhece 22 línguas oficiais. O governo central trabalha em hindi e inglês.",
+});
 let APP_LANG = "en";
 let countryReplacements = new Map();
 const MAP_REGION_CODES = {

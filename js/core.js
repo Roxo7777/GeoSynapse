@@ -425,50 +425,58 @@ function factsFor(c) {
   const rank = areaRank.get(c.id);
   if (rank && rank <= 12)
     gen.push({
-      t: `${n} is the ${ord(rank)} largest country in the world by area.`,
+      t: tf("{} is the {} largest country in the world by area.", n, ord(rank)),
       u: WIKI("List of countries and dependencies by area"),
     });
   if (rank && rank > sovereign.length - 15)
     gen.push({
-      t: `${n} is one of the 15 smallest countries in the world by area.`,
+      t: tf("{} is one of the 15 smallest countries in the world by area.", n),
       u: WIKI("List of countries and dependencies by area"),
     });
   const nb = c.b.length;
   if (nb >= 8)
     gen.push({
-      t: `${n} shares a land border with ${nb} countries.`,
+      t: tf("{} shares a land border with {} countries.", n, nb),
       u: WIKI("List of countries and territories by number of land borders"),
     });
   if (c.lk && !cur.some((x) => /landlocked/i.test(x.t)))
     gen.push({
-      t: `${n} is landlocked: it has no coastline at all.`,
+      t: tf("{} is landlocked: it has no coastline at all.", n),
       u: WIKI("Landlocked country"),
     });
   if (c.id === "IND")
     gen.push({
-      t: `India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English.`,
+      t: translateAppText("India recognises 22 scheduled languages in its constitution. The central government works in Hindi and English."),
       u: WIKI("Languages with official status in India"),
     });
   else if (c.l.length >= 3)
     gen.push({
-      t: `${n} has ${c.l.length} official languages.`,
+      t: tf("{} has {} official languages.", n, c.l.length),
       u: WIKI("List of official languages by country and territory"),
     });
   if (c.pop && c.ar) {
     const d = c.pop / c.ar;
     if (d >= 500)
       gen.push({
-        t: `With about ${nf.format(Math.round(d))} people per km², ${n} is one of the most densely populated countries.`,
+        t: tf(
+          "With about {} people per km², {} is one of the most densely populated countries.",
+          nf.format(Math.round(d)),
+          n,
+        ),
         u: WIKI("List of countries and dependencies by population density"),
       });
     else if (d <= 6 && c.ind)
       gen.push({
-        t: `${n} is one of the most sparsely populated countries, with about ${d.toFixed(1)} people per km².`,
+        t: tf(
+          "With about {} people per km², {} is one of the most sparsely populated countries.",
+          d.toFixed(1),
+          n,
+        ),
         u: WIKI("List of countries and dependencies by population density"),
       });
   }
   if (!nb && !c.lk && c.ind && !cur.length)
-    gen.push({ t: `${n} shares no land border with any other country.`, u: WIKI(n) });
+    gen.push({ t: tf("{} shares no land border with any other country.", n), u: WIKI(n) });
   return { cur, gen };
 }
 function funFact(c) {

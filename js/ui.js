@@ -637,7 +637,7 @@ async function openSay(id) {
           `<div class="say-h">${h}</div><ul class="list says">${r.map(rowH).join("")}</ul>`,
       )
       .join("")}</div>
-    <div class="say-note">Clips marked with a mic are real recordings by Wikimedia Commons contributors, used under their licences (<a href="${LINKS.repo}/blob/main/AUDIO_CREDITS.md" target="_blank" rel="noopener">full credits</a>). The rest is synthesised with neural voices, or eSpeak NG.</div>`;
+    <div class="say-note">${translateAppText("Clips marked with a mic are real recordings by Wikimedia Commons contributors, used under their licences (<link>full credits</link>). The rest is synthesised with neural voices, or eSpeak NG.").replace("<link>", `<a href="${LINKS.repo}/blob/main/AUDIO_CREDITS.md" target="_blank" rel="noopener">`).replace("</link>", "</a>")}</div>`;
   const first = d.querySelector("[data-i]:not([disabled])");
   first && first.focus({ preventScroll: true });
 }
@@ -775,7 +775,7 @@ function openAntarctica() {
   selected = "ATA";
   M.cls("ATA", "sel");
   M.setPins([]);
-  const top = `<div class="row-x"><span class="cap">Continent, no countries</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const top = `<div class="row-x"><span class="cap">${translateAppText("Continent, no countries")}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div data-peek-end><div class="info"><div class="info-h"><div class="nmw"><div class="nm">Antarctica</div><div class="capn">No capital, no permanent residents</div></div></div>
       <div class="facts"><div><div class="k">Area</div><div class="v mono">${S.settings.units === "mi" ? "5.5 m mi²" : "14.2 m km²"}</div></div><div><div class="k">Residents</div><div class="v mono">0</div></div>
       <div><div class="k">Coldest</div><div class="v mono">−89.2 °C</div></div><div><div class="k">Highest</div><div class="v mono">4,892 m</div></div></div></div>

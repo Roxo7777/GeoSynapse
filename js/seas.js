@@ -100,8 +100,8 @@ function seaBlock(s, right = "") {
   return `<div class="info">
     <div class="info-h"><span class="seaic" aria-hidden="true">${SEA_IC}</span><div class="nmw"><div class="nm${big > 12 ? " xl" : big > 9 ? " l" : ""}">${esc(s.n)}</div><div class="capn">${translateAppText(SEA_KIND[s.k])}${nb.length ? `, ${tf(nb.length === 1 ? "{} coastal country nearby" : "{} coastal countries nearby", nb.length)}` : ""}</div></div>${right}</div>
     <div class="facts">
-      <div><div class="k">Type</div><div class="v">${SEA_KIND[s.k]}</div></div>
-      <div><div class="k">${s.k === "ocean" ? "Touches" : "Region"}</div><div class="v">${s.r.length ? esc(s.r.join(", ")) : "Antarctica"}</div></div>
+      <div><div class="k">${translateAppText("Type")}</div><div class="v">${translateAppText(SEA_KIND[s.k])}</div></div>
+      <div><div class="k">${translateAppText(s.k === "ocean" ? "Touches" : "Region")}</div><div class="v">${s.r.length ? esc(s.r.join(", ")) : translateAppText("Antarctica")}</div></div>
       ${nb.length ? `<div class="full"><div class="k">${s.k === "ocean" ? "Some coasts" : "Coasts"}</div><div class="v"><span class="pills">${nb
         .slice(0, 8)
         .map((c) => `<button class="pill" data-nb="${c.id}">${flag(c)}${esc(c.n)}</button>`)
