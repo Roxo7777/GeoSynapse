@@ -215,14 +215,15 @@ Object.assign(M, {
       const s = SEA.get(id);
       const st = this.state.get(id);
       const big = s.k === "ocean";
+      const label = localizedMapLabel(s.n);
       const fs = big ? 14 : 12.5;
       for (const [x, y] of this.seaScreen(s)) {
         if (x < -100 || x > this.w + 100 || y < 0 || y > this.h) continue;
-        const w = s.n.length * fs * 0.52;
+        const w = label.length * fs * 0.52;
         const b = [x - w / 2, y - fs * 0.7, x + w / 2, y + fs * 0.7];
         if (!this.force && placed.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue;
         placed.push(b);
-        this.text(big ? s.n.toUpperCase() : s.n, x, y, fs, big ? 600 : 600, "center", st ? p.ink : ink, halo, 1, !big, big ? 2.4 : 0.3);
+        this.text(big ? label.toLocaleUpperCase(APP_LANG) : label, x, y, fs, big ? 600 : 600, "center", st ? p.ink : ink, halo, 1, !big, big ? 2.4 : 0.3);
       }
     }
   },

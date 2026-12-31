@@ -220,6 +220,7 @@ S.settings.language = normalizeLanguagePreference(S.settings.language);
 function applyLanguageSetting() {
   setAppLanguage(S.settings.language);
   nf = new Intl.NumberFormat(APP_LANG, { numberingSystem: "latn" });
+  if (window.__M) window.__M.sched();
 }
 applyLanguageSetting();
 if (!S.settings.v3) {

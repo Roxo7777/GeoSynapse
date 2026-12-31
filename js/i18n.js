@@ -190,7 +190,72 @@ Object.assign(APP_TRANSLATIONS.ar, {
 Object.assign(APP_TRANSLATIONS["pt-BR"], {
   World: "Mundo", Africa: "África", Americas: "Américas", Asia: "Ásia", Europe: "Europa", Oceania: "Oceania", Islands: "Ilhas",
 });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "North America": "北美洲", "South America": "南美洲", Antarctica: "南极洲",
+  "Pacific Ocean": "太平洋", "Atlantic Ocean": "大西洋", "Indian Ocean": "印度洋", "Arctic Ocean": "北冰洋", "Southern Ocean": "南大洋",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "North America": "उत्तरी अमेरिका", "South America": "दक्षिण अमेरिका", Antarctica: "अंटार्कटिका",
+  "Pacific Ocean": "प्रशांत महासागर", "Atlantic Ocean": "अटलांटिक महासागर", "Indian Ocean": "हिंद महासागर", "Arctic Ocean": "आर्कटिक महासागर", "Southern Ocean": "दक्षिणी महासागर",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "North America": "América del Norte", "South America": "América del Sur", Antarctica: "Antártida",
+  "Pacific Ocean": "Océano Pacífico", "Atlantic Ocean": "Océano Atlántico", "Indian Ocean": "Océano Índico", "Arctic Ocean": "Océano Ártico", "Southern Ocean": "Océano Austral",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "North America": "أمريكا الشمالية", "South America": "أمريكا الجنوبية", Antarctica: "القارة القطبية الجنوبية",
+  "Pacific Ocean": "المحيط الهادئ", "Atlantic Ocean": "المحيط الأطلسي", "Indian Ocean": "المحيط الهندي", "Arctic Ocean": "المحيط المتجمد الشمالي", "Southern Ocean": "المحيط الجنوبي",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "North America": "América do Norte", "South America": "América do Sul", Antarctica: "Antártida",
+  "Pacific Ocean": "Oceano Pacífico", "Atlantic Ocean": "Oceano Atlântico", "Indian Ocean": "Oceano Índico", "Arctic Ocean": "Oceano Ártico", "Southern Ocean": "Oceano Antártico",
+});
 let APP_LANG = "en";
+let countryReplacements = new Map();
+const MAP_REGION_CODES = {
+  AFRICA: "002", EUROPE: "150", ASIA: "142", "NORTH AMERICA": "003", "SOUTH AMERICA": "005", OCEANIA: "009", ANTARCTICA: "010",
+};
+const APP_COUNTRIES_BY_ID = new Map((window.GEO?.countries || []).map((country) => [country.id, country]));
+function displayRegionName(code, language = APP_LANG) {
+  try {
+    return new Intl.DisplayNames([language], { type: "region" }).of(code) || code;
+  } catch (error) {
+    return code;
+  }
+}
+function countryNameReplacements(language = APP_LANG) {
+  if (countryReplacements.has(language)) return countryReplacements.get(language);
+  const countries = (window.GEO?.countries || [])
+    .map((country) => [country.n, country.a2 && displayRegionName(country.a2, language)])
+    .filter(([source, translated]) => source && translated && translated !== source)
+    .sort(([a], [b]) => b.length - a.length);
+  const escapePattern = (value) => value.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&");
+  const pattern = countries.length
+    ? new RegExp(`(^|[^\\p{L}\\p{N}])(${countries.map(([name]) => escapePattern(name)).join("|")})(?=$|[^\\p{L}\\p{N}])`, "gu")
+    : null;
+  const replacements = { countries, pattern, names: new Map(countries) };
+  countryReplacements.set(language, replacements);
+  return replacements;
+}
+function translateCountryNames(text, language = APP_LANG) {
+  if (language === "en") return text;
+  const { names, pattern } = countryNameReplacements(language);
+  if (!pattern) return text;
+  return text.replace(pattern, (_, prefix, name) => prefix + names.get(name));
+}
+function localizedMapLabel(name, id = "") {
+  const country = id && APP_COUNTRIES_BY_ID.get(id);
+  if (country?.a2) return displayRegionName(country.a2);
+  const upper = name.toUpperCase();
+  const code = MAP_REGION_CODES[upper];
+  const englishName = code ? upper.split(" ").map((word) => word.charAt(0) + word.slice(1).toLowerCase()).join(" ") : name;
+  const exact = APP_TRANSLATIONS[APP_LANG]?.[englishName];
+  const waterFeature = [" Sea", " Bay", " Gulf", " Channel", " Strait"].some((suffix) => name.endsWith(suffix));
+  const translated = exact || (waterFeature ? name : translateAppText(englishName));
+  const regionName = code && displayRegionName(code);
+  const label = regionName && regionName !== code ? regionName : translated;
+  return name === upper ? label.toLocaleUpperCase(APP_LANG) : label;
+}
 
 function normalizeLanguagePreference(value) {
   return value === "auto" || APP_LANGUAGE_CODES.has(value) ? value : "auto";
@@ -212,7 +277,8 @@ function activeAppLanguage(preference = "auto") {
   return normalized === "auto" ? detectAppLanguage() : normalized;
 }
 function translateAppText(text, language = APP_LANG) {
-  return (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][text]) || text;
+  const translated = (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][text]) || text;
+  return translateCountryNames(translated, language);
 }
 const translatedTextNodes = new WeakMap();
 const translatedAttributes = new WeakMap();

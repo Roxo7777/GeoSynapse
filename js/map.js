@@ -169,7 +169,7 @@ const M = {
         const r = this.cv.getBoundingClientRect();
         const id = this.hit(last.clientX - r.left, last.clientY - r.top);
         if (id && C.has(id)) {
-          tip.textContent = C.get(id).n;
+          tip.textContent = localizedMapLabel(C.get(id).n, id);
           tip.style.left = last.clientX + "px";
           tip.style.top = last.clientY + "px";
           tip.style.opacity = 1;
@@ -916,8 +916,9 @@ const M = {
       });
     const fsM = many ? Math.max(11, Math.min(15, 10 + this.k * 1.2)) : 15;
     for (const d of forced) {
+      const label = localizedMapLabel(d.n, d.id);
       const fs = fsM,
-        tw = measure(d.n, fs, 700),
+        tw = measure(label, fs, 700),
         hh = fs * 0.72;
       for (const [x, y0] of this.at(d)) {
         let y = y0 + (d.pt ? fs : 0);
@@ -933,7 +934,7 @@ const M = {
         placed.push(b);
         const onInk = this.state.get(d.id) === "sel" && !d.pt;
         this.text(
-          d.n,
+          label,
           x,
           y,
           fs,
@@ -953,10 +954,11 @@ const M = {
     if (this.labels && this.mix < 0.5) {
       for (const d of this.cont) {
         if (d.n === "ANTARCTICA" && this.flatMerc()) continue;
+        const label = localizedMapLabel(d.n);
         for (const [x, y] of this.at(d)) {
           if (y < 0 || y > H) continue;
           this.text(
-            d.n,
+            label,
             x,
             y,
             12.5,
@@ -974,13 +976,14 @@ const M = {
     if (this.labels && wp < 9000) {
       for (const d of this.oce) {
         if (d.n === "Southern Ocean" && this.flatMerc()) continue;
+        const label = localizedMapLabel(d.n);
         for (const [x, y] of this.at(d)) {
           if (y < 0 || y > H) continue;
-          const tw = measure(d.n, 11, 400) + d.n.length * 1.6;
+          const tw = measure(label, 11, 400) + label.length * 1.6;
           const b = [x - tw / 2, y - 8, x + tw / 2, y + 8];
           if (hitBox(b)) continue;
           placed.push(b);
-          this.text(d.n, x, y, 11, 400, "center", p.sea, null, 1, true, 1.6);
+          this.text(label, x, y, 11, 400, "center", p.sea, null, 1, true, 1.6);
         }
       }
     }
@@ -988,6 +991,7 @@ const M = {
     for (const d of this.ld) {
       if (this.force && this.force.has(d.id)) continue;
       if (subHide(d)) continue;
+      const label = localizedMapLabel(d.n, d.id);
       let fs,
         wt = 600;
       if (d.pt) {
@@ -996,10 +1000,10 @@ const M = {
       } else {
         const [sw, sh] = this.span(d);
         fs = sw > 340 ? 14.5 : sw > 140 ? 13 : 11.5;
-        const tw = measure(d.n, fs, wt);
+        const tw = measure(label, fs, wt);
         if (sw < tw * 0.8 || sh < fs * 1.15) continue;
       }
-      const tw = measure(d.n, fs, wt);
+      const tw = measure(label, fs, wt);
       for (const [x, y0] of this.at(d)) {
         const y = y0 + (d.pt ? 12 : 0);
         if (y < -20 || y > H + 20 || x < -tw || x > W + tw) continue;
@@ -1008,7 +1012,7 @@ const M = {
         placed.push(b);
         const onSea = d.pt;
         this.text(
-          d.n,
+          label,
           x,
           y,
           fs,
