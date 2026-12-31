@@ -1383,6 +1383,10 @@ html[dir="rtl"] .language-select {
   overflow: hidden;
   flex: none;
 }
+.sthead .flagbtn {
+  max-width: 42%;
+  height: 66px;
+}
 .sthead .flag svg {
   max-width: 100%;
 }
