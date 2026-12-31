@@ -700,10 +700,10 @@ function openShare(card) {
   o.className = "lvup shr";
   o.setAttribute("role", "dialog");
   o.setAttribute("aria-modal", "true");
-  o.setAttribute("aria-label", "Share");
+  o.setAttribute("aria-label", translateAppText("Share"));
   const files = canShareFiles();
   o.innerHTML = `<div class="lvcard shcard">
-    <div class="row-x"><b class="cpt">Share</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
+    <div class="row-x"><b class="cpt">${translateAppText("Share")}</b><button class="x" data-ok aria-label="Close">${I.x}</button></div>
     <div class="shprev" data-f="${SHP.fmt}"><canvas aria-label="Share card preview" role="img"></canvas></div>
     <div class="shseg" role="tablist" aria-label="Format">${Object.entries(SH_FMT)
       .map(([k, f]) => `<button role="tab" data-fmt="${k}" aria-selected="${k === SHP.fmt}"><i class="shr-${k}"></i>${f.t}</button>`)
@@ -713,7 +713,7 @@ function openShare(card) {
       (t) =>
         `<button role="radio" data-th="${t.k}" aria-checked="${t.k === SHP.th}" aria-label="${t.t}" style="--a:${t.bg[0]};--b:${t.bg[2]}"></button>`,
     ).join("")}</div>
-    <div class="shact"><button class="btn" data-go>${SHARE_IC}${files ? "Share image" : "Save image"}</button><button class="btn ghost" data-l="cp" aria-label="Copy caption and link" title="Copy caption and link"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>${files ? `<button class="btn ghost" data-save aria-label="Save image" title="Save image"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></button>` : ""}</div>
+    <div class="shact"><button class="btn" data-go>${SHARE_IC}${files ? translateAppText("Share image") : translateAppText("Save image")}</button><button class="btn ghost" data-l="cp" aria-label="${translateAppText("Copy caption and link")}" title="${translateAppText("Copy caption and link")}"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>${files ? `<button class="btn ghost" data-save aria-label="${translateAppText("Save image")}" title="${translateAppText("Save image")}"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></button>` : ""}</div>
   </div>`;
   document.body.appendChild(o);
   const cv = o.querySelector("canvas"),
@@ -783,7 +783,7 @@ function openShare(card) {
     const name = `${card.file}-${SHP.fmt}`;
     if (e.target.closest("[data-go]")) {
       const b = await getBlob();
-      if (!b) return toast("Card is still drawing");
+      if (!b) return toast(translateAppText("Card is still drawing"));
       if (files) {
         const file = new File([b], name + ".png", { type: "image/png" });
         try {
@@ -796,7 +796,7 @@ function openShare(card) {
         }
       } else {
         dl(b, name);
-        toast((await copyText(full)) ? "Image saved, caption copied" : "Image saved");
+        toast((await copyText(full)) ? translateAppText("Image saved, caption copied") : translateAppText("Image saved"));
       }
       return;
     }
@@ -804,7 +804,7 @@ function openShare(card) {
       const b = await getBlob();
       if (b) {
         dl(b, name);
-        toast("Image saved");
+        toast(translateAppText("Image saved"));
       }
       return;
     }
