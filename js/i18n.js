@@ -283,6 +283,16 @@ Object.assign(APP_TRANSLATIONS["pt-BR"], {
   "North America": "América do Norte", "South America": "América do Sul", Antarctica: "Antártida",
   "Pacific Ocean": "Oceano Pacífico", "Atlantic Ocean": "Oceano Atlântico", "Indian Ocean": "Oceano Índico", "Arctic Ocean": "Oceano Ártico", "Southern Ocean": "Oceano Antártico",
 });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], { "Federal District": "联邦区", "State": "州", Department: "省", Province: "省", District: "地区" });
+Object.assign(APP_TRANSLATIONS.hi, { "Federal District": "संघीय जिला", State: "राज्य", Department: "विभाग", Province: "प्रदेश", District: "जिला" });
+Object.assign(APP_TRANSLATIONS.es, { "Federal District": "Distrito Federal", State: "Estado", Department: "Departamento", Province: "Provincia", District: "Distrito" });
+Object.assign(APP_TRANSLATIONS.ar, { "Federal District": "المقاطعة الاتحادية", State: "ولاية", Department: "إدارة", Province: "مقاطعة", District: "منطقة" });
+Object.assign(APP_TRANSLATIONS["pt-BR"], { "Federal District": "Distrito Federal", State: "Estado", Department: "Departamento", Province: "Província", District: "Distrito" });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], { Capital: "首府", Area: "面积", Borders: "边界", "None by land": "无陆地边界", Country: "国家" });
+Object.assign(APP_TRANSLATIONS.hi, { Capital: "राजधानी", Area: "क्षेत्रफल", Borders: "सीमाएँ", "None by land": "कोई स्थलीय सीमा नहीं", Country: "देश" });
+Object.assign(APP_TRANSLATIONS.es, { Capital: "Capital", Area: "Superficie", Borders: "Fronteras", "None by land": "Sin fronteras terrestres", Country: "País" });
+Object.assign(APP_TRANSLATIONS.ar, { Capital: "العاصمة", Area: "المساحة", Borders: "الحدود", "None by land": "لا حدود برية", Country: "الدولة" });
+Object.assign(APP_TRANSLATIONS["pt-BR"], { Capital: "Capital", Area: "Área", Borders: "Fronteiras", "None by land": "Sem fronteiras terrestres", Country: "País" });
 let APP_LANG = "en";
 let countryReplacements = new Map();
 const MAP_REGION_CODES = {
@@ -350,7 +360,16 @@ function activeAppLanguage(preference = "auto") {
   return normalized === "auto" ? detectAppLanguage() : normalized;
 }
 function translateAppText(text, language = APP_LANG) {
-  let translated = (APP_TRANSLATIONS[language] && APP_TRANSLATIONS[language][text]) || text;
+  const dictionary = APP_TRANSLATIONS[language] || {};
+  const source = String(text);
+  let translated = dictionary[source];
+  if (!translated) {
+    const lower = source.toLocaleLowerCase(language);
+    translated = dictionary[lower];
+    if (translated && source === source.toLocaleUpperCase(language)) translated = translated.toLocaleUpperCase(language);
+    else if (translated && source[0] === source[0]?.toLocaleUpperCase(language)) translated = translated[0].toLocaleUpperCase(language) + translated.slice(1);
+  }
+  translated ||= source;
   translated = translated.replace(/\b(\d+) (departments|department|divisions|division|provinces|province|regions|region|districts|district|counties|county|municipalities|municipality|states|state|governorates|governorate|prefectures|prefecture)\b/gi, (match, number, unit) => {
     const translatedUnit = APP_TRANSLATIONS[language]?.[unit.toLowerCase()] || unit;
     return `${number} ${translatedUnit}`;

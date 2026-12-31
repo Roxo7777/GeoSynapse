@@ -653,7 +653,9 @@ function exploreClick(id) {
   openCountry(id);
 }
 function deselect() {
+  const focusedCountry = M.sub;
   if (selected) M.cls(selected, "sel", false);
+  if (focusedCountry && focusedCountry !== selected) M.cls(focusedCountry, "sel", false);
   selected = null;
   M.showLabels(null);
   M.setPins([]);
@@ -721,29 +723,42 @@ function openAntarctica() {
 function openState(c) {
   const par = C.get(c.st),
     nb = c.b.map((x) => C.get(x)).filter(Boolean);
-  const top = `<div class="row-x"><span class="cap">${esc(c.t)}, ${esc(par ? par.n : "")}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead">${flag(par || c)}<div><h2 class="title">${esc(c.n)}</h2><p class="muted">${esc(c.sr)}</p></div></div><div class="gap"></div>
+  const parentName = par ? localizedMapLabel(par.n, par.id) : "";
+  const stateName = localizedMapLabel(c.n, c.id);
+  const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const body = `<div class="sthead">${flag(c, "height:44px;width:66px")}<div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(c.sr)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ["Capital", c.cap.join(", ")],
       ["Area", areaTxt(c.ar)],
       [
-        c.st === "IND" ? "Borders" : "Borders",
+        "Borders",
         nb.length
-          ? nb.map((n) => `<button class="pill" data-nb="${n.id}">${esc(n.n)}</button>`).join(" ")
+          ? nb.map((n) => `<button class="pill" data-nb="${n.id}">${esc(localizedMapLabel(n.n, n.id))}</button>`).join(" ")
           : "None by land",
       ],
     ]
-      .map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`)
+      .map(([k, v]) => `<div class="kv"><span>${translateAppText(k)}</span><b>${v}</b></div>`)
       .join("")}</div>`;
+  const previousSub = M.sub;
+  const changingFocus = SH.kind === "country" && selected && selected !== c.id;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
-  deselect();
+  if (changingFocus && selected !== par?.id) M.cls(selected, "sel", false);
+  if (previousSub && previousSub !== par?.id && previousSub !== selected) M.cls(previousSub, "sel", false);
   selected = c.id;
   M.cls(c.id, "sel");
-  M.showLabels([c.id]);
+  M.setPins(par ? [par.id] : []);
+  const keepCountryFocus = !!(par && SUBS[par.id] && S.settings.countryStateMode !== "none");
+  if (keepCountryFocus) M.cls(par.id, "sel");
+  M.sub = keepCountryFocus ? par.id : null;
+  M.forceCountry = keepCountryFocus;
+  M.only(null);
+  M.labels = keepCountryFocus || S.settings.labels !== false;
+  M.showLabels(keepCountryFocus ? (S.settings.countryStateMode === "names" ? SUBS[par.id].ids : null) : [c.id]);
   $$("[data-nb]", SH.body).forEach((b) => (b.onclick = () => openCountry(b.dataset.nb)));
   setTimeout(() => {
     setInset();
-    M.toId(c.id, 0.7, 900);
+    if (keepCountryFocus) M.toRegion("@" + par.id, 700);
+    else M.toId(c.id, 0.7, 900);
   }, 40);
 }
 function openCountry(id) {
@@ -767,9 +782,13 @@ function openCountry(id) {
   const reg = REGIONS.includes(c.r) ? c.r : "World";
   const top = `<div class="row-x"><span class="cap">${esc(c.sr || c.r)}${c.ind ? "" : ", territory"}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(reg)}</button>`;
+  const previousSub = M.sub;
   const changingFocus = SH.kind === "country" && selected && selected !== id;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
-  if (changingFocus) M.cls(selected, "sel", false);
+  if (changingFocus) {
+    M.cls(selected, "sel", false);
+    if (previousSub && previousSub !== selected) M.cls(previousSub, "sel", false);
+  }
   selected = id;
   M.cls(id, "sel");
   M.setPins([id]);

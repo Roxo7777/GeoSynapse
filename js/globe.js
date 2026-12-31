@@ -783,6 +783,11 @@ Object.assign(M, {
           c.globalAlpha = m * LA;
           c.strokeStyle = p.edge;
           c.stroke();
+          if (this.sub && r.sub === this.sub) {
+            c.lineWidth = 1.25;
+            c.strokeStyle = p.ink;
+            c.stroke();
+          }
         }
         c.globalAlpha = 1;
       }

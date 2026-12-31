@@ -322,7 +322,7 @@ const M = {
       })
       .filter(isFinite);
     if (this.water && SEA.size) this.buildSeas(gp);
-    if (lod === "50") this.placeLabels(gp);
+    if (lod === "50" || this.sub) this.placeLabels(gp);
     this.sched();
   },
   build10(r) {
@@ -623,7 +623,10 @@ const M = {
       return p.land;
     const ci = COLOR.get(id) ?? 0,
       reg = regionOf(id);
-    if (this.sub && (RBY.get(id) || {}).sub) return p.p[ci];
+    if (this.sub && (RBY.get(id) || {}).sub) {
+      const countryState = this.state.get(this.sub);
+      return countryState ? p[countryState] || p.ink : p.p[COLOR.get(this.sub) ?? ci];
+    }
     if (this.mix >= 1) return p.p[ci];
     if (this.mix <= 0) return p.reg[reg];
     const key = id;
@@ -728,6 +731,12 @@ const M = {
         c.lineWidth = 0.8 / k;
         c.strokeStyle = p.edge;
         for (const [r, path] of vis) c.stroke(path);
+        if (this.sub) {
+          c.globalAlpha = 1;
+          c.lineWidth = 1.35 / k;
+          c.strokeStyle = p.ink;
+          for (const [r, path] of vis) if (r.sub === this.sub) c.stroke(path);
+        }
         c.globalAlpha = 1;
       }
       c.lineWidth = 1.6 / k;
@@ -886,6 +895,18 @@ const M = {
       c.font = `${wt} ${fs}px ${SANS}`;
       return c.measureText(s).width;
     };
+    const subFlagImage = (id) => {
+      if (!id || !G.subflags?.[id]) return null;
+      this.__subFlagImages = this.__subFlagImages || new Map();
+      let image = this.__subFlagImages.get(id);
+      if (!image) {
+        image = new Image();
+        image.onload = () => this.sched();
+        image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[id]);
+        this.__subFlagImages.set(id, image);
+      }
+      return image.complete && image.naturalWidth ? image : null;
+    };
 
     const subHide = (d) => {
       const c = C.get(d.id);
@@ -916,6 +937,7 @@ const M = {
       });
     const fsM = many ? Math.max(11, Math.min(15, 10 + this.k * 1.2)) : 15;
     for (const d of forced) {
+      if (this.sub && S.settings.countryStateMode === "names" && subFlagImage(d.id)) continue;
       const label = localizedMapLabel(d.n, d.id);
       const fs = fsM,
         tw = measure(label, fs, 700),
@@ -995,28 +1017,19 @@ const M = {
       for (const d of forced) {
         if (!d.id || !G.subflags?.[d.id]) continue;
         for (const [x, y0] of this.at(d)) {
-          const y = y0 + (d.pt ? 15 : 0);
-          const w = 24, h = 16;
+          const y = y0 + (d.pt ? 18 : 0);
+          const w = 34, h = 23;
           const b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
-          if (hitBox(b)) continue;
           placed.push(b);
-          this.__subFlagImages = this.__subFlagImages || new Map();
-          let image = this.__subFlagImages.get(d.id);
-          if (!image) {
-            image = new Image();
-            image.onload = () => this.sched();
-            image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[d.id]);
-            this.__subFlagImages.set(d.id, image);
-          }
-          if (image.complete && image.naturalWidth) {
-            const ctx = this.ctx;
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
-            ctx.clip();
-            ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
-            ctx.restore();
-          }
+          const image = subFlagImage(d.id);
+          if (!image) continue;
+          const ctx = this.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
+          ctx.clip();
+          ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
+          ctx.restore();
         }
       }
     }
