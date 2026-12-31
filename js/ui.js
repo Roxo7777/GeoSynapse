@@ -670,23 +670,26 @@ document.addEventListener("contextmenu", (e) => {
     b.onclick = (ev) => { ev.stopPropagation(); m.remove(); fn(); };
     return b;
   };
-  m.appendChild(item("Copiar SVG", async () => { try { await navigator.clipboard.writeText(svg); } catch {} }));
-  m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
-  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
-  m.appendChild(item("Baixar PNG", () => {
+  const svgToPngCtx = (cb) => {
     const img = new Image();
-    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     img.onload = () => {
+      const scale = 4;
       const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth || 512; canvas.height = img.naturalHeight || 320;
+      canvas.width = (img.naturalWidth || 512) * scale;
+      canvas.height = (img.naturalHeight || 320) * scale;
       const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => {
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click();
-      });
+      canvas.toBlob((blob) => cb(blob), "image/png");
     };
-    img.src = url;
-  }));
+    img.src = u;
+  };
+  m.appendChild(item("Copiar PNG", async () => { svgToPngCtx(async (blob) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch {} }); }));
+  m.appendChild(item("Baixar SVG", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = (c ? c.id : "flag") + ".svg"; a.click(); }));
+  m.appendChild(item("Baixar PNG", () => { svgToPngCtx((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (c ? c.id : "flag") + ".png"; a.click(); }); }));
+  m.appendChild(item("Abrir em aba", () => { const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); }));
   document.body.appendChild(m);
   setTimeout(() => document.addEventListener("click", () => m.remove(), { once: true }), 0);
 });
@@ -925,14 +928,18 @@ function renderResults(term) {
   term = term.trim().toLowerCase();
   const res = $("#res");
   if (!res) return;
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (term) {
+    const nterm = norm(term);
     const L = G.countries
       .filter(
         (c) =>
-          c.n.toLowerCase().includes(term) ||
-          c.o.toLowerCase().includes(term) ||
-          c.cap.some((x) => x.toLowerCase().includes(term)) ||
-          c.l.some((x) => x.toLowerCase().includes(term)),
+          norm(c.n).includes(nterm) ||
+          norm(c.o).includes(nterm) ||
+          c.cap.some((x) => norm(x).includes(nterm)) ||
+          c.l.some((x) => norm(x).includes(nterm)) ||
+          (c.nv || []).some((x) => norm(x[2]).includes(nterm)) ||
+          norm(translateAppText(c.n)).includes(nterm),
       )
       .sort(
         (a, b) =>
