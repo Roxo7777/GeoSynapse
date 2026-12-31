@@ -45,7 +45,10 @@ function ensureFlags(a3) {
   if (flagLoads[a3]) return flagLoads[a3];
   flagState[a3] = "loading";
   return (flagLoads[a3] = fetch("data/subflags/" + a3 + ".json")
-    .then((r) => (r.ok ? r.json() : {}))
+    .then((r) => {
+      if (!r.ok) throw new Error("flags");
+      return r.json();
+    })
     .then((map) => {
       Object.assign(G.subflags, map);
       flagState[a3] = "done";
