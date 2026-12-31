@@ -440,7 +440,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     ? `${esc(c.l.slice(0, LMAX).join(", "))}<span class="lmore" hidden>, ${esc(c.l.slice(LMAX).join(", "))}</span> <button class="pill lbtn" data-lmore>+${c.l.length - LMAX}</button>`
     : esc(c.l.join(", "));
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="Enlarge the flag of ${esc(c.n)}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}</div><div class="capn">${esc(c.cap.join(", ") || c.sr || c.r)}</div></div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="Enlarge the flag of ${esc(c.n)}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}</div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -725,8 +725,9 @@ function openState(c) {
     nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const parentName = par ? localizedMapLabel(par.n, par.id) : "";
   const stateName = localizedMapLabel(c.n, c.id);
+  const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead">${flag(c, "height:44px;width:66px")}<div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(c.sr)}</p></div></div><div class="gap"></div>
+  const body = `<div class="sthead">${flag(c, "height:44px;width:66px")}<div><h2 class="title">${esc(stateName)}</h2><p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
     <div class="rows">${[
       ["Capital", c.cap.join(", ")],
       ["Area", areaTxt(c.ar)],
@@ -740,15 +741,14 @@ function openState(c) {
       .map(([k, v]) => `<div class="kv"><span>${translateAppText(k)}</span><b>${v}</b></div>`)
       .join("")}</div>`;
   const previousSub = M.sub;
-  const changingFocus = SH.kind === "country" && selected && selected !== c.id;
-  sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
-  if (changingFocus && selected !== par?.id) M.cls(selected, "sel", false);
-  if (previousSub && previousSub !== par?.id && previousSub !== selected) M.cls(previousSub, "sel", false);
+  const previousSelected = selected;
+  sheetOpen("country", top, body, { snap: "full", onClose: deselect });
+  if (previousSelected) M.cls(previousSelected, "sel", false);
+  if (previousSub && previousSub !== previousSelected) M.cls(previousSub, "sel", false);
   selected = c.id;
   M.cls(c.id, "sel");
   M.setPins(par ? [par.id] : []);
   const keepCountryFocus = !!(par && SUBS[par.id] && S.settings.countryStateMode !== "none");
-  if (keepCountryFocus) M.cls(par.id, "sel");
   M.sub = keepCountryFocus ? par.id : null;
   M.forceCountry = keepCountryFocus;
   M.only(null);
@@ -780,7 +780,7 @@ function openCountry(id) {
   const nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const rank = areaRank.get(id);
   const reg = REGIONS.includes(c.r) ? c.r : "World";
-  const top = `<div class="row-x"><span class="cap">${esc(c.sr || c.r)}${c.ind ? "" : ", territory"}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.sr || c.r))}${c.ind ? "" : ", territory"}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(reg)}</button>`;
   const previousSub = M.sub;
   const changingFocus = SH.kind === "country" && selected && selected !== id;

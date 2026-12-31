@@ -293,6 +293,76 @@ Object.assign(APP_TRANSLATIONS.hi, { Capital: "राजधानी", Area: "�
 Object.assign(APP_TRANSLATIONS.es, { Capital: "Capital", Area: "Superficie", Borders: "Fronteras", "None by land": "Sin fronteras terrestres", Country: "País" });
 Object.assign(APP_TRANSLATIONS.ar, { Capital: "العاصمة", Area: "المساحة", Borders: "الحدود", "None by land": "لا حدود برية", Country: "الدولة" });
 Object.assign(APP_TRANSLATIONS["pt-BR"], { Capital: "Capital", Area: "Área", Borders: "Fronteiras", "None by land": "Sem fronteiras terrestres", Country: "País" });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "State divisions in focus": "聚焦时的行政区划", "Choose how a country's divisions appear when it is selected": "选择选中该国时其行政区如何显示",
+  None: "无", Names: "名称",
+  Atlantic: "大西洋", "Capital Region": "首都地区", Center: "中部", "Center-North": "中北部", Central: "中部",
+  "Central-West": "中西部", Centre: "中部", "Centre-Est": "中东部", "Centre-Nord": "中北部", "Centre-Ouest": "中西部",
+  "Centre-Sud": "中南部", Centro: "中部", East: "东部", Eastern: "东部", "Far Eastern": "远东", "Far-Western": "远西",
+  Leste: "东部", "Mid-East": "中东", "Mid-West": "中西部", Midlands: "中部地区", Midwest: "中西部", Nord: "北部",
+  Norte: "北部", "Norte, Centro": "北部、中部", North: "北部", "North Caucasian": "北高加索", "North East": "东北",
+  "North West": "西北", Northeast: "东北", Northeastern: "东北部", Northern: "北部", Northwest: "西北",
+  Northwestern: "西北部", Prairies: "草原地区", Siberian: "西伯利亚", South: "南部", "South Central": "中南部",
+  "South East": "东南", "South West": "西南", "South-East": "东南", "South-West": "西南", Southeast: "东南",
+  Southeastern: "东南部", Southern: "南部", Southwest: "西南", Southwestern: "西南部", Sud: "南部", Sul: "南部",
+  Ural: "乌拉尔", Volga: "伏尔加", West: "西部", Western: "西部",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "State divisions in focus": "फ़ोकस में राज्य विभाजन", "Choose how a country's divisions appear when it is selected": "देश चुने जाने पर उसके प्रभाग कैसे दिखें, चुनें",
+  None: "कोई नहीं", Names: "नाम",
+  Atlantic: "अटलांटिक", "Capital Region": "राजधानी क्षेत्र", Center: "मध्य", "Center-North": "मध्य-उत्तर", Central: "मध्य",
+  "Central-West": "मध्य-पश्चिम", Centre: "मध्य", "Centre-Est": "मध्य-पूर्व", "Centre-Nord": "मध्य-उत्तर", "Centre-Ouest": "मध्य-पश्चिम",
+  "Centre-Sud": "मध्य-दक्षिण", Centro: "मध्य", East: "पूर्व", Eastern: "पूर्वी", "Far Eastern": "सुदूर पूर्व", "Far-Western": "सुदूर पश्चिम",
+  Leste: "पूर्व", "Mid-East": "मध्य-पूर्व", "Mid-West": "मध्य-पश्चिम", Midlands: "मध्य क्षेत्र", Midwest: "मध्यपश्चिम", Nord: "उत्तर",
+  Norte: "उत्तर", "Norte, Centro": "उत्तर, मध्य", North: "उत्तर", "North Caucasian": "उत्तर काकेशस", "North East": "उत्तर-पूर्व",
+  "North West": "उत्तर-पश्चिम", Northeast: "पूर्वोत्तर", Northeastern: "पूर्वोत्तर", Northern: "उत्तरी", Northwest: "उत्तरपश्चिम",
+  Northwestern: "उत्तरपश्चिमी", Prairies: "प्रेयरी", Siberian: "साइबेरियाई", South: "दक्षिण", "South Central": "दक्षिण-मध्य",
+  "South East": "दक्षिण-पूर्व", "South West": "दक्षिण-पश्चिम", "South-East": "दक्षिण-पूर्व", "South-West": "दक्षिण-पश्चिम", Southeast: "दक्षिणपूर्व",
+  Southeastern: "दक्षिणपूर्वी", Southern: "दक्षिणी", Southwest: "दक्षिणपश्चिम", Southwestern: "दक्षिणपश्चिमी", Sud: "दक्षिण", Sul: "दक्षिण",
+  Ural: "यूराल", Volga: "वोल्गा", West: "पश्चिम", Western: "पश्चिमी",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "State divisions in focus": "Divisiones estatales al enfocar", "Choose how a country's divisions appear when it is selected": "Elige cómo se muestran las divisiones de un país al seleccionarlo",
+  None: "Ninguna", Names: "Nombres",
+  Atlantic: "Atlántico", "Capital Region": "Región Capital", Center: "Centro", "Center-North": "Centro-Norte", Central: "Centro",
+  "Central-West": "Centro-Oeste", Centre: "Centro", "Centre-Est": "Centro-Este", "Centre-Nord": "Centro-Norte", "Centre-Ouest": "Centro-Oeste",
+  "Centre-Sud": "Centro-Sur", Centro: "Centro", East: "Este", Eastern: "Oriental", "Far Eastern": "Extremo Oriente", "Far-Western": "Extremo Occidente",
+  Leste: "Este", "Mid-East": "Centro-Este", "Mid-West": "Medio Oeste", Midlands: "Tierras Medias", Midwest: "Medio Oeste", Nord: "Norte",
+  Norte: "Norte", "Norte, Centro": "Norte, Centro", North: "Norte", "North Caucasian": "Cáucaso Norte", "North East": "Noreste",
+  "North West": "Noroeste", Northeast: "Noreste", Northeastern: "Nororiental", Northern: "Septentrional", Northwest: "Noroeste",
+  Northwestern: "Noroccidental", Prairies: "Praderas", Siberian: "Siberiano", South: "Sur", "South Central": "Centro-Sur",
+  "South East": "Sureste", "South West": "Suroeste", "South-East": "Sureste", "South-West": "Suroeste", Southeast: "Sureste",
+  Southeastern: "Suroriental", Southern: "Meridional", Southwest: "Suroeste", Southwestern: "Suroccidental", Sud: "Sur", Sul: "Sur",
+  Ural: "Ural", Volga: "Volga", West: "Oeste", Western: "Occidental",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "State divisions in focus": "تقسيمات الولايات عند التركيز", "Choose how a country's divisions appear when it is selected": "اختر طريقة عرض تقسيمات الدولة عند تحديدها",
+  None: "بدون", Names: "أسماء",
+  Atlantic: "الأطلسي", "Capital Region": "منطقة العاصمة", Center: "الوسط", "Center-North": "الوسط الشمالي", Central: "الوسطى",
+  "Central-West": "الغرب الأوسط", Centre: "الوسط", "Centre-Est": "الوسط الشرقي", "Centre-Nord": "الوسط الشمالي", "Centre-Ouest": "الوسط الغربي",
+  "Centre-Sud": "الوسط الجنوبي", Centro: "الوسط", East: "الشرق", Eastern: "الشرقية", "Far Eastern": "الشرق الأقصى", "Far-Western": "الغرب الأقصى",
+  Leste: "الشرق", "Mid-East": "الشرق الأوسط", "Mid-West": "الغرب الأوسط", Midlands: "المنطقة الوسطى", Midwest: "الغرب الأوسط", Nord: "الشمال",
+  Norte: "الشمال", "Norte, Centro": "الشمال والوسط", North: "الشمال", "North Caucasian": "شمال القوقاز", "North East": "الشمال الشرقي",
+  "North West": "الشمال الغربي", Northeast: "الشمال الشرقي", Northeastern: "الشمالية الشرقية", Northern: "الشمالية", Northwest: "الشمال الغربي",
+  Northwestern: "الشمالية الغربية", Prairies: "السهول", Siberian: "سيبيريا", South: "الجنوب", "South Central": "الجنوب الأوسط",
+  "South East": "الجنوب الشرقي", "South West": "الجنوب الغربي", "South-East": "الجنوب الشرقي", "South-West": "الجنوب الغربي", Southeast: "الجنوب الشرقي",
+  Southeastern: "الجنوبية الشرقية", Southern: "الجنوبية", Southwest: "الجنوب الغربي", Southwestern: "الجنوبية الغربية", Sud: "الجنوب", Sul: "الجنوب",
+  Ural: "الأورال", Volga: "الفولغا", West: "الغرب", Western: "الغربية",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "State divisions in focus": "Divisões estaduais em foco", "Choose how a country's divisions appear when it is selected": "Escolha como as divisões de um país aparecem quando ele é selecionado",
+  None: "Nenhuma", Names: "Nomes",
+  Atlantic: "Atlântico", "Capital Region": "Região Capital", Center: "Centro", "Center-North": "Centro-Norte", Central: "Central",
+  "Central-West": "Centro-Oeste", Centre: "Centro", "Centre-Est": "Centro-Leste", "Centre-Nord": "Centro-Norte", "Centre-Ouest": "Centro-Oeste",
+  "Centre-Sud": "Centro-Sul", Centro: "Centro", East: "Leste", Eastern: "Oriental", "Far Eastern": "Extremo Oriente", "Far-Western": "Extremo Ocidente",
+  Leste: "Leste", "Mid-East": "Centro-Leste", "Mid-West": "Centro-Oeste", Midlands: "Midlands", Midwest: "Centro-Oeste", Nord: "Norte",
+  Norte: "Norte", "Norte, Centro": "Norte, Centro", North: "Norte", "North Caucasian": "Cáucaso do Norte", "North East": "Nordeste",
+  "North West": "Noroeste", Northeast: "Nordeste", Northeastern: "Nordestino", Northern: "Setentrional", Northwest: "Noroeste",
+  Northwestern: "Noroeste", Prairies: "Pradarias", Siberian: "Siberiano", South: "Sul", "South Central": "Centro-Sul",
+  "South East": "Sudeste", "South West": "Sudoeste", "South-East": "Sudeste", "South-West": "Sudoeste", Southeast: "Sudeste",
+  Southeastern: "Sudestino", Southern: "Meridional", Southwest: "Sudoeste", Southwestern: "Sudoeste", Sud: "Sul", Sul: "Sul",
+  Ural: "Urais", Volga: "Volga", West: "Oeste", Western: "Ocidental",
+});
 let APP_LANG = "en";
 let countryReplacements = new Map();
 const MAP_REGION_CODES = {

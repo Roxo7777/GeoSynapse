@@ -895,19 +895,6 @@ const M = {
       c.font = `${wt} ${fs}px ${SANS}`;
       return c.measureText(s).width;
     };
-    const subFlagImage = (id) => {
-      if (!id || !G.subflags?.[id]) return null;
-      this.__subFlagImages = this.__subFlagImages || new Map();
-      let image = this.__subFlagImages.get(id);
-      if (!image) {
-        image = new Image();
-        image.onload = () => this.sched();
-        image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(G.subflags[id]);
-        this.__subFlagImages.set(id, image);
-      }
-      return image.complete && image.naturalWidth ? image : null;
-    };
-
     const subHide = (d) => {
       const c = C.get(d.id);
       return c && c.st ? c.st !== this.sub : !!this.sub;
@@ -937,7 +924,6 @@ const M = {
       });
     const fsM = many ? Math.max(11, Math.min(15, 10 + this.k * 1.2)) : 15;
     for (const d of forced) {
-      if (this.sub && S.settings.countryStateMode === "names" && subFlagImage(d.id)) continue;
       const label = localizedMapLabel(d.n, d.id);
       const fs = fsM,
         tw = measure(label, fs, 700),
@@ -1012,26 +998,6 @@ const M = {
     if (S.settings.countryStateMode === "none") {
       this.sub = null;
       this.only(null);
-    }
-    if (this.sub && S.settings.countryStateMode === "names") {
-      for (const d of forced) {
-        if (!d.id || !G.subflags?.[d.id]) continue;
-        for (const [x, y0] of this.at(d)) {
-          const y = y0 + (d.pt ? 18 : 0);
-          const w = 34, h = 23;
-          const b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
-          placed.push(b);
-          const image = subFlagImage(d.id);
-          if (!image) continue;
-          const ctx = this.ctx;
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(x - w / 2, y - h / 2, w, h, 2);
-          ctx.clip();
-          ctx.drawImage(image, x - w / 2, y - h / 2, w, h);
-          ctx.restore();
-        }
-      }
     }
     if (!(this.labels && this.mix >= 0.5)) return;
     for (const d of this.ld) {
