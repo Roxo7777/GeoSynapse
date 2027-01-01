@@ -12,6 +12,7 @@ const SH = {
   onClose: null,
 };
 function sheetOpen(kind, top, body, { snap = "full", onClose, foot = "" } = {}) {
+  closeVolPop();
   const was = !SH.el.hidden && SH.state !== "closed";
   if (SH.onClose && kind !== SH.kind) {
     const f = SH.onClose;
@@ -443,7 +444,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     : esc(c.l.join(", "));
   const fav = isFav(c.id);
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}" data-era="${c.id}">${esc(c.n)}${sayBtn(c, "name")}<button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button><button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}" data-era="${c.id}">${esc(c.n)}${sayBtn(c, "name")}<button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button><button class="cpname" data-copyname="${esc(c.n)}" aria-label="${translateAppText("Copy name")}" title="${translateAppText("Copy name")}">${I.copy}</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -863,7 +864,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const stateName = localizedMapLabel(c.n, c.id);
   const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button><button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
+  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button><button class="cpname" data-copyname="${esc(stateName)}" aria-label="${translateAppText("Copy name")}" title="${translateAppText("Copy name")}">${I.copy}</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
       ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
@@ -1083,7 +1084,8 @@ function favRowHTML(c, sub, opts = {}) {
   const heart = kind === "sub";
   const end = kind === "country" ? endonymOf(c) : "";
   const showEnd = !!end && end !== c.n;
-  const canExpand = !!opts.letterMode && (APP_LANG !== "en" || showEnd);
+  const nameLabel = kind === "country" ? translateAppText("English") : translateAppText("Local name");
+  const canExpand = kind === "country" || !!opts.letterMode;
   const open = canExpand && EXPANDED.has(c.id);
   const fav = isFav(c.id);
   const expLabel = translateAppText(open ? "Hide names" : "Show names");
@@ -1091,7 +1093,7 @@ function favRowHTML(c, sub, opts = {}) {
     ? `<button class="fexp${open ? " open" : ""}" data-exp="${esc(c.id)}" aria-expanded="${open}" aria-label="${esc(expLabel)}" title="${esc(expLabel)}">${I.chev}</button>`
     : "";
   const expPanel = canExpand
-    ? `<div class="lexp"${open ? "" : " hidden"}><div class="lexpin"><span class="lex"><span class="lk">${esc(translateAppText("English"))}</span><span class="lv" translate="no">${esc(c.n)}</span></span>${showEnd ? `<span class="lex"><span class="lk">${esc(translateAppText("Endonym"))}</span><span class="lv" translate="no">${esc(end)}</span></span>` : ""}</div></div>`
+    ? `<div class="lexp"${open ? "" : " hidden"}><div class="lexpin"><span class="lex"><span class="lk">${esc(nameLabel)}</span><span class="lv" translate="no">${esc(c.n)}</span></span>${showEnd ? `<span class="lex"><span class="lk">${esc(translateAppText("Endonym"))}</span><span class="lv" translate="no">${esc(end)}</span></span>` : ""}</div></div>`
     : "";
   const starIcon = heart ? (fav ? I.heartF : I.heart) : fav ? I.starF : I.star;
   return `<li class="lr"><button class="li" data-id="${c.id}"><span class="fbox">${flag(c)}</span><span class="n">${esc(c.n)}</span><span class="s">${esc(sub == null ? (c.cap && c.cap[0]) || "" : sub)}</span></button>${expBtn}<button class="favbtn${heart ? " favsub" : ""}${fav ? " favon" : ""}" data-favstar="${esc(c.id)}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}">${starIcon}</button>${expPanel}</li>`;
@@ -1128,7 +1130,7 @@ const rowSubHTML = (e, opts) => {
 const favListHTML = () => {
   const ids = (S.fav || []).map((id) => C.get(id)).filter(Boolean);
   if (!ids.length) return `<div class="empty">${translateAppText("No favorites yet")}</div>`;
-  return `<ul class="list">${ids.map((c) => favRowHTML(c)).join("")}</ul>`;
+  return `<ul class="list">${ids.map((c) => favRowHTML(c, null, { kind: "country" })).join("")}</ul>`;
 };
 function filterBarHTML() {
   const letterChips = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((L) =>
@@ -1201,13 +1203,13 @@ function renderResults(term) {
   preloadSubFlags(merged);
   const body = `<div class="filters-scroll">${filterBarHTML()}</div>` +
     (merged.length
-      ? `<ul class="list">${merged.map((e) => (e.kind === "sub" ? rowSubHTML(e, { kind: "sub", letterMode: !!letter }) : favRowHTML(e.c, null, { kind: "country", letterMode: !!letter }))).join("")}</ul>`
+      ? `<ul class="list">${merged.map((e) => (e.kind === "sub" ? rowSubHTML(e, { kind: "sub", letterMode: !!letter }) : favRowHTML(e.c, null, { kind: "country" }))).join("")}</ul>`
       : `<div class="empty">${translateAppText("No results")}</div>`);
   if (!currentTerm && !RF.favOnly && RF.letter === "" && RF.type === "all" && RF.region === "all") {
     const recent = S.viewed.slice(-5).reverse().map((id) => C.get(id)).filter(Boolean);
     res.innerHTML = `<div class="filters-scroll">${filterBarHTML()}</div>` +
       `<div class="scroller" style="margin-top:2px">${["World", ...REGIONS].map((r) => `<button class="pill" data-rz="${r}">${translateAppText(r)}</button>`).join("")}</div>` +
-      (recent.length ? `<div class="gap"></div><div class="cap">${translateAppText("Recent")}</div><ul class="list">${recent.map((c) => favRowHTML(c)).join("")}</ul>` : "") +
+      (recent.length ? `<div class="gap"></div><div class="cap">${translateAppText("Recent")}</div><ul class="list">${recent.map((c) => favRowHTML(c, null, { kind: "country" })).join("")}</ul>` : "") +
       `<div class="gap"></div><div class="cap">${translateAppText("Favorites")}</div>${favListHTML()}`;
   } else {
     res.innerHTML = body;
@@ -1913,6 +1915,88 @@ function openMe() {
       };
     }
 }
+const sfxValue = () => {
+  const raw = Number(S.settings.sfxVol);
+  return Math.max(0, Math.min(200, Number.isFinite(raw) ? raw : 100));
+};
+let volPreviewTimer = 0;
+function setSfxVol(v, preview = true) {
+  const n = Math.max(0, Math.min(200, Math.round((Number(v) || 0) / 5) * 5));
+  S.settings.sfxVol = n;
+  save();
+  applyVol();
+  const pv = $("#volPopVal"),
+    sv = $("#sfxVolVal");
+  if (pv) pv.textContent = n + "%";
+  if (sv) sv.textContent = n + "%";
+  const pr = $("#volPopRange"),
+    sr = $("#sfxVolRange");
+  if (pr && document.activeElement !== pr) pr.value = String(n);
+  if (sr && document.activeElement !== sr) sr.value = String(n);
+  if (preview) {
+    if (volPreviewTimer) clearTimeout(volPreviewTimer);
+    volPreviewTimer = setTimeout(() => {
+      volPreviewTimer = 0;
+      if (S.settings.sound && typeof SND !== "undefined") SND.play("select");
+    }, 120);
+  }
+}
+function ensureVolPop() {
+  let p = $("#volPop");
+  if (p) return p;
+  p = document.createElement("div");
+  p.className = "vpop";
+  p.id = "volPop";
+  p.setAttribute("role", "dialog");
+  p.setAttribute("aria-label", translateAppText("Effects volume"));
+  const v = sfxValue();
+  p.innerHTML = `<div class="vpop-head"><span>${translateAppText("Effects volume")}</span><span class="vpop-val" id="volPopVal">${v}%</span></div>
+    <input type="range" id="volPopRange" min="0" max="200" step="5" value="${v}" aria-label="${translateAppText("Effects volume")}">
+    <div class="vpop-scale"><span>0%</span><span>100%</span><span>200%</span></div>
+    <div class="vpop-note">${translateAppText("Interface sounds only. Does not change device volume.")}</div>`;
+  document.body.appendChild(p);
+  const r = p.querySelector("#volPopRange");
+  r.addEventListener("input", () => setSfxVol(r.value));
+  r.addEventListener("change", () => {
+    if (typeof SND !== "undefined" && S.settings.sound) SND.play("select");
+  });
+  return p;
+}
+function openVolPop() {
+  const p = ensureVolPop();
+  const btn = $("#btnVol");
+  p.classList.add("open");
+  p.setAttribute("aria-hidden", "false");
+  const r = btn.getBoundingClientRect();
+  const w = p.offsetWidth,
+    h = p.offsetHeight;
+  let left = r.left - w - 10;
+  if (left < 8) left = Math.min(window.innerWidth - w - 8, r.right + 10);
+  let top = r.top + 8;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.bottom - h);
+  p.style.left = `${Math.round(left)}px`;
+  p.style.top = `${Math.round(top)}px`;
+  btn.setAttribute("aria-expanded", "true");
+}
+function closeVolPop() {
+  const p = $("#volPop");
+  if (!p) return;
+  p.classList.remove("open");
+  p.setAttribute("aria-hidden", "true");
+  const b = $("#btnVol");
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    const p = $("#volPop");
+    if (p && p.classList.contains("open") && !e.target.closest("#volPop,#btnVol")) closeVolPop();
+  },
+  true,
+);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeVolPop();
+});
 function openSettings() {
   const st = S.settings;
   const sw = (k, label, on, sub = "") =>
@@ -1934,12 +2018,21 @@ function openSettings() {
     ${sw("hints", "Direction hints", !!st.hints, "On map questions, a wrong tap shows an arrow toward the answer. Two tries, less XP")}
     <div class="gap"></div><div class="cap">Sound</div>
     ${sw("sound", "Sound effects", !!st.sound)}
+    <div class="set"><span>${translateAppText("Effects volume")}<small>${translateAppText("Interface sounds only. Does not change device volume.")}</small></span><span class="sfx-ctl"><input type="range" id="sfxVolRange" min="0" max="200" step="5" value="${sfxValue()}" aria-label="${translateAppText("Effects volume")}"><b id="sfxVolVal">${sfxValue()}%</b></span></div>
     <div class="gap"></div><div class="cap">Progress</div>
     <div class="set"><span>Back up<small>Save your progress to a file</small></span><button class="pill" id="bkUp">Download</button></div>
     <div class="set"><span>Restore<small>Load progress from a backup file</small></span><button class="pill" id="bkIn">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <div class="set"><span>Reset<small>Erase XP, mastery and achievements</small></span><span id="rs" style="display:flex;gap:6px"><button class="pill" id="rsGo">Reset</button></span></div>
     <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>. Historical boundaries: aourednik/historical-basemaps (GPL-3.0).</div>`;
   sheetOpen("settings", top, body, { snap: "full", foot: ME_FOOT() });
+  SH.body.oninput = (e) => {
+    const r = e.target.closest("#sfxVolRange");
+    if (!r) return;
+    setSfxVol(r.value, false);
+    const v = $("#sfxVolVal");
+    if (v) v.textContent = sfxValue() + "%";
+    if (typeof SND !== "undefined" && S.settings.sound) SND.play("tick");
+  };
   SH.top.onclick = (e) => {
     if (e.target.closest("[data-back]")) {
       if (typeof SND !== "undefined" && S.settings.sound) SND.play("back");
@@ -1962,6 +2055,7 @@ function openSettings() {
         applyLanguageSetting();
         applyTheme();
         applySound();
+        applyVol();
         renderChrome();
         openSettings();
         toast("Progress restored");

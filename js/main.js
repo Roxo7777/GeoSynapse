@@ -72,6 +72,12 @@ $("#btnSound").onclick = () => {
   applySound();
   if (S.settings.sound) SND.play("tap");
 };
+$("#btnVol").onclick = (e) => {
+  e.stopPropagation();
+  const p = $("#volPop");
+  if (p && p.classList.contains("open")) closeVolPop();
+  else openVolPop();
+};
 $("#btnLoc").onclick = recenter;
 $("#btnLbl").onclick = () => {
   const on = S.settings.labels === false;

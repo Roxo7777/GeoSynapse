@@ -196,6 +196,9 @@ const I = {
     '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
   ),
   mute: ic('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+  copy: ic(
+    '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  ),
 };
 
 const KEY = "geosynapse.v1";
@@ -223,6 +226,7 @@ const defaults = () => ({
     region: "World",
     len: 10,
     sound: true,
+    sfxVol: 100,
     language: "auto",
     countryStateMode: "names",
     scope: "world",
@@ -249,6 +253,7 @@ S.settings.language = normalizeLanguagePreference(S.settings.language);
 if (!["none", "names"].includes(S.settings.countryStateMode)) S.settings.countryStateMode = "names";
 function applyLanguageSetting() {
   setAppLanguage(S.settings.language);
+  applyVol();
   nf = new Intl.NumberFormat(APP_LANG, { numberingSystem: "latn" });
   if (window.__M) window.__M.sched();
 }
@@ -292,8 +297,18 @@ function applySound() {
   b.innerHTML = S.settings.sound ? I.snd : I.mute;
   b.setAttribute("aria-label", S.settings.sound ? "Mute sounds" : "Turn sounds on");
 }
+function applyVol() {
+  const b = $("#btnVol");
+  if (!b) return;
+  const raw = Number(S.settings.sfxVol);
+  const v = Math.max(0, Math.min(200, Number.isFinite(raw) ? raw : 100));
+  b.innerHTML = `${I.snd}<span class="vvv">${v}%</span>`;
+  b.setAttribute("aria-label", translateAppText("Effects volume") + ": " + v + "%");
+  b.title = translateAppText("Effects volume");
+}
 applyTheme();
 applySound();
+applyVol();
 applyLbl();
 
 const SND = {
@@ -313,12 +328,16 @@ const SND = {
   },
   tone(f, at, dur, type = "sine", vol = 0.07) {
     const c = this.ctx;
+    const raw = Number(S.settings.sfxVol);
+    const level = Math.max(0, Math.min(2, (Number.isFinite(raw) ? raw : 100) / 100));
+    const peak = vol * level;
+    if (peak <= 0) return;
     const o = c.createOscillator(),
       g = c.createGain();
     o.type = type;
     o.frequency.setValueAtTime(f, at);
     g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(vol, at + 0.008);
+    g.gain.linearRampToValueAtTime(peak, at + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
     o.connect(g).connect(c.destination);
     o.start(at);
