@@ -1313,6 +1313,13 @@ html[dir="rtl"] .language-select {
 .favc.favon[data-favc] {
   color: var(--favstar);
 }
+.favbtn.favsub:hover,
+.favbtn.favsub:focus-visible,
+.favbtn.favsub.favon,
+.favbtn.favsub.favon:hover,
+.favbtn.favsub.favon:focus-visible {
+  color: var(--favheart);
+}
 .favbtn.favon:hover,
 .favbtn.favon:focus-visible,
 .favc.favon[data-favc]:hover,
@@ -1410,18 +1417,22 @@ html[dir="rtl"] .language-select {
 .lexp {
   flex: 1 1 100%;
   min-width: 0;
+  margin: 0 0 8px 46px;
+}
+.lexp[hidden] {
+  display: none;
+}
+.lexpin {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
-  margin: 0 0 8px 46px;
+  width: fit-content;
+  max-width: 100%;
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--fill);
   font-size: 12.5px;
   line-height: 1.35;
-}
-.lexp[hidden] {
-  display: none;
 }
 .lexp .lex {
   display: inline-flex;
@@ -2987,7 +2998,7 @@ button.achc {
   opacity: 1;
   text-decoration: underline;
 }
-.vexlink + .capn {
+.capn + .vexlink {
   margin-top: 2px;
 }
 .sthead .vexlink {

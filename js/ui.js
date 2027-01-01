@@ -443,7 +443,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     : esc(c.l.join(", "));
   const fav = isFav(c.id);
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button></div>${vexLinkHTML(c.id)}<div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div></div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -794,7 +794,7 @@ function detailRows(c) {
     <div class="kv"><span class="k">Currency</span><span class="v">${c.cur.map((x) => `${esc(x[1])} <small>${esc(x[0])} ${esc(x[2])}</small>`).join("<br>") || "n/a"}</span></div>
     ${rank ? `<div class="kv"><span class="k">Size rank</span><span class="v mono">#${rank} <small>of ${sovereign.length}</small></span></div>` : ""}
     ${c.dm ? `<div class="kv"><span class="k">People</span><span class="v">${esc(c.dm)}</span></div>` : ""}
-    ${c.nat && c.nat !== c.n ? `<div class="kv"><span class="k">Local name</span><span class="v">${esc(c.nat)}</span></div>` : ""}
+    ${(() => { const end = endonymOf(c); return end && end !== c.n ? `<div class="kv"><span class="k">Local name</span><span class="v" translate="no">${esc(end)}</span></div>` : ""; })()}
     <div class="kv"><span class="k">Borders</span><span class="v">${nb.length ? `<span class="pills">${nb.map((x) => `<button class="pill" data-nb="${x.id}">${flag(x)}${esc(x.n)}</button>`).join("")}</span>` : c.lk ? "None, landlocked" : "None"}</span></div>
     <div class="kv"><span class="k">Dial, web</span><span class="v mono">${esc(c.cc || "n/a")}  ${esc(c.tld || "")}</span></div>
     <div class="kv"><span class="k">Centre</span><span class="v mono">${fmtLL(c.ll)}</span></div>
@@ -849,7 +849,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const stateName = localizedMapLabel(c.n, c.id);
   const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button></h2>${vexLinkHTML(c.id, true)}<p class="muted">${esc(regionName)}</p></div></div><div class="gap"></div>
+  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
       ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
@@ -910,8 +910,8 @@ function openCountry(id) {
   const nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const rank = areaRank.get(id);
   const reg = REGIONS.includes(c.r) ? c.r : "World";
-  const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.sr || c.r))}${c.ind ? "" : ", territory"}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(reg)}</button>`;
+  const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.sr || c.r))}${c.ind ? "" : esc(translateAppText(", territory"))}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
+  const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(translateAppText(reg))}</button>`;
   const previousSub = M.sub;
   const changingFocus = SH.kind === "country" && selected && selected !== id;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
@@ -971,10 +971,19 @@ function openSearch() {
 const RF = { type: "all", region: "all", favOnly: false, letter: "" };
 let currentTerm = "";
 const EXPANDED = new Set();
+function endonymOf(c) {
+  const t = typeof TRANSLIT !== "undefined" && TRANSLIT ? TRANSLIT[c.id] : null;
+  const src = t ? t.s : c.nat && c.nat !== c.n ? c.nat : "";
+  if (!src) return "";
+  const k = APP_LANG === "hi" ? "hi" : APP_LANG === "ar" ? "ar" : APP_LANG === "zh-Hans" ? "zh" : "la";
+  return (t && t[k]) || src;
+}
 function favRowHTML(c, sub, opts = {}) {
-  const kind = opts.kind || "country";
-  const nat = kind === "country" && c.nat && c.nat !== c.n ? c.nat : "";
-  const canExpand = !!opts.letterMode && (APP_LANG !== "en" || (kind === "country" && !!nat));
+  const kind = opts.kind || (c.id && c.id.includes("-") ? "sub" : "country");
+  const heart = kind === "sub";
+  const end = kind === "country" ? endonymOf(c) : "";
+  const showEnd = !!end && end !== c.n;
+  const canExpand = !!opts.letterMode && (APP_LANG !== "en" || showEnd);
   const open = canExpand && EXPANDED.has(c.id);
   const fav = isFav(c.id);
   const expLabel = translateAppText(open ? "Hide names" : "Show names");
@@ -982,9 +991,10 @@ function favRowHTML(c, sub, opts = {}) {
     ? `<button class="fexp${open ? " open" : ""}" data-exp="${esc(c.id)}" aria-expanded="${open}" aria-label="${esc(expLabel)}" title="${esc(expLabel)}">${I.chev}</button>`
     : "";
   const expPanel = canExpand
-    ? `<div class="lexp"${open ? "" : " hidden"}><span class="lex"><span class="lk">${esc(translateAppText("English"))}</span><span class="lv" translate="no">${esc(c.n)}</span></span>${nat ? `<span class="lex"><span class="lk">${esc(translateAppText("Endonym"))}</span><span class="lv" translate="no">${esc(nat)}</span></span>` : ""}</div>`
+    ? `<div class="lexp"${open ? "" : " hidden"}><div class="lexpin"><span class="lex"><span class="lk">${esc(translateAppText("English"))}</span><span class="lv" translate="no">${esc(c.n)}</span></span>${showEnd ? `<span class="lex"><span class="lk">${esc(translateAppText("Endonym"))}</span><span class="lv" translate="no">${esc(end)}</span></span>` : ""}</div></div>`
     : "";
-  return `<li class="lr"><button class="li" data-id="${c.id}"><span class="fbox">${flag(c)}</span><span class="n">${esc(c.n)}</span><span class="s">${esc(sub == null ? (c.cap && c.cap[0]) || "" : sub)}</span></button>${expBtn}<button class="favbtn${fav ? " favon" : ""}" data-favstar="${esc(c.id)}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}">${fav ? I.starF : I.star}</button>${expPanel}</li>`;
+  const starIcon = heart ? (fav ? I.heartF : I.heart) : fav ? I.starF : I.star;
+  return `<li class="lr"><button class="li" data-id="${c.id}"><span class="fbox">${flag(c)}</span><span class="n">${esc(c.n)}</span><span class="s">${esc(sub == null ? (c.cap && c.cap[0]) || "" : sub)}</span></button>${expBtn}<button class="favbtn${heart ? " favsub" : ""}${fav ? " favon" : ""}" data-favstar="${esc(c.id)}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}">${starIcon}</button>${expPanel}</li>`;
 }
 const rowHTML = (c) => favRowHTML(c, null);
 const rowSubHTML = (e, opts) => {
@@ -1004,7 +1014,7 @@ function filterBarHTML() {
   const regionOpts = ["all", ...REGIONS]
     .map(
       (r) =>
-        `<option value="${r}" ${RF.region === r ? "selected" : ""}>${r === "all" ? translateAppText("All regions") : r}</option>`,
+        `<option value="${r}" ${RF.region === r ? "selected" : ""}>${r === "all" ? translateAppText("All regions") : translateAppText(r)}</option>`,
     )
     .join("");
   return `<div class="filters">
@@ -1072,7 +1082,7 @@ function renderResults(term) {
   if (!currentTerm && !RF.favOnly && RF.letter === "" && RF.type === "all" && RF.region === "all") {
     const recent = S.viewed.slice(-5).reverse().map((id) => C.get(id)).filter(Boolean);
     res.innerHTML = `<div class="filters-scroll">${filterBarHTML()}</div>` +
-      `<div class="scroller" style="margin-top:2px">${["World", ...REGIONS].map((r) => `<button class="pill" data-rz="${r}">${r}</button>`).join("")}</div>` +
+      `<div class="scroller" style="margin-top:2px">${["World", ...REGIONS].map((r) => `<button class="pill" data-rz="${r}">${translateAppText(r)}</button>`).join("")}</div>` +
       (recent.length ? `<div class="gap"></div><div class="cap">${translateAppText("Recent")}</div><ul class="list">${recent.map((c) => favRowHTML(c)).join("")}</ul>` : "") +
       `<div class="gap"></div><div class="cap">${translateAppText("Favorites")}</div>${favListHTML()}`;
   } else {
@@ -1101,7 +1111,7 @@ function renderResults(term) {
       e.stopPropagation();
       const id = fs.dataset.favstar;
       const now = toggleFav(id);
-      favSfx(now, "star");
+      favSfx(now, id.includes("-") ? "heart" : "star");
       renderResults(currentTerm);
       if (now) favAnim(res.querySelector(`[data-favstar="${id}"]`), true);
       return;
@@ -1741,7 +1751,7 @@ function openMe() {
     if (fs2) {
       const id = fs2.dataset.favstar;
       const now = toggleFav(id);
-      favSfx(now, "star");
+      favSfx(now, id.includes("-") ? "heart" : "star");
       const l = $("#favlist");
       if (l) {
         l.innerHTML = favListHTML();

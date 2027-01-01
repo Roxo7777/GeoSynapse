@@ -145,7 +145,7 @@ function vexPage(id, sub = false) {
 function vexLinkHTML(id, sub = false) {
   const page = vexPage(id, sub);
   if (!page) return "";
-  return `<a class="vexlink" href="${esc(VEXWIKI(page))}" target="_blank" rel="noopener">Vexillology ↗</a>`;
+  return `<a class="vexlink" href="${esc(VEXWIKI(page))}" target="_blank" rel="noopener">${translateAppText("Vexillology")} ↗</a>`;
 }
 
 const ic = (p) => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;

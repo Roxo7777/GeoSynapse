@@ -1555,3 +1555,48 @@ Object.assign(APP_TRANSLATIONS["pt-BR"], {
   "No favorites yet": "Nenhum favorito ainda", "Recent": "Recentes",
   "English": "Inglês", "Endonym": "Endônimo", "Show names": "Mostrar nomes", "Hide names": "Ocultar nomes",
 });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "Antarctic": "南极洲", "Vexillology": "旗帜学", ", territory": "，属地",
+  "Australia and New Zealand": "澳大利亚和新西兰", "Caribbean": "加勒比地区", "Central America": "中美洲",
+  "Central Asia": "中亚", "Central Europe": "中欧", "Eastern Africa": "东部非洲", "Eastern Asia": "东亚",
+  "Eastern Europe": "东欧", "Melanesia": "美拉尼西亚", "Micronesia": "密克罗尼西亚", "Middle Africa": "中非",
+  "Northern Africa": "北非", "Northern Europe": "北欧", "Polynesia": "波利尼西亚", "South-Eastern Asia": "东南亚",
+  "Southeast Europe": "东南欧", "Southern Africa": "南部非洲", "Southern Asia": "南亚", "Southern Europe": "南欧",
+  "Western Africa": "西非", "Western Asia": "西亚", "Western Europe": "西欧",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "Antarctic": "अंटार्कटिका", "Vexillology": "वैक्सिलोलॉजी", ", territory": ", क्षेत्र",
+  "Australia and New Zealand": "ऑस्ट्रेलिया और न्यूज़ीलैंड", "Caribbean": "कैरेबियन", "Central America": "मध्य अमेरिका",
+  "Central Asia": "मध्य एशिया", "Central Europe": "मध्य यूरोप", "Eastern Africa": "पूर्वी अफ़्रीका", "Eastern Asia": "पूर्वी एशिया",
+  "Eastern Europe": "पूर्वी यूरोप", "Melanesia": "मेलानेशिया", "Micronesia": "माइक्रोनेशिया", "Middle Africa": "मध्य अफ़्रीका",
+  "Northern Africa": "उत्तरी अफ़्रीका", "Northern Europe": "उत्तरी यूरोप", "Polynesia": "पॉलिनेशिया", "South-Eastern Asia": "दक्ण-पूर्वी एशिया",
+  "Southeast Europe": "दक्ण-पूर्वी यूरोप", "Southern Africa": "दक्णी अफ़्रीका", "Southern Asia": "दक्ण एशिया", "Southern Europe": "दक्णी यूरोप",
+  "Western Africa": "पश्चिमी अफ़्रीका", "Western Asia": "पश्चिमी एशिया", "Western Europe": "पश्चिमी यूरोप",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "Antarctic": "Antártida", "Vexillology": "Vexilología", ", territory": ", territorio",
+  "Australia and New Zealand": "Australia y Nueva Zelanda", "Caribbean": "Caribe", "Central America": "América Central",
+  "Central Asia": "Asia Central", "Central Europe": "Europa Central", "Eastern Africa": "África Oriental", "Eastern Asia": "Asia Oriental",
+  "Eastern Europe": "Europa Oriental", "Melanesia": "Melanesia", "Micronesia": "Micronesia", "Middle Africa": "África Central",
+  "Northern Africa": "África del Norte", "Northern Europe": "Europa del Norte", "Polynesia": "Polinesia", "South-Eastern Asia": "Asia Sudoriental",
+  "Southeast Europe": "Europa Sudoriental", "Southern Africa": "África del Sur", "Southern Asia": "Asia Meridional", "Southern Europe": "Europa del Sur",
+  "Western Africa": "África Occidental", "Western Asia": "Asia Occidental", "Western Europe": "Europa Occidental",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "Antarctic": "القارة القطبية الجنوبية", "Vexillology": "علم الرايات", ", territory": "، إقليم",
+  "Australia and New Zealand": "أستراليا ونيوزيلندا", "Caribbean": "الكاريبي", "Central America": "أمريكا الوسطى",
+  "Central Asia": "آسيا الوسطى", "Central Europe": "أوروبا الوسطى", "Eastern Africa": "شرق أفريقيا", "Eastern Asia": "شرق آسيا",
+  "Eastern Europe": "أوروبا الشرقية", "Melanesia": "ميلانيزيا", "Micronesia": "ميكرونيزيا", "Middle Africa": "وسط أفريقيا",
+  "Northern Africa": "شمال أفريقيا", "Northern Europe": "أوروبا الشمالية", "Polynesia": "بولينيزيا", "South-Eastern Asia": "جنوب شرق آسيا",
+  "Southeast Europe": "جنوب شرق أوروبا", "Southern Africa": "جنوب أفريقيا", "Southern Asia": "جنوب آسيا", "Southern Europe": "جنوب أوروبا",
+  "Western Africa": "غرب أفريقيا", "Western Asia": "غرب آسيا", "Western Europe": "غرب أوروبا",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "Antarctic": "Antártida", "Vexillology": "Vexilologia", ", territory": ", território",
+  "Australia and New Zealand": "Austrália e Nova Zelândia", "Caribbean": "Caribe", "Central America": "América Central",
+  "Central Asia": "Ásia Central", "Central Europe": "Europa Central", "Eastern Africa": "África Oriental", "Eastern Asia": "Ásia Oriental",
+  "Eastern Europe": "Europa Oriental", "Melanesia": "Melanésia", "Micronesia": "Micronésia", "Middle Africa": "África Central",
+  "Northern Africa": "África do Norte", "Northern Europe": "Europa do Norte", "Polynesia": "Polinésia", "South-Eastern Asia": "Sudeste Asiático",
+  "Southeast Europe": "Sudeste Europeu", "Southern Africa": "África Austral", "Southern Asia": "Ásia Meridional", "Southern Europe": "Europa do Sul",
+  "Western Africa": "África Ocidental", "Western Asia": "Ásia Ocidental", "Western Europe": "Europa Ocidental",
+});
