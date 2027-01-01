@@ -996,8 +996,8 @@ function favRowHTML(c, sub, opts = {}) {
   const starIcon = heart ? (fav ? I.heartF : I.heart) : fav ? I.starF : I.star;
   return `<li class="lr"><button class="li" data-id="${c.id}"><span class="fbox">${flag(c)}</span><span class="n">${esc(c.n)}</span><span class="s">${esc(sub == null ? (c.cap && c.cap[0]) || "" : sub)}</span></button>${expBtn}<button class="favbtn${heart ? " favsub" : ""}${fav ? " favon" : ""}" data-favstar="${esc(c.id)}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}">${starIcon}</button>${expPanel}</li>`;
 }
-/* Preload regional flags for subdivisions visible in the current results so
- * their flag pills paint instantly on load (they are fetched lazily on open). */
+/* Preload regional flags for subdivision parents in search so flag pills paint
+ * instantly instead of only after opening a country (lazy data/subflags json). */
 const _subFlagPre = new Set();
 const _subFlagRender = { timer: 0 };
 function scheduleSubRender() {
@@ -1008,9 +1008,9 @@ function scheduleSubRender() {
   }, 120);
 }
 function preloadSubFlags(merged) {
-  for (const e of merged) {
-    if (e.kind !== "sub" || !e.parent) continue;
-    const a3 = e.parent.id;
+  const pend = merged.filter((e) => e.kind === "sub" && e.parent);
+  const parents = new Set(pend.map((e) => e.parent.id));
+  for (const a3 of parents) {
     if (_subFlagPre.has(a3) || flagsSettled(a3)) continue;
     _subFlagPre.add(a3);
     ensureFlags(a3).then(() => {
