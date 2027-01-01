@@ -151,6 +151,10 @@ const I = {
     '<circle cx="12" cy="12" r="8"/><path d="m12 7.5 1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.5-2.7 1.5.7-3-2.3-2 3-.3z" fill="currentColor" stroke="none"/>',
   ),
   flags: ic('<path d="M5 21V4h12l-2.5 4L17 12H5"/>'),
+  star: ic('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  starF: ic('<path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  heart: ic('<path d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 7.6a4 4 0 0 1 7 3.1C19 15.4 12 20 12 20z"/>'),
+  heartF: ic('<path fill="currentColor" d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 7.6a4 4 0 0 1 7 3.1C19 15.4 12 20 12 20z"/>'),
   languages: ic('<path d="M4 5h9v7H8l-3 3v-3H4zM13 9h7v7h-1v3l-3-3h-5v-3"/>'),
   currencies: ic(
     '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
@@ -186,6 +190,7 @@ const defaults = () => ({
   daily: {},
   sessions: [],
   viewed: [],
+  fav: [],
   best: 0,
   tot: { a: 0, c: 0 },
   settings: {
@@ -240,6 +245,15 @@ function save() {
     localStorage.removeItem(LEGACY_KEY);
   } catch (e) {}
   if (typeof acctScheduleSync === "function") acctScheduleSync();
+}
+const isFav = (id) => (S.fav || []).includes(id);
+function toggleFav(id) {
+  if (!id) return false;
+  const arr = S.fav || (S.fav = []);
+  const i = arr.indexOf(id);
+  if (i >= 0) arr.splice(i, 1); else arr.push(id);
+  save();
+  return i >= 0 ? false : true; // true = now favorited
 }
 function applyTheme() {
   document.documentElement.classList.toggle("night", !!S.settings.night);

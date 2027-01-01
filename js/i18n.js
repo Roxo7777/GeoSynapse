@@ -1506,3 +1506,40 @@ Object.assign(APP_TRANSLATIONS["pt-BR"], {
   "Signed out. Local data kept on this device.": "Desconectado. Os dados locais permanecem neste dispositivo.",
   "Offline — connect to sign in": "Offline — conecte-se para entrar",
 });
+
+// ---- Search filters + favorites (translations) ----
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "All": "全部", "Subdivisions": "子行政区", "Has flag": "有旗帜", "Favorites": "收藏",
+  "All letters": "所有字母", "No results": "没有结果", "Region": "地区", "All regions": "所有地区",
+  "Add to favorites": "添加到收藏", "Remove from favorites": "从收藏移除",
+  "Added to favorites": "已添加到收藏", "Removed from favorites": "已从收藏移除",
+  "No favorites yet": "还没有收藏", "Recent": "最近",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "All": "सब", "Subdivisions": "उपविभाजन", "Has flag": "झंडा है", "Favorites": "पसंदीदा",
+  "All letters": "सभी अक्षर", "No results": "कोई परिणाम नहीं", "Region": "क्षेत्र", "All regions": "सभी क्षेत्र",
+  "Add to favorites": "पसंदीदा में जोड़ें", "Remove from favorites": "पसंदीदा से हटाएं",
+  "Added to favorites": "पसंदीदा में जोड़ दिया", "Removed from favorites": "पसंदीदा से हटा दिया",
+  "No favorites yet": "अभी कोई पसंदीदा नहीं", "Recent": "हाल ही में",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "All": "Todo", "Subdivisions": "Subdivisiones", "Has flag": "Tiene bandera", "Favorites": "Favoritos",
+  "All letters": "Todas las letras", "No results": "Sin resultados", "Region": "Región", "All regions": "Todas las regiones",
+  "Add to favorites": "Añadir a favoritos", "Remove from favorites": "Quitar de favoritos",
+  "Added to favorites": "Añadido a favoritos", "Removed from favorites": "Quitado de favoritos",
+  "No favorites yet": "Aún no hay favoritos", "Recent": "Recientes",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "All": "الكل", "Subdivisions": "المقاطعات الفرعية", "Has flag": "لديه علم", "Favorites": "المفضلة",
+  "All letters": "كل الحروف", "No results": "لا نتائج", "Region": "المنطقة", "All regions": "كل المناطق",
+  "Add to favorites": "أضف إلى المفضلة", "Remove from favorites": "إزالة من المفضلة",
+  "Added to favorites": "أُضيف إلى المفضلة", "Removed from favorites": "أُزيل من المفضلة",
+  "No favorites yet": "لا توجد مفضلة بعد", "Recent": "الأحدث",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "All": "Todos", "Subdivisions": "Subdivisões", "Has flag": "Tem bandeira", "Favorites": "Favoritos",
+  "All letters": "Todas as letras", "No results": "Sem resultados", "Region": "Região", "All regions": "Todas as regiões",
+  "Add to favorites": "Adicionar aos favoritos", "Remove from favorites": "Remover dos favoritos",
+  "Added to favorites": "Adicionado aos favoritos", "Removed from favorites": "Removido dos favoritos",
+  "No favorites yet": "Nenhum favorito ainda", "Recent": "Recentes",
+});

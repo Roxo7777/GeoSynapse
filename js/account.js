@@ -160,6 +160,11 @@ function acctMerge(remoteState) {
     for (const id of R.viewed) set.add(id);
     S.viewed = [...set];
   }
+  if (Array.isArray(R.fav)) {
+    const set = new Set(S.fav || []);
+    for (const id of R.fav) if (id) set.add(id);
+    S.fav = [...set];
+  }
   if (R.ach) {
     if (!S.ach) S.ach = {};
     for (const k of Object.keys(R.ach)) S.ach[k] = Math.max(S.ach[k] || 0, R.ach[k] || 0);

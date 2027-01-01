@@ -1270,6 +1270,121 @@ html[dir="rtl"] .language-select {
 .li:disabled {
   opacity: 0.5;
 }
+.lr {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.lr .li {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.favbtn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, transform 0.15s;
+}
+.favbtn svg {
+  width: 20px;
+  height: 20px;
+}
+.favbtn:hover,
+.favbtn:focus-visible {
+  color: var(--yellow);
+  background: var(--fill);
+  transform: scale(1.08);
+}
+.favc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.15s, background 0.15s, transform 0.15s;
+}
+.favc svg {
+  width: 18px;
+  height: 18px;
+}
+.favc:hover,
+.favc:focus-visible {
+  color: var(--yellow);
+  background: var(--fill);
+  transform: scale(1.1);
+}
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 6px;
+}
+.frow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.frow::-webkit-scrollbar {
+  display: none;
+}
+.fchip,
+.lchip,
+.fsel {
+  flex: none;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fchip,
+.lchip {
+  padding: 0 11px;
+}
+.fchip.on,
+.lchip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.fletters {
+  gap: 5px;
+}
+.lchip {
+  min-width: 28px;
+  padding: 0 7px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.fsel {
+  max-width: 160px;
+  padding: 0 8px;
+}
+.filters-scroll {
+  padding: 2px 0 6px;
+}
 .ydot {
   display: inline-block;
   width: 8px;
