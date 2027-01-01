@@ -112,6 +112,7 @@ function snapTo(s) {
 }
 function sheetClose() {
   if (SH.el.hidden || SH.state === "closed") return;
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("close");
   const f = SH.onClose;
   SH.onClose = null;
   SH.kind = null;
@@ -237,6 +238,7 @@ function setInset() {
 
 let toastT;
 function toast(msg) {
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("toast");
   const o = $(".toast");
   o && o.remove();
   const t = document.createElement("div");
@@ -662,7 +664,7 @@ document.addEventListener("contextmenu", (e) => {
     b.style.cssText = "display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 10px;cursor:pointer;border-radius:4px";
     b.onmouseenter = () => (b.style.background = "#333");
     b.onmouseleave = () => (b.style.background = "none");
-    b.onclick = (ev) => { ev.stopPropagation(); m.remove(); fn(); };
+    b.onclick = (ev) => { ev.stopPropagation(); m.remove(); if (typeof SND !== "undefined" && S.settings.sound) SND.play(/download/i.test(label) ? "download" : /copy/i.test(label) ? "copy" : "share"); fn(); };
     return b;
   };
   const svgToPngCtx = (cb) => {
@@ -701,6 +703,7 @@ document.addEventListener(
     if (cp) {
       e.stopPropagation();
       try { navigator.clipboard.writeText(cp.dataset.copyname); } catch {}
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("copy");
       const orig = cp.textContent;
       cp.textContent = "✓";
       setTimeout(() => (cp.textContent = orig), 900);
@@ -735,6 +738,7 @@ function exploreClick(id) {
   openCountry(id);
 }
 function deselect() {
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("close");
   const focusedCountry = M.sub;
   if (selected) M.cls(selected, "sel", false);
   if (focusedCountry && focusedCountry !== selected) M.cls(focusedCountry, "sel", false);
@@ -803,6 +807,7 @@ function openAntarctica() {
   };
 }
 function openState(c) { window._lastStateId = c && c.id;
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("open");
   const par = C.get(c.st),
     nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const parentName = par ? localizedMapLabel(par.n, par.id) : "";
@@ -857,6 +862,7 @@ function openCountry(id) {
   }
   const c = C.get(id);
   if (!c) return;
+  if (selected !== id && typeof SND !== "undefined" && S.settings.sound) SND.play("open");
   if (c.st) {
     openState(c);
     return;
@@ -912,6 +918,7 @@ function openCountry(id) {
 }
 
 function openSearch() {
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("search");
   const top = `<div class="row-x"><label class="searchbox" style="flex:1">${I.search}<input id="q" type="search" placeholder="Country, state, capital, language" autocomplete="off" enterkeyhint="search" aria-label="Search"></label><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   sheetOpen("search", top, `<div id="res"></div>`, { snap: "full" });
   const q = $("#q");
@@ -978,6 +985,7 @@ function renderResults(term) {
   res.onclick = (e) => {
     const b = e.target.closest("[data-id]");
     if (b) {
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("select");
       openCountry(b.dataset.id);
       return;
     }
@@ -1517,6 +1525,7 @@ const medal = (b, t, cls = "") => {
   ${t ? `<g clip-path="url(#${id})"><g class="shn"><rect x="-20" y="-20" width="26" height="140" transform="skewX(-18)"/></g></g>` : ""}</svg>${t ? `<span class="tp">${TIERS[t - 1]}</span>` : ""}</span>`;
 };
 function openMe() {
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("openMe");
   const L = lvlInfo(S.xp);
   const acc = S.tot.a ? Math.round((S.tot.c / S.tot.a) * 100) : 0;
   const R = ["World", ...REGIONS, "Islands"];
@@ -1632,7 +1641,10 @@ function openSettings() {
     <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>.</div>`;
   sheetOpen("settings", top, body, { snap: "full", foot: ME_FOOT() });
   SH.top.onclick = (e) => {
-    if (e.target.closest("[data-back]")) openMe();
+    if (e.target.closest("[data-back]")) {
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("back");
+      openMe();
+    }
   };
   $("#bkFile").onchange = (e) => {
     const f = e.target.files && e.target.files[0];
@@ -1675,11 +1687,13 @@ function openSettings() {
       if (k === "calm") document.documentElement.classList.toggle("calm", st.calm);
       save();
       s2.setAttribute("aria-checked", !cur);
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("toggle", !cur);
       return;
     }
     const u = e.target.closest("[data-u]");
     if (u) {
       st.units = u.dataset.u;
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("toggle", true);
       save();
       $$("[data-u]", SH.body).forEach((b) => b.setAttribute("aria-pressed", b === u));
       M.lastSig = null;
@@ -1688,6 +1702,7 @@ function openSettings() {
     const stateMode = e.target.closest("[data-state-mode]");
     if (stateMode) {
       st.countryStateMode = ["none", "names"].includes(stateMode.dataset.stateMode) ? stateMode.dataset.stateMode : "names";
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("toggle", true);
       save();
       $$("[data-state-mode]", SH.body).forEach((b) => b.setAttribute("aria-pressed", b === stateMode));
       if (selected && SUBS[selected]) {

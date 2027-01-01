@@ -79,15 +79,17 @@ function acctLogin() {
 
 async function acctHandleToken(token) {
   acctSaveToken(token);
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("login");
   acctSetStatus(T("Syncing…"));
   const u = await acctFetchUser();
-  if (!u) { acctSetStatus(T("Sync error")); return; }
+  if (!u) { acctSetStatus(T("Sync error")); if (typeof SND !== "undefined" && S.settings.sound) SND.play("error"); return; }
   acctUpdateUI();
   await acctSync(true);
   acctSetStatus(T("Synced"));
 }
 
 function acctLogout(silent) {
+  if (typeof SND !== "undefined" && S.settings.sound) SND.play("logout");
   acctSaveToken(null);
   acctSaveGist(null);
   ACCT.user = null;
@@ -237,9 +239,11 @@ async function acctSync(force) {
     const ok = await acctWriteGist(id, JSON.parse(JSON.stringify(S)));
     ACCT.lastSync = Date.now();
     acctSetStatus(ok ? T("Synced") : T("Sync error"));
+    if (typeof SND !== "undefined" && S.settings.sound) SND.play(ok ? "sync" : "syncErr");
   } catch (e) {
     console.warn("sync error", e);
     acctSetStatus(T("Sync error"));
+    if (typeof SND !== "undefined" && S.settings.sound) SND.play("syncErr");
   } finally {
     ACCT.syncing = false;
     acctUpdateUI();

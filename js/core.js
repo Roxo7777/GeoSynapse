@@ -292,11 +292,14 @@ const SND = {
     o.start(at);
     o.stop(at + dur + 0.02);
   },
-  play(name) {
+  play(name, on) {
     if (!S.settings.sound) return;
+    if (reduced()) return;
     const c = this.ensure();
     if (!c) return;
     const t = c.currentTime + 0.01;
+    const seq = (freqs, type = "sine", vol = 0.05, gap = 0.06, dur = 0.18) =>
+      freqs.forEach((f, i) => this.tone(f, t + i * gap, dur, type, vol));
     if (name === "good") {
       this.tone(784, t, 0.12);
       this.tone(1175, t + 0.09, 0.22);
@@ -313,6 +316,49 @@ const SND = {
       [523, 659, 784, 1047, 1319].forEach((f, i) =>
         this.tone(f, t + i * 0.07, 0.35, "triangle", 0.05),
       );
+    } else if (name === "login") {
+      seq([392, 523, 659, 784], "sine", 0.06, 0.06, 0.2);
+    } else if (name === "logout") {
+      seq([784, 659, 523], "sine", 0.05, 0.07, 0.18);
+    } else if (name === "sync") {
+      seq([880, 1100], "sine", 0.04, 0.05, 0.15);
+    } else if (name === "syncErr") {
+      this.tone(220, t, 0.18, "triangle", 0.06);
+    } else if (name === "open") {
+      this.tone(1200, t, 0.04, "sine", 0.025);
+    } else if (name === "close") {
+      this.tone(800, t, 0.04, "sine", 0.025);
+    } else if (name === "select") {
+      this.tone(660, t, 0.05, "sine", 0.035);
+    } else if (name === "zoom") {
+      this.tone(1000, t, 0.025, "sine", 0.015);
+    } else if (name === "search") {
+      this.tone(1047, t, 0.04, "sine", 0.025);
+    } else if (name === "copy") {
+      this.tone(1320, t, 0.03, "sine", 0.02);
+    } else if (name === "download") {
+      seq([660, 880], "sine", 0.03, 0.04, 0.12);
+    } else if (name === "share") {
+      seq([523, 784, 1047], "sine", 0.04, 0.05, 0.15);
+    } else if (name === "toggle") {
+      if (on) this.tone(1000, t, 0.03, "sine", 0.025);
+      else this.tone(600, t, 0.03, "sine", 0.025);
+    } else if (name === "daily") {
+      seq([523, 659, 784, 1047], "sine", 0.05, 0.06, 0.2);
+    } else if (name === "toast") {
+      this.tone(880, t, 0.05, "sine", 0.03);
+    } else if (name === "back") {
+      this.tone(700, t, 0.03, "sine", 0.02);
+    } else if (name === "error") {
+      this.tone(200, t, 0.15, "triangle", 0.08);
+    } else if (name === "success") {
+      seq([659, 784, 988], "sine", 0.04, 0.05, 0.15);
+    } else if (name === "openMe") {
+      seq([440, 554, 659], "sine", 0.04, 0.05, 0.15);
+    } else if (name === "region") {
+      this.tone(880, t, 0.04, "sine", 0.025);
+    } else if (name === "zoomReset") {
+      this.tone(500, t, 0.05, "sine", 0.02);
     }
   },
 };
