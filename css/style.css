@@ -4062,6 +4062,12 @@ body.quiz.results .me {
   text-align: center;
   color: var(--muted);
 }
+.epfoot {
+  margin: 10px 4px 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .nm[data-era] {
   cursor: pointer;
 }

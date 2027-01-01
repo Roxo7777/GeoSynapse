@@ -955,7 +955,7 @@ function openEraPicker(modernId) {
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
   d.setAttribute("aria-label", translateAppText("Historical versions"));
-  d.innerHTML = `<div class="epbox"><div class="ephead"><b>${translateAppText("Historical versions")}</b><button class="x" data-epx aria-label="${translateAppText("Close")}">${I.x}</button></div><div class="eprows"><div class="epload">${translateAppText("Loading…")}</div></div></div>`;
+  d.innerHTML = `<div class="epbox"><div class="ephead"><b>${translateAppText("Historical versions")}</b><button class="x" data-epx aria-label="${translateAppText("Close")}">${I.x}</button></div><div class="eprows"><div class="epload">${translateAppText("Loading…")}</div></div><div class="epfoot">Boundaries: aourednik/historical-basemaps (GPL-3.0)</div></div>`;
   document.body.appendChild(d);
   d.querySelector("[data-epx]").onclick = () => d.remove();
   d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
@@ -1938,7 +1938,7 @@ function openSettings() {
     <div class="set"><span>Back up<small>Save your progress to a file</small></span><button class="pill" id="bkUp">Download</button></div>
     <div class="set"><span>Restore<small>Load progress from a backup file</small></span><button class="pill" id="bkIn">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <div class="set"><span>Reset<small>Erase XP, mastery and achievements</small></span><span id="rs" style="display:flex;gap:6px"><button class="pill" id="rsGo">Reset</button></span></div>
-    <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>.</div>`;
+    <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>. Historical boundaries: aourednik/historical-basemaps (GPL-3.0).</div>`;
   sheetOpen("settings", top, body, { snap: "full", foot: ME_FOOT() });
   SH.top.onclick = (e) => {
     if (e.target.closest("[data-back]")) {
