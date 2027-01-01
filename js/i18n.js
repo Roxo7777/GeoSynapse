@@ -1392,6 +1392,7 @@ function tf(format, ...args) {
 const translatedTextNodes = new WeakMap();
 const translatedAttributes = new WeakMap();
 function localizeTextNode(node) {
+  if (node.parentElement?.closest('[translate="no"]')) return;
   const current = node.nodeValue;
   if (!current.trim()) return;
   const old = translatedTextNodes.get(node);
@@ -1405,6 +1406,7 @@ function localizeTextNode(node) {
 }
 const TRANSLATABLE_ATTRIBUTES = ["aria-label", "title", "placeholder", "alt"];
 function localizeElement(element) {
+  if (element.closest && element.closest('[translate="no"]')) return;
   let saved = translatedAttributes.get(element);
   if (!saved) {
     saved = {};
@@ -1421,17 +1423,22 @@ function localizeElement(element) {
 }
 function localizeAppTree(root = document.body) {
   if (!root) return;
-  if (root.nodeType === Node.ELEMENT_NODE) localizeElement(root);
+  if (root.nodeType === Node.ELEMENT_NODE) {
+    if (root.closest && root.closest('[translate="no"]')) return;
+    localizeElement(root);
+  }
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement?.closest("script,style,textarea,input")
+      return node.parentElement?.closest('script,style,textarea,input,[translate="no"]')
         ? NodeFilter.FILTER_REJECT
         : NodeFilter.FILTER_ACCEPT;
     },
   });
   while (walker.nextNode()) localizeTextNode(walker.currentNode);
   if (root.querySelectorAll)
-    root.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach(localizeElement);
+    root.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach((el) => {
+      if (!el.closest('[translate="no"]')) localizeElement(el);
+    });
 }
 function setAppLanguage(preference = "auto") {
   APP_LANG = activeAppLanguage(preference);
@@ -1509,37 +1516,42 @@ Object.assign(APP_TRANSLATIONS["pt-BR"], {
 
 // ---- Search filters + favorites (translations) ----
 Object.assign(APP_TRANSLATIONS["zh-Hans"], {
-  "All": "全部", "Subdivisions": "子行政区", "Has flag": "有旗帜", "Favorites": "收藏",
+  "All": "全部", "Subdivisions": "子行政区", "Favorites": "收藏",
   "All letters": "所有字母", "No results": "没有结果", "Region": "地区", "All regions": "所有地区",
   "Add to favorites": "添加到收藏", "Remove from favorites": "从收藏移除",
   "Added to favorites": "已添加到收藏", "Removed from favorites": "已从收藏移除",
   "No favorites yet": "还没有收藏", "Recent": "最近",
+  "English": "英文", "Endonym": "本地名称", "Show names": "显示名称", "Hide names": "隐藏名称",
 });
 Object.assign(APP_TRANSLATIONS.hi, {
-  "All": "सब", "Subdivisions": "उपविभाजन", "Has flag": "झंडा है", "Favorites": "पसंदीदा",
+  "All": "सब", "Subdivisions": "उपविभाजन", "Favorites": "पसंदीदा",
   "All letters": "सभी अक्षर", "No results": "कोई परिणाम नहीं", "Region": "क्षेत्र", "All regions": "सभी क्षेत्र",
   "Add to favorites": "पसंदीदा में जोड़ें", "Remove from favorites": "पसंदीदा से हटाएं",
   "Added to favorites": "पसंदीदा में जोड़ दिया", "Removed from favorites": "पसंदीदा से हटा दिया",
   "No favorites yet": "अभी कोई पसंदीदा नहीं", "Recent": "हाल ही में",
+  "English": "अंग्रेज़ी", "Endonym": "स्थानीय नाम", "Show names": "नाम दिखाएं", "Hide names": "नाम छिपाएं",
 });
 Object.assign(APP_TRANSLATIONS.es, {
-  "All": "Todo", "Subdivisions": "Subdivisiones", "Has flag": "Tiene bandera", "Favorites": "Favoritos",
+  "All": "Todo", "Subdivisions": "Subdivisiones", "Favorites": "Favoritos",
   "All letters": "Todas las letras", "No results": "Sin resultados", "Region": "Región", "All regions": "Todas las regiones",
   "Add to favorites": "Añadir a favoritos", "Remove from favorites": "Quitar de favoritos",
   "Added to favorites": "Añadido a favoritos", "Removed from favorites": "Quitado de favoritos",
   "No favorites yet": "Aún no hay favoritos", "Recent": "Recientes",
+  "English": "Inglés", "Endonym": "Endónimo", "Show names": "Mostrar nombres", "Hide names": "Ocultar nombres",
 });
 Object.assign(APP_TRANSLATIONS.ar, {
-  "All": "الكل", "Subdivisions": "المقاطعات الفرعية", "Has flag": "لديه علم", "Favorites": "المفضلة",
+  "All": "الكل", "Subdivisions": "المقاطعات الفرعية", "Favorites": "المفضلة",
   "All letters": "كل الحروف", "No results": "لا نتائج", "Region": "المنطقة", "All regions": "كل المناطق",
   "Add to favorites": "أضف إلى المفضلة", "Remove from favorites": "إزالة من المفضلة",
   "Added to favorites": "أُضيف إلى المفضلة", "Removed from favorites": "أُزيل من المفضلة",
   "No favorites yet": "لا توجد مفضلة بعد", "Recent": "الأحدث",
+  "English": "الإنجليزية", "Endonym": "الاسم المحلي", "Show names": "إظهار الأسماء", "Hide names": "إخفاء الأسماء",
 });
 Object.assign(APP_TRANSLATIONS["pt-BR"], {
-  "All": "Todos", "Subdivisions": "Subdivisões", "Has flag": "Tem bandeira", "Favorites": "Favoritos",
+  "All": "Todos", "Subdivisions": "Subdivisões", "Favorites": "Favoritos",
   "All letters": "Todas as letras", "No results": "Sem resultados", "Region": "Região", "All regions": "Todas as regiões",
   "Add to favorites": "Adicionar aos favoritos", "Remove from favorites": "Remover dos favoritos",
   "Added to favorites": "Adicionado aos favoritos", "Removed from favorites": "Removido dos favoritos",
   "No favorites yet": "Nenhum favorito ainda", "Recent": "Recentes",
+  "English": "Inglês", "Endonym": "Endônimo", "Show names": "Mostrar nomes", "Hide names": "Ocultar nomes",
 });

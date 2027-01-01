@@ -130,6 +130,23 @@ const SANS =
 const WIKI = (t) =>
   "https://en.wikipedia.org/wiki/" +
   encodeURIComponent(t.replace(/ /g, "_")).replace(/%2C/g, ",").replace(/%27/g, "'");
+const VEXWIKI = (t) =>
+  "https://vexillology.fandom.com/wiki/" +
+  encodeURIComponent(String(t).replace(/ /g, "_"))
+    .replace(/%2C/g, ",")
+    .replace(/%27/g, "'")
+    .replace(/%28/g, "(")
+    .replace(/%29/g, ")");
+function vexPage(id, sub = false) {
+  const v = window.VEX;
+  if (!v || !id) return "";
+  return (sub ? v.s && v.s[id] : v.c && v.c[id]) || "";
+}
+function vexLinkHTML(id, sub = false) {
+  const page = vexPage(id, sub);
+  if (!page) return "";
+  return `<a class="vexlink" href="${esc(VEXWIKI(page))}" target="_blank" rel="noopener">Vexillology ↗</a>`;
+}
 
 const ic = (p) => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
 const PJ = [
@@ -155,6 +172,7 @@ const I = {
   starF: ic('<path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
   heart: ic('<path d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 7.6a4 4 0 0 1 7 3.1C19 15.4 12 20 12 20z"/>'),
   heartF: ic('<path fill="currentColor" d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 7.6a4 4 0 0 1 7 3.1C19 15.4 12 20 12 20z"/>'),
+  chev: ic('<path d="m6 9 6 6 6-6"/>'),
   languages: ic('<path d="M4 5h9v7H8l-3 3v-3H4zM13 9h7v7h-1v3l-3-3h-5v-3"/>'),
   currencies: ic(
     '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
@@ -373,6 +391,14 @@ const SND = {
       this.tone(880, t, 0.04, "sine", 0.025);
     } else if (name === "zoomReset") {
       this.tone(500, t, 0.05, "sine", 0.02);
+    } else if (name === "star") {
+      seq([988, 1319, 1568, 1976], "sine", 0.045, 0.045, 0.2);
+      this.tone(2637, t + 0.18, 0.22, "sine", 0.025);
+    } else if (name === "heart") {
+      this.tone(150, t, 0.12, "sine", 0.05);
+      this.tone(130, t + 0.14, 0.16, "sine", 0.04);
+      [392, 494, 587, 784].forEach((f, i) => this.tone(f, t + i * 0.06, 0.58, "sine", 0.045));
+      this.tone(659, t + 0.2, 0.5, "triangle", 0.025);
     }
   },
 };

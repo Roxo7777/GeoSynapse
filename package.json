@@ -15,7 +15,8 @@
     "build:data": "node scripts/build-data.js",
     "build:states": "node scripts/build-states.js",
     "build:pov": "node scripts/build-pov.js",
-    "build:subflags": "node scripts/build-subflags.js"
+    "build:subflags": "node scripts/build-subflags.js",
+    "build:vex": "node scripts/build-vex.js"
   },
   "devDependencies": {
     "countries-and-timezones": "^3.7.2",
