@@ -342,6 +342,7 @@ const M = {
     for (const r of RECS) {
       const c = r.c;
       if (!c) continue;
+      if (!eraVisible(r)) continue;
       if (r.f50 && !isDot(r.id)) {
         let best = null,
           ba = -1;
@@ -690,6 +691,7 @@ const M = {
         const b = r.b;
         if (!b) continue;
         if (r.sub && r.sub !== this.sub) continue;
+        if (!eraVisible(r)) continue;
         if (
           b[1][0] * k + ox < 0 ||
           b[0][0] * k + ox > W ||
@@ -1062,6 +1064,7 @@ const M = {
     for (const r of RHIT) {
       if (!(r.c || r.id === "ATA") || !r.b) continue;
       if (r.sub ? r.sub !== this.sub : r.id === this.sub) continue;
+      if (!eraVisible(r)) continue;
       const b = r.b10 || r.b;
       if (bx < b[0][0] || bx > b[1][0] || by < b[0][1] || by > b[1][1]) continue;
       const path = ((hi || isFine(r)) && r.p10) || r.p || r.p10;
@@ -1073,6 +1076,7 @@ const M = {
     for (const r of RHIT) {
       if (!r.c || !r.b || !isFine(r)) continue;
       if (r.sub ? r.sub !== this.sub : r.id === this.sub) continue;
+      if (!eraVisible(r)) continue;
       const b = r.b10 || r.b;
       if (bx < b[0][0] - pad || bx > b[1][0] + pad || by < b[0][1] - pad || by > b[1][1] + pad) continue;
       if (!r.p10) this.build10(r);

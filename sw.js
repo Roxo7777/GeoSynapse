@@ -1,4 +1,4 @@
-const CACHE = "geosynapse-v96";
+const CACHE = "geosynapse-v97";
 const SHELL = [
   "./",
   "index.html",
@@ -16,6 +16,17 @@ const SHELL = [
   "data/geo.js",
   "data/vex.js",
   "data/translit.js",
+  "data/era/index.json",
+  "data/era/flags.js",
+  "data/era/e1100.json",
+  "data/era/e1492.json",
+  "data/era/e1600.json",
+  "data/era/e1800.json",
+  "data/era/e1878.json",
+  "data/era/e1914.json",
+  "data/era/e1945.json",
+  "data/era/legendary.json",
+  "js/eras.js",
   "data/seas.js",
   "favicon.svg",
   "manifest.webmanifest",

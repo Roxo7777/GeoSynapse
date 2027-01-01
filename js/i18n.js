@@ -1600,3 +1600,45 @@ Object.assign(APP_TRANSLATIONS["pt-BR"], {
   "Southeast Europe": "Sudeste Europeu", "Southern Africa": "África Austral", "Southern Asia": "Ásia Meridional", "Southern Europe": "Europa do Sul",
   "Western Africa": "África Ocidental", "Western Asia": "Ásia Ocidental", "Western Europe": "Europa Ocidental",
 });
+
+// ---- Historical versions / eras (translations) ----
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "Historical versions": "历史版本", "Modern": "现代", "Legendary": "传说",
+  "Back to modern": "返回现代", "Current borders and names": "当前边界和名称",
+  "Tartaria and Hy-Brasil (not historical)": "塔塔利亚和海-巴西（不是历史）",
+  "Loading…": "加载中…", "Could not load eras": "无法加载时代",
+  "Historical view": "历史视图", "Modern country": "现代国家", "Type": "类型",
+  "Country": "国家", "Empire": "帝国", "Colony": "殖民地", "Region": "地区",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "Historical versions": "इतिहासिक संस्करण", "Modern": "आधुनिक", "Legendary": "किंहदंतिक",
+  "Back to modern": "आधुनिक में लौटें", "Current borders and names": "वर्तमान सीमा और नाम",
+  "Tartaria and Hy-Brasil (not historical)": "टार्टारिया और हाइ-ब्राजिल (इतिहास में नहीं)",
+  "Loading…": "लोड हो रहा है…", "Could not load eras": "युग लोड नहीं हो सके",
+  "Historical view": "इतिहासिक दृश्य", "Modern country": "आधुनिक देश", "Type": "प्रकार",
+  "Country": "देश", "Empire": "साम्राज्य", "Colony": "उपनिवेश", "Region": "क्षेत्र",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "Historical versions": "Versiones históricas", "Modern": "Moderno", "Legendary": "Legendaria",
+  "Back to modern": "Volver a la actual", "Current borders and names": "Fronteras y nombres actuales",
+  "Tartaria and Hy-Brasil (not historical)": "Tartaria y Hy-Brasil (no histórico)",
+  "Loading…": "Cargando…", "Could not load eras": "No se pudieron cargar las épocas",
+  "Historical view": "Vista histórica", "Modern country": "País moderno", "Type": "Tipo",
+  "Country": "País", "Empire": "Imperio", "Colony": "Colonia", "Region": "Región",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "Historical versions": "النسخ التاريخية", "Modern": "الحديث", "Legendary": "أسطوري",
+  "Back to modern": "العودة إلى الحاضر", "Current borders and names": "الحدود والأسماء الحالية",
+  "Tartaria and Hy-Brasil (not historical)": "تارتارية و هاي-برازيل (ليست تاريخية)",
+  "Loading…": "جارٍ التحميل…", "Could not load eras": "تعذر تحميل العصور",
+  "Historical view": "عرض تاريخي", "Modern country": "البلد الحديث", "Type": "النوع",
+  "Country": "البلد", "Empire": "إمبراطورية", "Colony": "مستعمرة", "Region": "المنطقة",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "Historical versions": "Versões históricas", "Modern": "Moderno", "Legendary": "Lendária",
+  "Back to modern": "Voltar ao moderno", "Current borders and names": "Fronteiras e nomes atuais",
+  "Tartaria and Hy-Brasil (not historical)": "Tartaria e Hy-Brasil (não histórico)",
+  "Loading…": "Carregando…", "Could not load eras": "Não foi possível carregar as eras",
+  "Historical view": "Visão histórica", "Modern country": "País moderno", "Type": "Tipo",
+  "Country": "País", "Empire": "Império", "Colony": "Colônia", "Region": "Região",
+});

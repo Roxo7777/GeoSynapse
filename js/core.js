@@ -446,7 +446,9 @@ const shuffle = (a, r = Math.random) => {
 };
 const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
 const flagSVG = (c) =>
-  (c && (c.st || c.main ? G.subflags?.[c.id] : G.flags[c.a2])) || "";
+  (c && c._eraFlag) ||
+  (c && (c.st || c.main ? G.subflags?.[c.id] : G.flags[c.a2])) ||
+  "";
 const flag = (c, st = "") =>
   `<span class="flag" style="${st}" aria-hidden="true">${flagSVG(c)}</span>`;
 function fmtLL(ll) {

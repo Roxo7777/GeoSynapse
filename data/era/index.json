@@ -1,0 +1,63 @@
+{
+ "source": "aourednik/historical-basemaps (GPL-3.0)",
+ "license": "GPL-3.0 (aourednik/historical-basemaps)",
+ "attribution": "Historical boundaries: aourednik/historical-basemaps (GPL-3.0)",
+ "eras": [
+  {
+   "id": "e1100",
+   "year": 1100,
+   "label": "c. 1100 — Mongol Empire",
+   "file": "e1100.json",
+   "entities": 150,
+   "bytes": 185248
+  },
+  {
+   "id": "e1492",
+   "year": 1492,
+   "label": "1492 — Age of Discovery",
+   "file": "e1492.json",
+   "entities": 1317,
+   "bytes": 935536
+  },
+  {
+   "id": "e1600",
+   "year": 1600,
+   "label": "1600 — Colonial empires",
+   "file": "e1600.json",
+   "entities": 643,
+   "bytes": 478627
+  },
+  {
+   "id": "e1800",
+   "year": 1800,
+   "label": "1800 — Post-Napoleonic",
+   "file": "e1800.json",
+   "entities": 614,
+   "bytes": 489438
+  },
+  {
+   "id": "e1878",
+   "year": 1878,
+   "label": "1878 — German Empire",
+   "file": "e1878.json",
+   "entities": 176,
+   "bytes": 252980
+  },
+  {
+   "id": "e1914",
+   "year": 1914,
+   "label": "1914 — First World War",
+   "file": "e1914.json",
+   "entities": 145,
+   "bytes": 207487
+  },
+  {
+   "id": "e1945",
+   "year": 1945,
+   "label": "1945 — Post-WWII",
+   "file": "e1945.json",
+   "entities": 186,
+   "bytes": 225448
+  }
+ ]
+}

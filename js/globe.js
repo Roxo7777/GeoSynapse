@@ -620,6 +620,7 @@ Object.assign(M, {
     for (const r of RHIT) {
       if (!(r.c || r.id === "ATA") || !r.gc) continue;
       if (r.sub ? r.sub !== this.sub : r.id === this.sub) continue;
+      if (!eraVisible(r)) continue;
       if (d3.geoDistance(ll, r.gc) > r.gr + 0.01) continue;
       const g = gGeom(r, this.shapeLod(r, this.gs > 2600 ? "10" : "50"));
       if (g && d3.geoContains(g, ll)) return r.id;
@@ -632,6 +633,7 @@ Object.assign(M, {
     for (const r of RHIT) {
       if (!r.c || !r.gc || !isFine(r)) continue;
       if (r.sub ? r.sub !== this.sub : r.id === this.sub) continue;
+      if (!eraVisible(r)) continue;
       if (d3.geoDistance(ll, r.gc) > r.gr + (pad * 1.5) / this.gs) continue;
       const g = gGeom(r, this.shapeLod(r, "50"));
       const d = g && gp(g);
@@ -778,6 +780,7 @@ Object.assign(M, {
     for (const r of LA > 0.01 ? RECS : []) {
       if (!r.gc) continue;
       if (r.sub && r.sub !== this.sub) continue;
+      if (!eraVisible(r)) continue;
       if (cull && d3.geoDistance(r.gc, cull[0]) - r.gr > cull[1]) continue;
       if (r.id === "ATA" && g < 0.5 && this.morphTo === "merc") continue;
       if (cull && r.gr * R < 0.4) continue;

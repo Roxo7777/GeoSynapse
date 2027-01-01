@@ -443,7 +443,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     : esc(c.l.join(", "));
   const fav = isFav(c.id);
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button><button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}" data-era="${c.id}">${esc(c.n)}${sayBtn(c, "name")}<button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button><button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -757,6 +757,20 @@ document.addEventListener(
     if (s) {
       e.stopPropagation();
       openSay(s.dataset.say);
+      return;
+    }
+    const er = e.target.closest("[data-era]");
+    if (er) {
+      e.stopPropagation();
+      openEraPicker(er.dataset.era || selected);
+      return;
+    }
+    const eb = e.target.closest("[data-era-back]");
+    if (eb) {
+      e.stopPropagation();
+      const mid = eb.dataset.eraBack;
+      ERAS.setEra(null).then(() => openCountry(mid));
+      return;
     }
   },
   true,
@@ -890,14 +904,85 @@ function openState(c) { window._lastStateId = c && c.id;
     else M.toId(c.id, 0.7, 900);
   }, 40);
 }
+function eraSheet(c) {
+  const modern = c.era && c.era.modern ? C.get(c.era.modern) : null;
+  const kindMap = { country: "Country", empire: "Empire", colonial: "Colony", region: "Region", legendary: "Legendary" };
+  return `<div class="rows">
+    <div class="kv"><span class="k">${translateAppText("Historical view")}</span><span class="v">${esc((c.era && c.era.label) || "")}</span></div>
+    ${modern ? `<div class="kv"><span class="k">${translateAppText("Modern country")}</span><span class="v">${esc(modern.n)}</span></div>` : ""}
+    <div class="kv"><span class="k">${translateAppText("Type")}</span><span class="v">${translateAppText(kindMap[(c.era && c.era.kind) || ""] || "")}</span></div>
+    <div class="kv"><span class="k">${translateAppText("Area")}</span><span class="v mono">${areaTxt(c.ar)}</span></div>
+  </div>`;
+}
+
+function openEraPicker(modernId) {
+  const mod = C.get(modernId) || C.get(selected);
+  if (!mod || typeof ERAS === "undefined") return;
+  let d = null;
+  const choose = async (id) => {
+    if (d) d.remove();
+    d = null;
+    if (id === "modern") {
+      ERAS.setEra(null);
+      openCountry(mod.id);
+      return;
+    }
+    const ok = await ERAS.setEra(id, mod.id);
+    if (!ok) return;
+    if (id === "legendary") {
+      openCountry(mod.id);
+      return;
+    }
+    const ent = (ERAS.ERA_BY_MODERN[mod.id] || []).find((x) => x.indexOf("era:" + id + ":") === 0);
+    openCountry(ent || mod.id);
+  };
+  const build = (m) => {
+    const cur = ERAS.active(),
+      legend = ERAS.legendaryActive();
+    const rows = [
+      `<button class="eprow${!cur && !legend ? " epon" : ""}" data-epr="modern"><span class="epname">${translateAppText("Modern")}</span><span class="epsub">${translateAppText("Current borders and names")}</span></button>`,
+      ...m.eras.map(
+        (e) =>
+          `<button class="eprow${cur === e.id ? " epon" : ""}" data-epr="${esc(e.id)}"><span class="epname">${esc(e.label)}</span><span class="epsub">${e.entities}</span></button>`,
+      ),
+      `<button class="eprow${legend ? " epon" : ""}" data-epr="legendary"><span class="epname">${translateAppText("Legendary")}</span><span class="epsub">${translateAppText("Tartaria and Hy-Brasil (not historical)")}</span></button>`,
+    ];
+    d.querySelector(".eprows").innerHTML = rows.join("");
+    d.querySelector(".eprows").querySelectorAll("[data-epr]").forEach((b) => (b.onclick = () => choose(b.dataset.epr)));
+  };
+  d = document.createElement("div");
+  d.className = "ep";
+  d.setAttribute("role", "dialog");
+  d.setAttribute("aria-modal", "true");
+  d.setAttribute("aria-label", translateAppText("Historical versions"));
+  d.innerHTML = `<div class="epbox"><div class="ephead"><b>${translateAppText("Historical versions")}</b><button class="x" data-epx aria-label="${translateAppText("Close")}">${I.x}</button></div><div class="eprows"><div class="epload">${translateAppText("Loading…")}</div></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector("[data-epx]").onclick = () => d.remove();
+  d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
+  ERAS.manifest()
+    .then(build)
+    .catch(() => {
+      d.querySelector(".eprows").innerHTML = `<div class="empty">${translateAppText("Could not load eras")}</div>`;
+    });
+}
+
 function openCountry(id) {
   if (id === "ATA") {
     openAntarctica();
     return;
   }
-  const c = C.get(id);
+  let c = C.get(id);
   if (!c) return;
   if (selected !== id && typeof SND !== "undefined" && S.settings.sound) SND.play("open");
+  // While a historical era is active, opening a modern country shows its
+  // historical version in the same era.
+  if (!c._era && ERAS && ERAS.active()) {
+    const entId = ERAS.eraEntityForModern(id);
+    if (entId && ERAS.ERA_ENT[entId]) {
+      id = entId;
+      c = ERAS.ERA_ENT[entId];
+    }
+  }
   if (c.st) {
     openState(c);
     return;
@@ -911,7 +996,10 @@ function openCountry(id) {
   const rank = areaRank.get(id);
   const reg = REGIONS.includes(c.r) ? c.r : "World";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.sr || c.r))}${c.ind ? "" : esc(translateAppText(", territory"))}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div><div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(translateAppText(reg))}</button>`;
+  const eraBlock = c._era
+    ? `<div class="gap"></div>${eraSheet(c)}<div class="gap"></div><button class="btn ghost w" data-era="${esc(c.era.modern || "")}">${translateAppText("Historical versions")}</button><div class="gap"></div><button class="btn ghost w" data-era-back="${esc(c.era.modern || "")}">${translateAppText("Back to modern")}</button>`
+    : `<div class="gap"></div>${funHTML(c)}<div class="gap"></div>${detailRows(c)}<div class="gap"></div><button class="btn ghost w" data-era="${esc(id)}">${translateAppText("Historical versions")}</button><div class="gap"></div><button class="btn ghost w" id="quizHere">Quiz ${esc(translateAppText(reg))}</button>`;
+  const body = `<div data-peek-end>${countryBlock(c, { fact: false })}</div>` + eraBlock;
   const previousSub = M.sub;
   const changingFocus = SH.kind === "country" && selected && selected !== id;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
@@ -921,6 +1009,18 @@ function openCountry(id) {
   }
   selected = id;
   M.cls(id, "sel");
+  if (c._era) {
+    M.setPins([id]);
+    M.forceCountry = false;
+    M.sub = null;
+    M.only(null);
+    M.showLabels([id]);
+    setTimeout(() => {
+      setInset();
+      M.toId(id, 0.7, 900);
+    }, 40);
+    return;
+  }
   M.setPins([id]);
   const mode = S.settings.countryStateMode;
   M.forceCountry = mode !== "none" && !!SUBS[id];
@@ -944,8 +1044,8 @@ function openCountry(id) {
     });
   }
   $$("[data-nb]", SH.body).forEach((b) => (b.onclick = () => openCountry(b.dataset.nb)));
-  $("#quizHere").onclick = () =>
-    startQuiz({ mode: "mixed", region: reg, n: S.settings.len, timer: S.settings.timer });
+  const q = $("#quizHere");
+  if (q) q.onclick = () => startQuiz({ mode: "mixed", region: reg, n: S.settings.len, timer: S.settings.timer });
   setTimeout(() => {
     setInset();
     M.toId(id, 0.7, 900);
