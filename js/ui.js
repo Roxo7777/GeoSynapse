@@ -443,7 +443,7 @@ function countryBlock(c, { right = "", extra = "", fact = true } = {}) {
     : esc(c.l.join(", "));
   const fav = isFav(c.id);
   return `<div class="info">
-    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
+    <div class="info-h"><button class="flagbtn" data-flag="${c.id}" aria-label="${tf("Enlarge the flag of {}", esc(c.n))}">${flag(c)}</button><div class="nmw"><div class="nm${Math.max(...c.n.split(" ").map((w) => w.length)) > 12 ? " xl" : Math.max(...c.n.split(" ").map((w) => w.length)) > 9 ? " l" : ""}">${esc(c.n)}${sayBtn(c, "name")}<button class="favc${fav ? " favon" : ""}" data-favc="${c.id}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${fav ? I.starF : I.star}</button><button class="cpname" data-copyname="${esc(c.n)}" aria-label="Copy name" title="Copy name">⧉</button></div><div class="capn">${esc(c.cap.join(", ") || translateAppText(c.sr || c.r))}</div>${vexLinkHTML(c.id)}</div>${right}</div>
     <div class="facts">
       <div><div class="k">Population</div><div class="v mono">${fmtPop(c.pop)}${c.pop ? ` <small>${c.py || ""}</small>` : ""}</div></div>
       <div><div class="k">Area</div><div class="v mono">${areaTxt(c.ar)}</div></div>
@@ -849,7 +849,7 @@ function openState(c) { window._lastStateId = c && c.id;
   const stateName = localizedMapLabel(c.n, c.id);
   const regionName = c.sr ? translateAppText(c.sr) : "";
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
-  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button><button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
+  const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button><button class="cpname" data-copyname="${esc(stateName)}" aria-label="Copy name" title="Copy name">⧉</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
     <div class="rows">${[
       ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
       ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
@@ -996,6 +996,29 @@ function favRowHTML(c, sub, opts = {}) {
   const starIcon = heart ? (fav ? I.heartF : I.heart) : fav ? I.starF : I.star;
   return `<li class="lr"><button class="li" data-id="${c.id}"><span class="fbox">${flag(c)}</span><span class="n">${esc(c.n)}</span><span class="s">${esc(sub == null ? (c.cap && c.cap[0]) || "" : sub)}</span></button>${expBtn}<button class="favbtn${heart ? " favsub" : ""}${fav ? " favon" : ""}" data-favstar="${esc(c.id)}" aria-label="${translateAppText(fav ? "Remove from favorites" : "Add to favorites")}">${starIcon}</button>${expPanel}</li>`;
 }
+/* Preload regional flags for subdivisions visible in the current results so
+ * their flag pills paint instantly on load (they are fetched lazily on open). */
+const _subFlagPre = new Set();
+const _subFlagRender = { timer: 0 };
+function scheduleSubRender() {
+  if (_subFlagRender.timer) clearTimeout(_subFlagRender.timer);
+  _subFlagRender.timer = setTimeout(() => {
+    _subFlagRender.timer = 0;
+    renderResults(currentTerm);
+  }, 120);
+}
+function preloadSubFlags(merged) {
+  for (const e of merged) {
+    if (e.kind !== "sub" || !e.parent) continue;
+    const a3 = e.parent.id;
+    if (_subFlagPre.has(a3) || flagsSettled(a3)) continue;
+    _subFlagPre.add(a3);
+    ensureFlags(a3).then(() => {
+      _subFlagPre.delete(a3);
+      scheduleSubRender();
+    }).catch(() => _subFlagPre.delete(a3));
+  }
+}
 const rowHTML = (c) => favRowHTML(c, null);
 const rowSubHTML = (e, opts) => {
   const par = e.parent;
@@ -1075,6 +1098,7 @@ function renderResults(term) {
   const merged = [...countryHits.map((c) => ({ kind: "country", c, sub: null, parent: null })), ...subHits]
     .sort((a, b) => (a.c.n || "").localeCompare(b.c.n || ""))
     .slice(0, 100);
+  preloadSubFlags(merged);
   const body = `<div class="filters-scroll">${filterBarHTML()}</div>` +
     (merged.length
       ? `<ul class="list">${merged.map((e) => (e.kind === "sub" ? rowSubHTML(e, { kind: "sub", letterMode: !!letter }) : favRowHTML(e.c, null, { kind: "country", letterMode: !!letter }))).join("")}</ul>`
