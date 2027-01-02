@@ -60,7 +60,7 @@ export default {
             window.close();
           } else {
             // fallback: redirect back with fragment
-            window.location.href = ${JSON.stringify(allowed)} + "/#gh_token=" + encodeURIComponent(token) + "&gh_state=" + encodeURIComponent(state);
+            window.location.href = "https://roxo7777.github.io/GeoSynapse/#gh_token=" + encodeURIComponent(token) + "&gh_state=" + encodeURIComponent(state);
           }
         })();
       </script><p>Signing in… you can close this window.</p></body></html>`;

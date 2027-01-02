@@ -41,7 +41,8 @@ function pjOpen(on) {
         ([k, a, t]) =>
           `<button role="menuitem" data-pjo="${k}"><b>${a}</b><span>${t}</span></button>`,
       )
-      .join("");
+      .join("") +
+      `<button role="menuitem" data-era-open><b>${translateAppText("Historical versions")}</b><span>${translateAppText("Open the era picker for the selected country")}</span></button>`;
   $("#vbox").classList.toggle("open", on);
   b.setAttribute("aria-expanded", on);
 }
@@ -50,6 +51,14 @@ $("#btnProj").onclick = (e) => {
   pjOpen(!$("#vbox").classList.contains("open"));
 };
 $("#pjFly").onclick = (e) => {
+  const eraBtn = e.target.closest("[data-era-open]");
+  if (eraBtn) {
+    pjOpen(false);
+    const id = (typeof selected === "string" && selected) || (S && S.lastCountry) || null;
+    if (id && typeof openEraPicker === "function") openEraPicker(id.replace(/^era:[^:]+:/, ""));
+    else if (typeof toast === "function") toast(translateAppText("Open a country first"));
+    return;
+  }
   const o = e.target.closest("[data-pjo]");
   if (!o) return;
   pjOpen(false);
@@ -66,13 +75,7 @@ document.addEventListener(
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") pjOpen(false);
 });
-$("#btnSound").onclick = () => {
-  S.settings.sound = !S.settings.sound;
-  save();
-  applySound();
-  if (S.settings.sound) SND.play("tap");
-};
-$("#btnVol").onclick = (e) => {
+$("#btnSound").onclick = (e) => {
   e.stopPropagation();
   const p = $("#volPop");
   if (p && p.classList.contains("open")) closeVolPop();

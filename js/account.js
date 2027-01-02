@@ -86,6 +86,7 @@ async function acctHandleToken(token) {
   acctSetStatus(T("Syncing…"));
   const u = await acctFetchUser();
   if (!u) { acctSetStatus(T("Sync error")); if (typeof SND !== "undefined" && S.settings.sound) SND.play("error"); return; }
+  if (!S.acctSince) { S.acctSince = Date.now(); if (typeof save === "function") save(); }
   acctUpdateUI();
   await acctSync(true);
   acctSetStatus(T("Synced"));
@@ -213,6 +214,9 @@ function acctMerge(remoteState) {
     }
     S.sessions = merged.slice(-50);
   }
+  if (typeof R.acctSince === "number") {
+    S.acctSince = S.acctSince ? Math.min(S.acctSince, R.acctSince) : R.acctSince;
+  }
   if (R.settings && R.syncedAt && (!S._syncedAt || R.syncedAt > S._syncedAt)) {
     S.settings = Object.assign({}, S.settings, R.settings);
   }
@@ -297,18 +301,26 @@ function acctToast(msg) {
 
 // ---- UI sheet ----
 function acctSignupLabel() {
-  const t = ACCT.user && ACCT.user.createdAt;
+  if (!ACCT.user) return TF("never");
+  const t = S.acctSince;
   if (!t) return TF("never");
   const d = new Date(t);
   if (isNaN(d.getTime())) return TF("never");
   return d.toLocaleDateString(APP_LANG, { year: "numeric", month: "short", day: "numeric" });
 }
 function acctLoyalty() {
-  const t = ACCT.user && ACCT.user.createdAt;
-  const days = t ? (Date.now() - new Date(t).getTime()) / 86400000 : 0;
-  if (days >= 365) return { cls: "l3", emoji: "🥇", label: TF("Gold account") };
-  if (days >= 90) return { cls: "l2", emoji: "🥈", label: TF("Silver account") };
-  return { cls: "l1", emoji: "🥉", label: TF("Bronze account") };
+  if (!ACCT.user) return null;
+  const total = (typeof BADGES !== "undefined" ? BADGES.length : 0) * 3;
+  let points = 0;
+  if (typeof BADGES !== "undefined")
+    for (const b of BADGES) points += (typeof tierOf === "function" ? tierOf(b) : 0);
+  const pct = total ? points / total : 0;
+  let cls, label;
+  if (pct >= 0.75) { cls = "l3"; label = TF("Gold account"); }
+  else if (pct >= 0.40) { cls = "l2"; label = TF("Silver account"); }
+  else { cls = "l1"; label = TF("Bronze account"); }
+  const svg = `<svg class="acct-emblem" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="currentColor"/></svg>`;
+  return { cls, label, svg };
 }
 function acctAvatarHTML() {
   if (ACCT.user && ACCT.user.avatar)
@@ -415,16 +427,17 @@ async function acctDoDelete() {
   }
 }
 function acctOpenSheet() {
-  if (!ACCT.user) {
-    // Still show the account menu (and local favorites/liked) so the lists are
-    // reachable before signing in; the sign-in action is the primary CTA.
-  }
   const signed = !!ACCT.user;
   const top = `<div class="row-x"><h2 class="title">${T("Account")}</h2><button class="x" data-close aria-label="${T("Close")}">${I.x}</button></div>`;
   const l = acctLoyalty();
+  const friendsCount = Array.isArray(S.friends) ? S.friends.length : 0;
+  const friendsRow = `<div class="acct-friends">
+    <button class="btn" id="acctAddFriends">${T("Add friends")}</button>
+    <div class="acct-friends-count"><span>${T("Friends")}</span><b>${friendsCount}</b><button class="pill" id="acctQrBtn" aria-label="${T("QR code")}">QR</button></div>
+  </div>`;
   const profile = signed
-    ? `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${esc(ACCT.user.name)}</b><span class="loyalty ${l.cls}" title="${esc(l.label)}" aria-label="${esc(l.label)}">${l.emoji}</span></div><div class="cap">@${esc(ACCT.user.login)}</div></div></div>`
-    : `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${T("Sign in")}</b></div><div class="cap">${TF("Sync your progress with GitHub")}</div></div></div>`;
+    ? `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${esc(ACCT.user.name)}</b>${l ? `<span class="loyalty ${l.cls}" title="${esc(l.label)}" aria-label="${esc(l.label)}">${l.svg}</span>` : ""}</div><div class="cap">@${esc(ACCT.user.login)}</div></div></div>${friendsRow}`
+    : `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${T("Sign in")}</b></div><div class="cap">${TF("Sync your progress with GitHub")}</div></div></div>${friendsRow}`;
   const status = signed
     ? `<div class="kv"><span>${T("Status")}</span><b id="acctStatus">—</b></div>
        <div class="kv"><span>${TF("Member since")}</span><b>${acctSignupLabel()}</b></div>
@@ -438,9 +451,8 @@ function acctOpenSheet() {
        <button class="btn" id="acctSignIn">${T("Sign in with GitHub")}</button>`;
   const body =
     profile +
-    status +
     `<div class="gap"></div><div class="cap">${TF("Favorites and liked")}</div><div id="acctLists">${favListHTML({ open: true })}</div>` +
-    (signed ? `<div class="gap"></div><button class="btn danger w" id="acctDelete">${T("Delete account")}</button>` : "");
+    `<div class="gap"></div>` + status;
   if (typeof sheetOpen === "function") sheetOpen("account", top, body, { snap: "full" });
   setTimeout(() => {
     const sn = document.getElementById("acctSyncNow");
@@ -451,8 +463,10 @@ function acctOpenSheet() {
     };
     const si = document.getElementById("acctSignIn");
     if (si) si.onclick = () => acctLogin();
-    const del = document.getElementById("acctDelete");
-    if (del) del.onclick = () => acctDeleteSheet();
+    const af = document.getElementById("acctAddFriends");
+    if (af) af.onclick = () => acctAddFriendsSheet();
+    const qr = document.getElementById("acctQrBtn");
+    if (qr) qr.onclick = () => acctQrSheet();
     const lists = document.getElementById("acctLists");
     if (lists)
       lists.addEventListener("click", (e) => {
@@ -477,6 +491,77 @@ function acctOpenSheet() {
         if (fo) openCountry(fo.dataset.id);
       });
     acctSetStatus(signed ? (ACCT.dirty ? T("Syncing…") : T("Synced")) : TF("Signed out"));
+  }, 50);
+}
+
+function acctAddFriendsSheet() {
+  if (!S.friendCode) { S.friendCode = Math.random().toString(36).slice(2, 10).toUpperCase(); if (typeof save === "function") save(); }
+  const code = S.friendCode;
+  const top = `<div class="row-x"><h2 class="title">${T("Add friends")}</h2><button class="x" data-close aria-label="${T("Close")}">${I.x}</button></div>`;
+  const body = `<input class="del-input" id="acctFriendSearch" placeholder="${T("Search by name")}" autocomplete="off" spellcheck="false">
+    <div id="acctFriendResults" style="margin-top:10px"></div>
+    <div class="gap"></div>
+    <button class="btn ghost w" id="acctFriendQr">${T("QR code")}</button>`;
+  if (typeof sheetOpen === "function") sheetOpen("friends", top, body, { snap: "full" });
+  setTimeout(() => {
+    const input = document.getElementById("acctFriendSearch");
+    const results = document.getElementById("acctFriendResults");
+    const render = async (q) => {
+      if (!results) return;
+      const friends = Array.isArray(S.friends) ? S.friends : [];
+      if (!q || q.trim().length < 2) {
+        results.innerHTML = friends.length
+          ? friends.map((f) => `<div class="set"><span><b>${esc(f.name || f.login)}</b><small>@${esc(f.login)}</small></span></div>`).join("")
+          : `<div class="empty">${T("No friends yet")}</div>`;
+        return;
+      }
+      results.innerHTML = `<div class="empty">${T("Searching…")}</div>`;
+      try {
+        const r = await fetch("https://api.github.com/search/users?q=" + encodeURIComponent(q) + "&per_page=8");
+        const d = await r.json();
+        const items = (d.items || []).slice(0, 8);
+        results.innerHTML = items.length
+          ? items.map((u) => `<div class="set"><span><b>${esc(u.login)}</b><small>${esc(u.html_url)}</small></span><button class="pill" data-addfriend="${esc(u.login)}" data-avatar="${esc(u.avatar_url)}">${T("Add")}</button></div>`).join("")
+          : `<div class="empty">${T("No results")}</div>`;
+        results.querySelectorAll("[data-addfriend]").forEach((b) => {
+          b.onclick = () => {
+            const login = b.dataset.addfriend;
+            if (!Array.isArray(S.friends)) S.friends = [];
+            if (!S.friends.some((f) => f.login === login)) {
+              S.friends.push({ login, name: login, avatar: b.dataset.avatar });
+              if (typeof save === "function") save();
+            }
+            if (typeof toast === "function") toast(TF("Added"));
+            render(q);
+          };
+        });
+      } catch (e) {
+        results.innerHTML = `<div class="empty">${T("Search failed")}</div>`;
+      }
+    };
+    if (input) { input.oninput = () => render(input.value); render(""); }
+    const qr = document.getElementById("acctFriendQr");
+    if (qr) qr.onclick = () => acctQrSheet();
+  }, 50);
+}
+
+function acctQrSheet() {
+  if (!S.friendCode) { S.friendCode = Math.random().toString(36).slice(2, 10).toUpperCase(); if (typeof save === "function") save(); }
+  const code = S.friendCode;
+  const url = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent("geosynapse://add?code=" + code);
+  const top = `<div class="row-x"><h2 class="title">${T("QR code")}</h2><button class="x" data-close aria-label="${T("Close")}">${I.x}</button></div>`;
+  const body = `<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+    <img src="${url}" width="220" height="220" alt="QR code" style="border-radius:12px">
+    <div style="font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:2px">${esc(code)}</div>
+    <button class="btn ghost w" id="acctCopyCode">${T("Copy")}</button>
+  </div>`;
+  if (typeof sheetOpen === "function") sheetOpen("qr", top, body, { snap: "full" });
+  setTimeout(() => {
+    const b = document.getElementById("acctCopyCode");
+    if (b) b.onclick = async () => {
+      try { await navigator.clipboard.writeText(code); } catch (e) {}
+      if (typeof toast === "function") toast(TF("Copied"));
+    };
   }, 50);
 }
 

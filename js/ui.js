@@ -475,7 +475,7 @@ function openFlag(id, anon) {
   d.setAttribute("aria-label", anon ? "Flag" : tf("Flag of {}", c.n));
   const size = new Blob([svg]).size;
   const sizeStr = size < 1024 ? size + " B" : (size / 1024).toFixed(1) + " KB";
-  d.innerHTML = `<figure><div class="lbflag">${svg}</div><figcaption><b>${esc(c.n)}</b><span class="muted"> ${sizeStr}</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+  d.innerHTML = `<figure>${svg}<figcaption><b>${esc(c.n)}</b><span class="muted"> ${sizeStr}</span><div class="flag-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
     <button class="pill" data-copy>${translateAppText("Copy PNG")}</button>
     <button class="pill" data-dlpng>${translateAppText("Download PNG")}</button>
     <button class="pill" data-dlsvg>${translateAppText("Download SVG")}</button>
@@ -928,7 +928,7 @@ function openEraPicker(modernId) {
       openCountry(mod.id);
       return;
     }
-    const ok = await ERAS.setEra(id, mod.id);
+    const ok = await ERAS.setEra(id);
     if (!ok) return;
     if (id === "legendary") {
       openCountry(mod.id);
@@ -1009,6 +1009,8 @@ function openCountry(id) {
     if (previousSub && previousSub !== selected) M.cls(previousSub, "sel", false);
   }
   selected = id;
+  S.lastCountry = id;
+  if (typeof save === "function") save();
   M.cls(id, "sel");
   if (c._era) {
     M.setPins([id]);
@@ -1942,20 +1944,18 @@ function ensureVolPop() {
   let p = $("#volPop");
   if (p) return p;
   p = document.createElement("div");
-  p.className = "vpop vvol";
+  p.className = "vpop vsound";
   p.id = "volPop";
   p.setAttribute("role", "dialog");
   p.setAttribute("aria-label", translateAppText("Effects volume"));
   const v = sfxValue();
   const on = !!S.settings.sound;
-  p.innerHTML = `<div class="vpop-head"><span>${translateAppText("Effects volume")}</span><span class="vpop-val" id="volPopVal">${v}%</span></div>
-    <input type="range" id="volPopRange" min="0" max="200" step="5" value="${v}" aria-label="${translateAppText("Effects volume")}">
-    <div class="vpop-scale"><span>0%</span><span>100%</span><span>200%</span></div>
-    <button class="vpop-mute" id="volPopMute" role="switch" aria-checked="${on}">
+  p.innerHTML = `<div class="vsound-grid">
+    <button class="vsound-toggle" id="volPopMute" role="switch" aria-checked="${on}" aria-label="${translateAppText("Sound effects")}">
       <span class="vpop-mute-ic">${on ? I.snd : I.mute}</span>
-      <span class="vpop-mute-lbl">${tf(on ? "Sound on" : "Sound off")}</span>
     </button>
-    <div class="vpop-note">${translateAppText("Interface sounds only. Does not change device volume.")}</div>`;
+    <input type="range" id="volPopRange" min="0" max="200" step="5" value="${v}" aria-label="${translateAppText("Effects volume")}">
+  </div>`;
   document.body.appendChild(p);
   const r = p.querySelector("#volPopRange");
   r.addEventListener("input", () => setSfxVol(r.value));
@@ -1975,16 +1975,15 @@ function setSoundEnabled(on) {
     m.setAttribute("aria-checked", String(on));
     const ic = m.querySelector(".vpop-mute-ic");
     if (ic) ic.innerHTML = on ? I.snd : I.mute;
-    const l = m.querySelector(".vpop-mute-lbl");
-    if (l) l.textContent = tf(on ? "Sound on" : "Sound off");
   }
+  if (typeof applySound === "function") applySound();
   const sw = SH.body && SH.body.querySelector('[data-s="sound"]');
   if (sw) sw.setAttribute("aria-checked", String(on));
   if (on && typeof SND !== "undefined") SND.play("toggle", true);
 }
 function openVolPop() {
   const p = ensureVolPop();
-  const btn = $("#btnVol");
+  const btn = $("#btnSound");
   p.classList.add("open");
   p.setAttribute("aria-hidden", "false");
   const r = btn.getBoundingClientRect();
@@ -2003,14 +2002,14 @@ function closeVolPop() {
   if (!p) return;
   p.classList.remove("open");
   p.setAttribute("aria-hidden", "true");
-  const b = $("#btnVol");
+  const b = $("#btnSound");
   if (b) b.setAttribute("aria-expanded", "false");
 }
 document.addEventListener(
   "pointerdown",
   (e) => {
     const p = $("#volPop");
-    if (p && p.classList.contains("open") && !e.target.closest("#volPop,#btnVol")) closeVolPop();
+    if (p && p.classList.contains("open") && !e.target.closest("#volPop,#btnSound")) closeVolPop();
   },
   true,
 );
@@ -2046,10 +2045,11 @@ function openSettings() {
     <div class="set"><span>${tf("Auto-sync")}<small>${tf("Save progress to your GitHub gist after changes")}</small></span><button class="sw" role="switch" id="acctAuto" aria-checked="${ACCT.autoSync}" aria-label="${tf("Auto-sync")}"></button></div>
     <div class="set"><span>${tf("Last sync")}</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : tf("never")}</b></div>
     <div class="set"><span>${tf("Sync now")}</span><button class="pill" id="acctSyncNow">${tf("Sync now")}</button></div>
-    <div class="gap"></div><div class="cap">Progress</div>
+    <div class="gap"></div><div class="cap">${tf("Progress")}</div>
     <div class="set"><span>Back up<small>Save your progress to a file</small></span><button class="pill" id="bkUp">Download</button></div>
     <div class="set"><span>Restore<small>Load progress from a backup file</small></span><button class="pill" id="bkIn">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <div class="set"><span>Reset<small>Erase XP, mastery and achievements</small></span><span id="rs" style="display:flex;gap:6px"><button class="pill" id="rsGo">Reset</button></span></div>
+    <div class="gap"></div><div class="set"><span>${tf("Delete account")}<small>${tf("Remove synced progress and sign-in")}</small></span><button class="pill" id="acctDeleteSettings">${tf("Delete")}</button></div>
     <div class="gap"></div><div class="cap" style="text-transform:none;letter-spacing:0;line-height:1.5">Borders, oceans and seas: Natural Earth. Capitals: SimpleMaps (CC BY 4.0). Population: World Bank (latest year shown per country). Pronunciation: AI4Bharat Indic-TTS, Kokoro, Piper, Mimic 3, Coqui and Meta MMS voices, with eSpeak NG as a fallback; IPA from eSpeak NG. Geoid: EGM96. Country flags: Wikimedia Commons. Regional flags: Wikimedia Commons, <a href="https://github.com/hayleox/flags" target="_blank" rel="noopener">hayleox/flags</a> and <a href="https://github.com/russian-flags/regions" target="_blank" rel="noopener">russian-flags/regions</a>; individual source and license information is in <a href="data/SUBFLAGS_CREDITS.md" target="_blank" rel="noopener">the regional-flags credits</a>. Historical boundaries: aourednik/historical-basemaps (GPL-3.0).</div>`;
   sheetOpen("settings", top, body, { snap: "full", foot: ME_FOOT() });
   SH.body.oninput = (e) => {
@@ -2109,6 +2109,10 @@ function openSettings() {
     }
     if (e.target.closest("#acctSyncNow")) {
       acctSync(true);
+      return;
+    }
+    if (e.target.closest("#acctDeleteSettings")) {
+      if (typeof acctDeleteSheet === "function") acctDeleteSheet();
       return;
     }
     const s2 = e.target.closest("[data-s]");

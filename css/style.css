@@ -752,6 +752,29 @@ svg.i {
   line-height: 1.4;
   color: var(--muted);
 }
+.vsound-grid {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.vsound-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.vsound-toggle[aria-checked="false"] {
+  color: var(--muted);
+}
+.vpop.vsound {
+  width: 232px;
+}
 .vvol {
   width: 278px;
 }
@@ -997,10 +1020,39 @@ svg.i {
   white-space: nowrap;
 }
 .loyalty {
-  font-size: 15px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   flex: none;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.loyalty .acct-emblem {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.loyalty.l1 { color: #b87333; }
+.loyalty.l2 { color: #9aa0a6; }
+.loyalty.l3 { color: #d4af37; }
+.acct-friends {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+.acct-friends-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.acct-friends-count b {
+  color: var(--ink);
+  font-family: var(--mono);
 }
 .acct-del-text {
   margin: 0 0 12px;
@@ -3453,15 +3505,12 @@ button.achc {
   color: var(--ink);
   cursor: auto;
 }
-.lbflag {
-  line-height: 0;
-  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
-}
-.lbflag svg {
+.lb figure > svg {
   display: block;
   width: min(92vw, 900px);
   height: auto;
   max-height: 68vh;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
 }
 .lb figcaption {
   display: flex;
