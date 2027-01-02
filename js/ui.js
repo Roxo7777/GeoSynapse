@@ -503,6 +503,7 @@ function openFlag(id, anon) {
   d.querySelector("[data-dlsvg]").onclick = (e) => { e.stopPropagation(); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = c.id + ".svg"; a.click(); };
   d.querySelector("[data-dlpng]").onclick = (e) => { e.stopPropagation(); svgToPng((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = c.id + ".png"; a.click(); }); };
   d.querySelector("[data-open]").onclick = (e) => { e.stopPropagation(); const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); window.open(u, "_blank"); };
+  d.querySelector(".lbx").onclick = (e) => { e.stopPropagation(); close(); };
   d.addEventListener("click", (e) => { if (!e.target.closest("a,button")) close(); });
   document.addEventListener("keydown", k, true);
   document.body.appendChild(d);
@@ -659,13 +660,11 @@ document.addEventListener("contextmenu", (e) => {
   if (old) old.remove();
   const m = document.createElement("div");
   m.className = "flagctx";
-  m.style.cssText = "position:fixed;left:" + e.clientX + "px;top:" + e.clientY + "px;z-index:9999;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:4px;min-width:150px;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.4)";
+  m.style.left = e.clientX + "px";
+  m.style.top = e.clientY + "px";
   const item = (label, fn) => {
     const b = document.createElement("button");
     b.textContent = label;
-    b.style.cssText = "display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 10px;cursor:pointer;border-radius:4px";
-    b.onmouseenter = () => (b.style.background = "#333");
-    b.onmouseleave = () => (b.style.background = "none");
     b.onclick = (ev) => { ev.stopPropagation(); m.remove(); if (typeof SND !== "undefined" && S.settings.sound) SND.play(/download/i.test(label) ? "download" : /copy/i.test(label) ? "copy" : "share"); fn(); };
     return b;
   };
@@ -784,7 +783,8 @@ function exploreClick(id) {
     else deselect();
     return;
   }
-  SND.play("tap");
+  const ent = typeof C !== "undefined" && C.get ? C.get(id) : null;
+  SND.play(ent && ent.st ? "state" : "country");
   openCountry(id);
 }
 function deselect() {
@@ -806,14 +806,14 @@ function detailRows(c) {
   const nb = c.b.map((x) => C.get(x)).filter(Boolean);
   const rank = areaRank.get(id);
   return `<div class="rows">
-    <div class="kv"><span class="k">Currency</span><span class="v">${c.cur.map((x) => `${esc(x[1])} <small>${esc(x[0])} ${esc(x[2])}</small>`).join("<br>") || "n/a"}</span></div>
-    ${rank ? `<div class="kv"><span class="k">Size rank</span><span class="v mono">#${rank} <small>of ${sovereign.length}</small></span></div>` : ""}
-    ${c.dm ? `<div class="kv"><span class="k">People</span><span class="v">${esc(c.dm)}</span></div>` : ""}
-    ${(() => { const end = endonymOf(c); return end && end !== c.n ? `<div class="kv"><span class="k">Local name</span><span class="v" translate="no">${esc(end)}</span></div>` : ""; })()}
-    <div class="kv"><span class="k">Borders</span><span class="v">${nb.length ? `<span class="pills">${nb.map((x) => `<button class="pill" data-nb="${x.id}">${flag(x)}${esc(x.n)}</button>`).join("")}</span>` : c.lk ? "None, landlocked" : "None"}</span></div>
-    <div class="kv"><span class="k">Dial, web</span><span class="v mono">${esc(c.cc || "n/a")}  ${esc(c.tld || "")}</span></div>
-    <div class="kv"><span class="k">Centre</span><span class="v mono">${fmtLL(c.ll)}</span></div>
-    <div class="kv"><span class="k">Mastered</span><span class="v mono">${countryScore(id)} / ${SKILLS.length}</span></div>
+    <div class="kv"><span class="k">${tf("Currency")}</span><span class="v">${c.cur.map((x) => `${esc(x[1])} <small>${esc(x[0])} ${esc(x[2])}</small>`).join("<br>") || tf("None")}</span></div>
+    ${rank ? `<div class="kv"><span class="k">${tf("Size rank")}</span><span class="v mono">#${rank} <small>${tf("of")} ${sovereign.length}</small></span></div>` : ""}
+    ${c.dm ? `<div class="kv"><span class="k">${tf("People")}</span><span class="v">${esc(c.dm)}</span></div>` : ""}
+    ${(() => { const end = endonymOf(c); return end && end !== c.n ? `<div class="kv"><span class="k">${tf("Local name")}</span><span class="v" translate="no">${esc(end)}</span></div>` : ""; })()}
+    <div class="kv"><span class="k">${tf("Borders")}</span><span class="v">${nb.length ? `<span class="pills">${nb.map((x) => `<button class="pill" data-nb="${x.id}">${flag(x)}${esc(x.n)}</button>`).join("")}</span>` : c.lk ? tf("None, landlocked") : tf("None")}</span></div>
+    <div class="kv"><span class="k">${tf("Dial, web")}</span><span class="v mono">${esc(c.cc || tf("None"))}  ${esc(c.tld || "")}</span></div>
+    <div class="kv"><span class="k">${tf("Centre")}</span><span class="v mono">${fmtLL(c.ll)}</span></div>
+    <div class="kv"><span class="k">${tf("Mastered")}</span><span class="v mono">${countryScore(id)} / ${SKILLS.length}</span></div>
   </div>`;
 }
 const PENG = [
@@ -835,15 +835,15 @@ function openAntarctica() {
   M.setPins([]);
   const top = `<div class="row-x"><span class="cap">${translateAppText("Continent, no countries")}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div data-peek-end><div class="info"><div class="info-h"><div class="nmw"><div class="nm">Antarctica</div><div class="capn">No capital, no permanent residents</div></div></div>
-      <div class="facts"><div><div class="k">Area</div><div class="v mono">${S.settings.units === "mi" ? "5.5 m mi²" : "14.2 m km²"}</div></div><div><div class="k">Residents</div><div class="v mono">0</div></div>
-      <div><div class="k">Coldest</div><div class="v mono">−89.2 °C</div></div><div><div class="k">Highest</div><div class="v mono">4,892 m</div></div></div></div>
+      <div class="facts"><div><div class="k">${tf("Area")}</div><div class="v mono">${S.settings.units === "mi" ? "5.5 m mi²" : "14.2 m km²"}</div></div><div><div class="k">${tf("Residents")}</div><div class="v mono">0</div></div>
+      <div><div class="k">${tf("Coldest")}</div><div class="v mono">−89.2 °C</div></div><div><div class="k">${tf("Highest")}</div><div class="v mono">4,892 m</div></div></div></div>
     <div class="gap"></div><button class="peng" id="peng" aria-label="Talk to the penguin"><span class="pgw">${PENGSVG}</span><span class="bub" id="bub" aria-live="polite">${PENG[0]}</span></button></div>
     <div class="gap"></div><div class="rows">
-    <div class="kv"><span class="k">Governed by</span><span class="v">The Antarctic Treaty, signed by 12 countries in 1959. 54 countries are party to it today.</span></div>
-    <div class="kv"><span class="k">Ice</span><span class="v">About 1.9 km thick on average, holding around 70% of the world's fresh water</span></div>
-    <div class="kv"><span class="k">Highest</span><span class="v">Vinson Massif, 4,892 m</span></div>
-    <div class="kv"><span class="k">Coldest</span><span class="v">−89.2 °C at Vostok Station, 21 July 1983</span></div>
-    <div class="kv"><span class="k">People</span><span class="v">About 5,000 at research stations in summer, around 1,000 in winter</span></div></div>`;
+    <div class="kv"><span class="k">${tf("Governed by")}</span><span class="v">The Antarctic Treaty, signed by 12 countries in 1959. 54 countries are party to it today.</span></div>
+    <div class="kv"><span class="k">${tf("Ice")}</span><span class="v">About 1.9 km thick on average, holding around 70% of the world's fresh water</span></div>
+    <div class="kv"><span class="k">${tf("Highest")}</span><span class="v">Vinson Massif, 4,892 m</span></div>
+    <div class="kv"><span class="k">${tf("Coldest")}</span><span class="v">−89.2 °C at Vostok Station, 21 July 1983</span></div>
+    <div class="kv"><span class="k">${tf("People")}</span><span class="v">About 5,000 at research stations in summer, around 1,000 in winter</span></div></div>`;
   sheetOpen("country", top, body, { snap: "peek", onClose: deselect });
   let n = 0;
   $("#peng").onclick = () => {
@@ -866,14 +866,14 @@ function openState(c) { window._lastStateId = c && c.id;
   const top = `<div class="row-x"><span class="cap">${esc(translateAppText(c.t))}, ${esc(parentName)}</span><button class="x" data-close aria-label="Close">${I.x}</button></div>`;
   const body = `<div class="sthead"><button class="flagbtn" data-flag="${c.id}" style="border:0;background:none;padding:0;cursor:context-menu">${flag(c)}</button><div><h2 class="title">${esc(stateName)}<button class="favc${isFav(c.id) ? " favon" : ""}" data-favs="${c.id}" aria-label="${translateAppText(isFav(c.id) ? "Remove from favorites" : "Add to favorites")}" title="${translateAppText("Favorites")}">${isFav(c.id) ? I.heartF : I.heart}</button><button class="cpname" data-copyname="${esc(stateName)}" aria-label="${translateAppText("Copy name")}" title="${translateAppText("Copy name")}">${I.copy}</button></h2><p class="muted">${esc(regionName)}</p>${vexLinkHTML(c.id, true)}</div></div><div class="gap"></div>
     <div class="rows">${[
-      ...(c.cap && c.cap.length ? [["Capital", c.cap.join(", ")]] : []),
-      ...(c.pop ? [["Population", fmtPop(c.pop)]] : []),
-      ["Area", areaTxt(c.ar)],
+      ...(c.cap && c.cap.length ? [[tf("Capital"), c.cap.join(", ")]] : []),
+      ...(c.pop ? [[tf("Population"), fmtPop(c.pop)]] : []),
+      [tf("Area"), areaTxt(c.ar)],
       [
-        "Borders",
+        tf("Borders"),
         nb.length
           ? nb.map((n) => `<button class="pill" data-nb="${n.id}">${esc(localizedMapLabel(n.n, n.id))}</button>`).join(" ")
-          : "None by land",
+          : tf("None by land"),
       ],
     ]
       .map(([k, v]) => `<div class="kv"><span>${translateAppText(k)}</span><b>${v}</b></div>`)
@@ -1080,7 +1080,7 @@ function endonymOf(c) {
   return (t && t[k]) || src;
 }
 function favRowHTML(c, sub, opts = {}) {
-  const kind = opts.kind || (c.id && c.id.includes("-") ? "sub" : "country");
+  const kind = opts.kind || (c.st ? "sub" : "country");
   const heart = kind === "sub";
   const end = kind === "country" ? endonymOf(c) : "";
   const showEnd = !!end && end !== c.n;
@@ -1127,10 +1127,19 @@ const rowSubHTML = (e, opts) => {
   const sub = par ? par.n : (e.c.cap && e.c.cap[0]) || "";
   return favRowHTML(e.c, sub, opts);
 };
-const favListHTML = () => {
+const favListHTML = (opts = {}) => {
   const ids = (S.fav || []).map((id) => C.get(id)).filter(Boolean);
-  if (!ids.length) return `<div class="empty">${translateAppText("No favorites yet")}</div>`;
-  return `<ul class="list">${ids.map((c) => favRowHTML(c, null, { kind: "country" })).join("")}</ul>`;
+  if (!ids.length) return `<div class="empty">${tf(opts.empty || "No favorites yet")}</div>`;
+  const groups = [
+    { key: "country", title: tf("Favorites"), items: ids.filter((c) => !c.st) },
+    { key: "sub", title: tf("Liked"), items: ids.filter((c) => c.st) },
+  ].filter((g) => g.items.length);
+  return `<div class="favgroups">${groups
+    .map(
+      (g) =>
+        `<details class="favsec"${opts.open === false ? "" : " open"}><summary>${g.key === "sub" ? I.heart : I.star}<span>${g.title}</span><b>${g.items.length}</b></summary><ul class="list">${g.items.map((c) => favRowHTML(c, null, { kind: g.key })).join("")}</ul></details>`,
+    )
+    .join("")}</div>`;
 };
 function filterBarHTML() {
   const letterChips = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((L) =>
@@ -1209,7 +1218,7 @@ function renderResults(term) {
     const recent = S.viewed.slice(-5).reverse().map((id) => C.get(id)).filter(Boolean);
     res.innerHTML = `<div class="filters-scroll">${filterBarHTML()}</div>` +
       `<div class="scroller" style="margin-top:2px">${["World", ...REGIONS].map((r) => `<button class="pill" data-rz="${r}">${translateAppText(r)}</button>`).join("")}</div>` +
-      (recent.length ? `<div class="gap"></div><div class="cap">${translateAppText("Recent")}</div><ul class="list">${recent.map((c) => favRowHTML(c, null, { kind: "country" })).join("")}</ul>` : "") +
+      (recent.length ? `<div class="gap"></div><div class="cap">${translateAppText("Recent")}</div><ul class="list">${recent.map((c) => favRowHTML(c, null)).join("")}</ul>` : "") +
       `<div class="gap"></div><div class="cap">${translateAppText("Favorites")}</div>${favListHTML()}`;
   } else {
     res.innerHTML = body;
@@ -1811,7 +1820,8 @@ function openMe() {
   const body = `<div class="grid-stats">
       ${stat(IC.star, nf.format(S.xp), "XP")}${stat(IC.target, acc + "%", "Accuracy")}${stat(I.flame, dayStreak(), "Day streak")}
     </div>
-    <div class="gap"></div><div class="cap">${translateAppText("Favorites")}</div><div id="favlist">${favListHTML()}</div>
+    <div class="gap"></div>
+    <div class="set"><span>${tf("Favorites")}<small>${tf("Starred countries and liked places")}</small></span><button class="pill" id="toAccountFav">${tf("View")}</button></div>
     <div class="gap"></div><div class="cap">Mastery %</div>
     <div class="mx" role="table" aria-label="Mastery by mode and region"><span></span>${R.map((r) => `<span class="mx-h" title="${r}">${RSHORT[r]}</span>`).join("")}
     ${SKILLS.map(
@@ -1873,23 +1883,10 @@ function openMe() {
     }
   };
   SH.body.onclick = (e) => {
-    const fs2 = e.target.closest("[data-favstar]");
-    if (fs2) {
-      const id = fs2.dataset.favstar;
-      const now = toggleFav(id);
-      favSfx(now, id.includes("-") ? "heart" : "star");
-      const l = $("#favlist");
-      if (l) {
-        l.innerHTML = favListHTML();
-        if (now) favAnim(l.querySelector(`[data-favstar="${id}"]`), true);
-      }
-      return;
-    }
-    const fa = e.target.closest("[data-favx]");
-    if (fa) {
-      toggleFav(fa.dataset.favx);
-      const l = $("#favlist");
-      if (l) l.innerHTML = favListHTML();
+    const toA = e.target.closest("#toAccountFav");
+    if (toA) {
+      if (typeof acctOpenSheet === "function") acctOpenSheet();
+      else if (typeof acctLogin === "function") acctLogin();
       return;
     }
     const fo = e.target.closest("[data-id]");
@@ -1945,14 +1942,19 @@ function ensureVolPop() {
   let p = $("#volPop");
   if (p) return p;
   p = document.createElement("div");
-  p.className = "vpop";
+  p.className = "vpop vvol";
   p.id = "volPop";
   p.setAttribute("role", "dialog");
   p.setAttribute("aria-label", translateAppText("Effects volume"));
   const v = sfxValue();
+  const on = !!S.settings.sound;
   p.innerHTML = `<div class="vpop-head"><span>${translateAppText("Effects volume")}</span><span class="vpop-val" id="volPopVal">${v}%</span></div>
     <input type="range" id="volPopRange" min="0" max="200" step="5" value="${v}" aria-label="${translateAppText("Effects volume")}">
     <div class="vpop-scale"><span>0%</span><span>100%</span><span>200%</span></div>
+    <button class="vpop-mute" id="volPopMute" role="switch" aria-checked="${on}">
+      <span class="vpop-mute-ic">${on ? I.snd : I.mute}</span>
+      <span class="vpop-mute-lbl">${tf(on ? "Sound on" : "Sound off")}</span>
+    </button>
     <div class="vpop-note">${translateAppText("Interface sounds only. Does not change device volume.")}</div>`;
   document.body.appendChild(p);
   const r = p.querySelector("#volPopRange");
@@ -1960,7 +1962,25 @@ function ensureVolPop() {
   r.addEventListener("change", () => {
     if (typeof SND !== "undefined" && S.settings.sound) SND.play("select");
   });
+  const m = p.querySelector("#volPopMute");
+  m.addEventListener("click", () => setSoundEnabled(!S.settings.sound));
   return p;
+}
+function setSoundEnabled(on) {
+  S.settings.sound = !!on;
+  save();
+  applySound();
+  const m = $("#volPopMute");
+  if (m) {
+    m.setAttribute("aria-checked", String(on));
+    const ic = m.querySelector(".vpop-mute-ic");
+    if (ic) ic.innerHTML = on ? I.snd : I.mute;
+    const l = m.querySelector(".vpop-mute-lbl");
+    if (l) l.textContent = tf(on ? "Sound on" : "Sound off");
+  }
+  const sw = SH.body && SH.body.querySelector('[data-s="sound"]');
+  if (sw) sw.setAttribute("aria-checked", String(on));
+  if (on && typeof SND !== "undefined") SND.play("toggle", true);
 }
 function openVolPop() {
   const p = ensureVolPop();
@@ -2019,6 +2039,13 @@ function openSettings() {
     <div class="gap"></div><div class="cap">Sound</div>
     ${sw("sound", "Sound effects", !!st.sound)}
     <div class="set"><span>${translateAppText("Effects volume")}<small>${translateAppText("Interface sounds only. Does not change device volume.")}</small></span><span class="sfx-ctl"><input type="range" id="sfxVolRange" min="0" max="200" step="5" value="${sfxValue()}" aria-label="${translateAppText("Effects volume")}"><b id="sfxVolVal">${sfxValue()}%</b></span></div>
+    <div class="gap"></div><div class="cap">${tf("Account")}</div>
+    ${ACCT.user
+      ? `<div class="set acct-set"><img class="acct-thumb" src="${esc(ACCT.user.avatar)}" alt=""><span><b>${esc(ACCT.user.name)}</b><small>@${esc(ACCT.user.login)}</small></span><button class="pill" id="acctOpen">${tf("Open")}</button></div>`
+      : `<div class="set acct-set"><span class="acct-thumb acct-thumb-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b>${tf("Sign in with GitHub")}</b><small>${tf("Sync your progress with GitHub")}</small></span><button class="pill" id="acctOpen">${tf("Sign in")}</button></div>`}
+    <div class="set"><span>${tf("Auto-sync")}<small>${tf("Save progress to your GitHub gist after changes")}</small></span><button class="sw" role="switch" id="acctAuto" aria-checked="${ACCT.autoSync}" aria-label="${tf("Auto-sync")}"></button></div>
+    <div class="set"><span>${tf("Last sync")}</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : tf("never")}</b></div>
+    <div class="set"><span>${tf("Sync now")}</span><button class="pill" id="acctSyncNow">${tf("Sync now")}</button></div>
     <div class="gap"></div><div class="cap">Progress</div>
     <div class="set"><span>Back up<small>Save your progress to a file</small></span><button class="pill" id="bkUp">Download</button></div>
     <div class="set"><span>Restore<small>Load progress from a backup file</small></span><button class="pill" id="bkIn">Choose file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
@@ -2066,6 +2093,24 @@ function openSettings() {
     rd.readAsText(f);
   };
   SH.body.onclick = (e) => {
+    const acctOpen = e.target.closest("#acctOpen");
+    if (acctOpen) {
+      if (ACCT.user) acctOpenSheet();
+      else acctLogin();
+      return;
+    }
+    const acctAuto = e.target.closest("#acctAuto");
+    if (acctAuto) {
+      ACCT.autoSync = !ACCT.autoSync;
+      try { localStorage.setItem("geosynapse.acct.autosync", ACCT.autoSync ? "1" : "0"); } catch (err) {}
+      acctAuto.setAttribute("aria-checked", String(ACCT.autoSync));
+      if (typeof SND !== "undefined" && S.settings.sound) SND.play("toggle", ACCT.autoSync);
+      return;
+    }
+    if (e.target.closest("#acctSyncNow")) {
+      acctSync(true);
+      return;
+    }
     const s2 = e.target.closest("[data-s]");
     if (s2) {
       const k = s2.dataset.s;

@@ -6,7 +6,7 @@ export default {
 
     const cors = {
       "Access-Control-Allow-Origin": allowed,
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
     };
@@ -70,6 +70,26 @@ export default {
     // health
     if (url.pathname === "/") {
       return new Response("GeoSynapse auth worker OK", { status: 200, headers: { "Content-Type": "text/plain", ...cors } });
+    }
+
+    // /delete-account -> verify a Turnstile token, then delete the user's gist
+    if (url.pathname === "/delete-account" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      if (env.TURNSTILE_SECRET) {
+        const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(body.turnstile || "") }),
+        });
+        const v = await verify.json().catch(() => ({ success: false }));
+        if (!v.success) return new Response("Turnstile failed", { status: 400, headers: cors });
+      }
+      if (!body.ghToken || !body.gistId) return new Response("Missing token or gist", { status: 400, headers: cors });
+      const r = await fetch(`https://api.github.com/gists/${body.gistId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${body.ghToken}`, Accept: "application/vnd.github+json" },
+      });
+      if (!r.ok && r.status !== 404) return new Response("GitHub delete failed", { status: 502, headers: cors });
+      return new Response("ok", { status: 200, headers: cors });
     }
 
     return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain", ...cors } });

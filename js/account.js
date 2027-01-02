@@ -4,6 +4,9 @@ const ACCT_TOKEN_KEY = "geosynapse.gh.token";
 const ACCT_GIST_KEY = "geosynapse.gh.gist";
 const ACCT_STATE_FILE = "geosynapse-state.json";
 const ACCT_GIST_DESC = "GeoSynapse state v1";
+// Cloudflare Turnstile site key. Replace with your own site key before production;
+// the value below is Cloudflare's documented always-pass test key.
+const TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
 
 const T = (s) => translateAppText(s);
 const TF = (f, ...a) => tf(f, ...a);
@@ -48,7 +51,7 @@ async function acctFetchUser() {
   if (r.status === 401) { acctLogout(true); return null; }
   if (!r.ok) return null;
   const u = await r.json();
-  ACCT.user = { login: u.login, name: u.name || u.login, avatar: u.avatar_url, id: u.id };
+  ACCT.user = { login: u.login, name: u.name || u.login, avatar: u.avatar_url, id: u.id, createdAt: u.created_at || "" };
   return ACCT.user;
 }
 
@@ -293,35 +296,187 @@ function acctToast(msg) {
 }
 
 // ---- UI sheet ----
+function acctSignupLabel() {
+  const t = ACCT.user && ACCT.user.createdAt;
+  if (!t) return TF("never");
+  const d = new Date(t);
+  if (isNaN(d.getTime())) return TF("never");
+  return d.toLocaleDateString(APP_LANG, { year: "numeric", month: "short", day: "numeric" });
+}
+function acctLoyalty() {
+  const t = ACCT.user && ACCT.user.createdAt;
+  const days = t ? (Date.now() - new Date(t).getTime()) / 86400000 : 0;
+  if (days >= 365) return { cls: "l3", emoji: "🥇", label: TF("Gold account") };
+  if (days >= 90) return { cls: "l2", emoji: "🥈", label: TF("Silver account") };
+  return { cls: "l1", emoji: "🥉", label: TF("Bronze account") };
+}
+function acctAvatarHTML() {
+  if (ACCT.user && ACCT.user.avatar)
+    return `<img class="acct-avatar" src="${esc(ACCT.user.avatar)}" alt="">`;
+  return `<span class="acct-avatar acct-avatar-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>`;
+}
+let tsLoading = 0;
+function acctRenderTurnstile(cb) {
+  const slot = $("#acctTurnstile");
+  if (!slot) return;
+  const boot = () => {
+    if (!window.turnstile) {
+      slot.innerHTML = `<div class="empty">${TF("Could not load the verification")}</div>`;
+      return;
+    }
+    try {
+      window.turnstile.render("#acctTurnstile", {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (token) => {
+          ACCT.deleteToken = token;
+          cb && cb(token);
+          const y = $("#acctDeleteYes");
+          if (y) y.disabled = false;
+        },
+        "error-callback": () => {
+          ACCT.deleteToken = null;
+          const y = $("#acctDeleteYes");
+          if (y) y.disabled = true;
+        },
+      });
+    } catch (e) {
+      slot.innerHTML = `<div class="empty">${TF("Could not load the verification")}</div>`;
+    }
+  };
+  if (window.turnstile) return boot();
+  if (tsLoading) {
+    const iv = setInterval(() => {
+      if (window.turnstile) {
+        clearInterval(iv);
+        boot();
+      }
+    }, 100);
+    return;
+  }
+  tsLoading = 1;
+  window.__tsOnload = boot;
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsOnload";
+  s.async = true;
+  document.head.appendChild(s);
+}
+function acctDeleteSheet() {
+  const top = `<div class="row-x"><h2 class="title">${T("Delete account")}</h2><button class="x" data-close aria-label="${T("Close")}">${I.x}</button></div>`;
+  const body = `<p class="acct-del-text">${T("Delete account? This removes your synced progress and sign-in on this device.")}</p>
+    <label class="del-check"><input type="checkbox" id="acctDelCheck"><span>${T("I understand this can't be undone.")}</span></label>
+    <input class="del-input" id="acctDelType" placeholder="DELETE" autocomplete="off" spellcheck="false" aria-label="${T("Type DELETE to confirm")}">
+    <div id="acctTurnstile" class="turnstile-slot"></div>
+    <div class="gap"></div>
+    <button class="btn danger w" id="acctDeleteYes" disabled>${T("Delete account and data")}</button>
+    <button class="btn ghost w" id="acctDeleteNo" style="margin-top:8px">${T("Cancel")}</button>`;
+  sheetOpen("account-del", top, body, { snap: "full" });
+  const check = $("#acctDelCheck"),
+    type = $("#acctDelType"),
+    yes = $("#acctDeleteYes");
+  const sync = () => {
+    yes.disabled = !(check.checked && type.value.trim() === "DELETE" && !!ACCT.deleteToken);
+  };
+  check.onchange = sync;
+  type.oninput = sync;
+  $("#acctDeleteNo").onclick = () => sheetClose();
+  yes.onclick = () => acctDoDelete();
+  acctRenderTurnstile(() => sync());
+}
+async function acctDoDelete() {
+  const yes = $("#acctDeleteYes");
+  if (yes) yes.disabled = true;
+  try {
+    let ok = false;
+    try {
+      const r = await fetch(ACCT_WORKER + "/delete-account", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ghToken: ACCT.token, gistId: ACCT.gistId, turnstile: ACCT.deleteToken }),
+      });
+      ok = r.ok;
+    } catch (e) {}
+    if (!ok) {
+      if (ACCT.token && ACCT.gistId) {
+        const r = await fetch("https://api.github.com/gists/" + ACCT.gistId, {
+          method: "DELETE",
+          headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + ACCT.token },
+        });
+        if (!r.ok && r.status !== 404) throw new Error("gist");
+      }
+    }
+    ACCT.deleteToken = null;
+    acctLogout(true);
+    if (typeof sheetClose === "function") sheetClose();
+    toast(TF("Account data deleted"));
+  } catch (e) {
+    console.warn("delete account failed", e);
+    toast(TF("Could not delete account"));
+    if (yes) yes.disabled = false;
+  }
+}
 function acctOpenSheet() {
-  if (!ACCT.user) { acctLogin(); return; }
-  const top = `<div class="row-x"><h2 class="title">${T("Account")}</h2><button class="x" data-close aria-label="${T("Close")}">${(typeof I !== "undefined" ? I.x : "×")}</button></div>`;
-  const body = `
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-      <img src="${ACCT.user.avatar}" alt="" style="width:48px;height:48px;border-radius:50%">
-      <div><b>${esc(ACCT.user.name)}</b><div class="cap">@${esc(ACCT.user.login)}</div></div>
-    </div>
-    <div class="gap"></div>
-    <div class="kv"><span>${T("Status")}</span><b id="acctStatus">—</b></div>
-    <div class="kv"><span>${T("Last sync")}</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : T("never")}</b></div>
-    <div class="gap"></div>
-    <button class="btn" id="acctSyncNow">${T("Sync now")}</button>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="acctAuto" ${ACCT.autoSync ? "checked" : ""}> ${T("Auto-sync")}</label>
-    <div class="gap"></div>
-    <button class="btn danger" id="acctSignOut">${T("Sign out")}</button>
-  `;
+  if (!ACCT.user) {
+    // Still show the account menu (and local favorites/liked) so the lists are
+    // reachable before signing in; the sign-in action is the primary CTA.
+  }
+  const signed = !!ACCT.user;
+  const top = `<div class="row-x"><h2 class="title">${T("Account")}</h2><button class="x" data-close aria-label="${T("Close")}">${I.x}</button></div>`;
+  const l = acctLoyalty();
+  const profile = signed
+    ? `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${esc(ACCT.user.name)}</b><span class="loyalty ${l.cls}" title="${esc(l.label)}" aria-label="${esc(l.label)}">${l.emoji}</span></div><div class="cap">@${esc(ACCT.user.login)}</div></div></div>`
+    : `<div class="acct-head">${acctAvatarHTML()}<div class="acct-id"><div class="acct-name"><b>${T("Sign in")}</b></div><div class="cap">${TF("Sync your progress with GitHub")}</div></div></div>`;
+  const status = signed
+    ? `<div class="kv"><span>${T("Status")}</span><b id="acctStatus">—</b></div>
+       <div class="kv"><span>${TF("Member since")}</span><b>${acctSignupLabel()}</b></div>
+       <div class="kv"><span>${T("Last sync")}</span><b>${ACCT.lastSync ? new Date(ACCT.lastSync).toLocaleString() : TF("never")}</b></div>
+       <div class="gap"></div>
+       <button class="btn" id="acctSyncNow">${T("Sync now")}</button>
+       <button class="btn ghost w" id="acctSignOut" style="margin-top:8px">${T("Sign out")}</button>`
+    : `<div class="kv"><span>${T("Status")}</span><b>${TF("Signed out")}</b></div>
+       <div class="kv"><span>${TF("Member since")}</span><b>${TF("never")}</b></div>
+       <div class="gap"></div>
+       <button class="btn" id="acctSignIn">${T("Sign in with GitHub")}</button>`;
+  const body =
+    profile +
+    status +
+    `<div class="gap"></div><div class="cap">${TF("Favorites and liked")}</div><div id="acctLists">${favListHTML({ open: true })}</div>` +
+    (signed ? `<div class="gap"></div><button class="btn danger w" id="acctDelete">${T("Delete account")}</button>` : "");
   if (typeof sheetOpen === "function") sheetOpen("account", top, body, { snap: "full" });
   setTimeout(() => {
     const sn = document.getElementById("acctSyncNow");
     if (sn) sn.onclick = () => acctSync(true);
     const so = document.getElementById("acctSignOut");
-    if (so) so.onclick = () => { if (confirm(T("Sign out? Your data stays on this device."))) acctLogout(); };
-    const cb = document.getElementById("acctAuto");
-    if (cb) cb.onchange = () => {
-      ACCT.autoSync = cb.checked;
-      try { localStorage.setItem("geosynapse.acct.autosync", cb.checked ? "1" : "0"); } catch (e) {}
+    if (so) so.onclick = () => {
+      if (confirm(TF("Sign out? Your data stays on this device."))) acctLogout();
     };
-    acctSetStatus(ACCT.dirty ? T("Syncing…") : T("Synced"));
+    const si = document.getElementById("acctSignIn");
+    if (si) si.onclick = () => acctLogin();
+    const del = document.getElementById("acctDelete");
+    if (del) del.onclick = () => acctDeleteSheet();
+    const lists = document.getElementById("acctLists");
+    if (lists)
+      lists.addEventListener("click", (e) => {
+        const fs2 = e.target.closest("[data-favstar]");
+        if (fs2) {
+          e.stopPropagation();
+          const id = fs2.dataset.favstar;
+          const now = toggleFav(id);
+          favSfx(now, C.get(id) && C.get(id).st ? "heart" : "star");
+          lists.innerHTML = favListHTML({ open: true });
+          if (now) favAnim(lists.querySelector(`[data-favstar="${id}"]`), true);
+          return;
+        }
+        const fa = e.target.closest("[data-favx]");
+        if (fa) {
+          e.stopPropagation();
+          toggleFav(fa.dataset.favx);
+          lists.innerHTML = favListHTML({ open: true });
+          return;
+        }
+        const fo = e.target.closest("[data-id]");
+        if (fo) openCountry(fo.dataset.id);
+      });
+    acctSetStatus(signed ? (ACCT.dirty ? T("Syncing…") : T("Synced")) : TF("Signed out"));
   }, 50);
 }
 

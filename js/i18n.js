@@ -299,6 +299,141 @@ Object.assign(APP_TRANSLATIONS.es, { "Size rank": "Posición por tamaño", "Loca
 Object.assign(APP_TRANSLATIONS.ar, { "Size rank": "ترتيب الحجم", "Local name": "الاسم المحلي", "Copy name": "نسخ الاسم", "Effects volume": "مؤثرات الصوت", "Interface sounds only. Does not change device volume.": "مؤثرات الواجهة فقط. لا تغيّر صوت الجهاز." });
 Object.assign(APP_TRANSLATIONS["pt-BR"], { "Size rank": "Posição em tamanho", "Local name": "Nome local", "Copy name": "Copiar nome", "Effects volume": "Volume dos efeitos", "Interface sounds only. Does not change device volume.": "Apenas efeitos da interface. Não altera o volume do dispositivo." });
 Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  Currency: "货币", Centre: "中部", Mastered: "已掌握", None: "无",
+  Again: "再来一次", Done: "完成", correct: "正确", right: "正确",
+  "Play free at {}": "免费游玩 {}",
+  "Delete account": "删除账户", "Delete account and data": "删除账户和数据",
+  "This can't be undone.": "这无法撤消。",
+  "Are you sure you want to delete your account and all synced progress?": "确定要删除账户和所有同步进度吗？",
+  "Type DELETE to confirm": "输入 DELETE 确认",
+  "Member since": "加入时间", Liked: "喜欢", "Liked places": "喜欢的地方",
+  "No liked places yet": "还没有喜欢的地方",
+  "View favorites and liked places": "查看收藏和喜欢的地方",
+  "Account data deleted": "账户数据已删除", "Could not delete account": "无法删除账户",
+  "Delete account? This removes your synced progress and sign-in on this device.": "删除账户？这会移除您的同步进度和本机登录。",
+  "Continue": "继续", Cancel: "取消", Delete: "删除",
+  "Sound on": "声音开启", "Sound off": "声音关闭", "Mute sounds": "静音声音", "Turn sounds on": "开启声音",
+  xp: "XP", of: "的",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  Currency: "मुद्रा", Centre: "केंद्र", Mastered: "अति-अभ्यास", None: "कोई नहीं",
+  Again: "फिर कोशिश करें", Done: "पूर्ण", correct: "सही", right: "सही",
+  "Play free at {}": "मुफ़्त खेलें {}",
+  "Delete account": "खाता हटाएँ", "Delete account and data": "खाता और डेटा हटाएँ",
+  "This can't be undone.": "यह पहले नहीं हो सकता।",
+  "Are you sure you want to delete your account and all synced progress?": "क्या आप अपना खाता और सभी सिंक किए प्रगति को हटाना चाहते हैं?",
+  "Type DELETE to confirm": "पुष्टि के लिए DELETE लिखें",
+  "Member since": "सदस्य बने", Liked: "पसंद", "Liked places": "पसंद जगहें",
+  "No liked places yet": "अभी कोई पसंद जगह नहीं",
+  "View favorites and liked places": "पसंदीदा और पसंद जगहें देखें",
+  "Account data deleted": "खाता डेटा मिटाया गया", "Could not delete account": "खाता नहीं हटाया जा सका",
+  "Delete account? This removes your synced progress and sign-in on this device.": "खाता हटाएँ? यह आपका सिंक किया हुआ प्रगति और इस डिवाइस पर साइन-इन हटा देगा।",
+  "Continue": "继续", Cancel: "रद्द", Delete: "हटाएँ",
+  "Sound on": "ध्वनि चालू", "Sound off": "ध्वनि बंद", "Mute sounds": "ध्वनि बंद करें", "Turn sounds on": "ध्वनि चालू करें",
+  xp: "XP", of: "का",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  Currency: "Moneda", Centre: "Centro", Mastered: "Dominado", None: "Ninguna",
+  Again: "Otra vez", Done: "Listo", correct: "correcto", right: "acierto",
+  "Play free at {}": "Juega gratis en {}",
+  "Delete account": "Eliminar cuenta", "Delete account and data": "Eliminar cuenta y datos",
+  "This can't be undone.": "Esto no se puede deshacer.",
+  "Are you sure you want to delete your account and all synced progress?": "¿Seguro que quieres eliminar tu cuenta y todo tu progreso sincronizado?",
+  "Type DELETE to confirm": "Escribe DELETE para confirmar",
+  "Member since": "Miembro desde", Liked: "Me gusta", "Liked places": "Lugares marcados",
+  "No liked places yet": "Aún no hay lugares marcados",
+  "View favorites and liked places": "Ver favoritos y lugares marcados",
+  "Account data deleted": "Datos de la cuenta eliminados", "Could not delete account": "No se pudo eliminar la cuenta",
+  "Delete account? This removes your synced progress and sign-in on this device.": "¿Eliminar cuenta? Esto quita tu progreso sincronizado y tu inicio de sesión en este dispositivo.",
+  "Continue": "Continuar", Cancel: "Cancelar", Delete: "Eliminar",
+  "Sound on": "Sonido activado", "Sound off": "Sonido desactivado", "Mute sounds": "Silenciar sonidos", "Turn sounds on": "Activar sonidos",
+  xp: "XP", of: "de",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  Currency: "العملة", Centre: "المركز", Mastered: "إتقان", None: "لا شيء",
+  Again: "أعد المحاولة", Done: "انتهى", correct: "صحيح", right: "صحيح",
+  "Play free at {}": "العب مجانًا على {}",
+  "Delete account": "حذف الحساب", "Delete account and data": "حذف الحساب والبيانات",
+  "This can't be undone.": "لا يمكن التراجع عن هذا.",
+  "Are you sure you want to delete your account and all synced progress?": "هل تريد حذف حسابك وكل التقدم المتزامن؟",
+  "Type DELETE to confirm": "اكتب DELETE لتأكيد",
+  "Member since": "عضو منذ", Liked: "أعجبني", "Liked places": "الأماكن المعجبة",
+  "No liked places yet": "لا توجد أماكن معجبة بعد",
+  "View favorites and liked places": "عرض المفضلة والأماكن المعجبة",
+  "Account data deleted": "تم حذف بيانات الحساب", "Could not delete account": "تعذّر حذف الحساب",
+  "Delete account? This removes your synced progress and sign-in on this device.": "حذف الحساب؟ يزيل هذا تقدمك المتزامن وتسجيل الدخول على هذا الجهاز.",
+  "Continue": "متابعة", Cancel: "إلغاء", Delete: "حذف",
+  "Sound on": "الصوت مفعل", "Sound off": "الصوت معطّل", "Mute sounds": "كتم الأصوات", "Turn sounds on": "تشغيل الأصوات",
+  xp: "XP", of: "من",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  Currency: "Moeda", Centre: "Centro", Mastered: "Dominado", None: "Nenhuma",
+  Again: "Tentar novamente", Done: "Concluir", correct: "correto", right: "acerto",
+  "Play free at {}": "Jogue de graça em {}",
+  "Delete account": "Excluir conta", "Delete account and data": "Excluir conta e dados",
+  "This can't be undone.": "Isto não pode ser desfeito.",
+  "Are you sure you want to delete your account and all synced progress?": "Tem certeza de que deseja excluir sua conta e todo o progresso sincronizado?",
+  "Type DELETE to confirm": "Digite DELETE para confirmar",
+  "Member since": "Membro desde", Liked: "Curtir", "Liked places": "Lugares curtidos",
+  "No liked places yet": "Ainda não há lugares curtidos",
+  "View favorites and liked places": "Ver favoritos e lugares curtidos",
+  "Account data deleted": "Dados da conta excluídos", "Could not delete account": "Não foi possível excluir a conta",
+  "Delete account? This removes your synced progress and sign-in on this device.": "Excluir conta? Isso remove seu progresso sincronizado e seu login neste dispositivo.",
+  "Continue": "Continuar", Cancel: "Cancelar", Delete: "Excluir",
+  "Sound on": "Som ativado", "Sound off": "Som desativado", "Mute sounds": "Silenciar sons", "Turn sounds on": "Ativar sons",
+  xp: "XP", of: "de",
+});
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
+  "Signed out": "已签出", "Favorites and liked": "收藏与喜欢",
+  "Sync your progress with GitHub": "通过 GitHub 同步你的进度",
+  "Gold account": "金牌账户", "Silver account": "银牌账户", "Bronze account": "铜牌账户",
+  "Could not load the verification": "无法加载验证",
+  "I understand this can't be undone.": "我了解这无法撤消。",
+  "Delete account and data": "删除账户和数据",
+});
+Object.assign(APP_TRANSLATIONS.hi, {
+  "Signed out": "साइन आउट", "Favorites and liked": "पसंद और लाइक",
+  "Sync your progress with GitHub": "GitHub के साथ अपनी प्रगति सिंक करें",
+  "Gold account": "सोने का खाता", "Silver account": "चाँदी का खाता", "Bronze account": "काँप का खाता",
+  "Could not load the verification": "सत्यापन लोड नहीं हो सका",
+  "I understand this can't be undone.": "मुझे पता है कि यह पहले नहीं हो सकता।",
+  "Delete account and data": "खाता और डेटा हटाएँ",
+});
+Object.assign(APP_TRANSLATIONS.es, {
+  "Signed out": "Sesión cerrada", "Favorites and liked": "Favoritos y marcados",
+  "Sync your progress with GitHub": "Sincroniza tu progreso con GitHub",
+  "Gold account": "Cuenta de oro", "Silver account": "Cuenta de plata", "Bronze account": "Cuenta de bronce",
+  "Could not load the verification": "No se pudo cargar la verificación",
+  "I understand this can't be undone.": "Entiendo que esto no se puede deshacer.",
+  "Delete account and data": "Eliminar cuenta y datos",
+});
+Object.assign(APP_TRANSLATIONS.ar, {
+  "Signed out": "تم تسجيل الخروج", "Favorites and liked": "المفضلة والمعجبة",
+  "Sync your progress with GitHub": "زامن تقدمك مع GitHub",
+  "Gold account": "حساب ذهبي", "Silver account": "حساب فضي", "Bronze account": "حساب نحاسي",
+  "Could not load the verification": "تعذّر تحميل التحقق",
+  "I understand this can't be undone.": "أنا أفهم أن هذا لا يمكن التراجع عنه.",
+  "Delete account and data": "حذف الحساب والبيانات",
+});
+Object.assign(APP_TRANSLATIONS["pt-BR"], {
+  "Signed out": "Saiu", "Favorites and liked": "Favoritos e curtidos",
+  "Sync your progress with GitHub": "Sincronize seu progresso com o GitHub",
+  "Gold account": "Conta de ouro", "Silver account": "Conta de prata", "Bronze account": "Conta de bronze",
+  "Could not load the verification": "Não foi possível carregar a verificação",
+  "I understand this can't be undone.": "Entendo que isto não pode ser desfeito.",
+  "Delete account and data": "Excluir conta e dados",
+});
+Object.assign(APP_TRANSLATIONS["zh-Hans"], { "{}/{} correct": "{}/{} 答对" });
+Object.assign(APP_TRANSLATIONS.hi, { "{}/{} correct": "{}/{} सही" });
+Object.assign(APP_TRANSLATIONS.es, { "{}/{} correct": "{}/{} aciertos" });
+Object.assign(APP_TRANSLATIONS.ar, { "{}/{} correct": "{}/{} صحيحة" });
+Object.assign(APP_TRANSLATIONS["pt-BR"], { "{}/{} correct": "{}/{} acertos" });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], { Residents: "居民", Coldest: "最冷", Highest: "最高", Ice: "冰", "Governed by": "管辖依据" });
+Object.assign(APP_TRANSLATIONS.hi, { Residents: "निवासी", Coldest: "सबसे ठंडा", Highest: "सबसे ऊँचा", Ice: "बर्फ", "Governed by": "शासन द्वारा" });
+Object.assign(APP_TRANSLATIONS.es, { Residents: "Residentes", Coldest: "Más frío", Highest: "Más alto", Ice: "Hielo", "Governed by": "Gobernado por" });
+Object.assign(APP_TRANSLATIONS.ar, { Residents: "السكان", Coldest: "أبرد", Highest: "أعلى", Ice: "الجليد", "Governed by": "يُحكم بحسب" });
+Object.assign(APP_TRANSLATIONS["pt-BR"], { Residents: "Residentes", Coldest: "Mais frio", Highest: "Mais alto", Ice: "Gelo", "Governed by": "Governado por" });
+Object.assign(APP_TRANSLATIONS["zh-Hans"], {
   "State divisions in focus": "聚焦时的行政区划", "Choose how a country's divisions appear when it is selected": "选择选中该国时其行政区如何显示",
   None: "无", Names: "名称",
   Atlantic: "大西洋", "Capital Region": "首都地区", Center: "中部", "Center-North": "中北部", Central: "中部",

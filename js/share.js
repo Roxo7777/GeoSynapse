@@ -659,7 +659,7 @@ async function renderCard(cv, card, fk, tk) {
   ctx.font = FONT(600, L.cp * 0.95, true);
   ctx.textAlign = story ? "center" : "left";
   const fy = H - (story ? 110 : wide ? 44 : 72);
-  ctx.fillText("Play free at roxo7777.github.io/GeoSynapse", story ? W / 2 : L.pad, fy);
+  ctx.fillText(tf("Play free at {}", SITE), story ? W / 2 : L.pad, fy);
   return cv;
 }
 

@@ -295,7 +295,7 @@ function applyLbl() {
 function applySound() {
   const b = $("#btnSound");
   b.innerHTML = S.settings.sound ? I.snd : I.mute;
-  b.setAttribute("aria-label", S.settings.sound ? "Mute sounds" : "Turn sounds on");
+  b.setAttribute("aria-label", tf(S.settings.sound ? "Mute sounds" : "Turn sounds on"));
 }
 function applyVol() {
   const b = $("#btnVol");
@@ -361,8 +361,16 @@ const SND = {
       this.tone(1320, t, 0.04, "square", 0.018);
     } else if (name === "end") {
       [523, 659, 784, 1047].forEach((f, i) => this.tone(f, t + i * 0.09, 0.3, "sine", 0.06));
+    } else if (name === "country") {
+      // Soft, low thud: no high-frequency edge.
+      this.tone(330, t, 0.11, "sine", 0.034);
+      this.tone(220, t + 0.012, 0.12, "sine", 0.016);
+    } else if (name === "state") {
+      // Different, softer two-note tick for subdivisions.
+      this.tone(523, t, 0.075, "sine", 0.026);
+      this.tone(392, t + 0.075, 0.12, "sine", 0.022);
     } else if (name === "tap") {
-      this.tone(900, t, 0.03, "sine", 0.03);
+      this.tone(520, t, 0.05, "sine", 0.022);
     } else if (name === "level") {
       [523, 659, 784, 1047, 1319].forEach((f, i) =>
         this.tone(f, t + i * 0.07, 0.35, "triangle", 0.05),
