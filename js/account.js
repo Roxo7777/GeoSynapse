@@ -569,8 +569,14 @@ function acctQrSheet() {
 function acctInit() {
   acctLoad();
   acctUpdateUI();
+  if (ACCT.user && !S.acctSince) { S.acctSince = Date.now(); if (typeof save === "function") save(); }
   if (ACCT.token) {
-    acctFetchUser().then((u) => { if (u) acctSync(true); else acctUpdateUI(); });
+    acctFetchUser().then((u) => {
+      if (u) {
+        if (!S.acctSince) { S.acctSince = Date.now(); if (typeof save === "function") save(); }
+        acctSync(true);
+      } else acctUpdateUI();
+    });
   }
   if (location.hash.includes("gh_token=")) {
     const p = new URLSearchParams(location.hash.slice(1));
